@@ -1,16 +1,16 @@
 {
-  "date": "2026-11-30",
-  "date_label": "Thứ Hai, 30/11/2026",
-  "generated_at": "2026-11-30T09:04:04+07:00",
+  "date": "2026-12-01",
+  "date_label": "Thứ Ba, 01/12/2026",
+  "generated_at": "2026-12-01T09:48:23+07:00",
   "quote": {
-    "id": 22,
-    "text": "Hôm nay mình làm 3 việc quan trọng: ăn, ăn tiếp, và... quên rồi.",
-    "action": "đếm trên móng, hai ngón đã giơ lên, ngón thứ ba cuộn lại bối rối",
+    "id": 15,
+    "text": "Chào buổi sáng! Mình thức dậy rồi, nhưng quên mất mình định làm gì.",
+    "action": "đứng giữa phòng, ngón móng chạm cằm, dấu chấm hỏi bay trên đầu",
     "image": null
   },
   "headlines": [],
   "schedule": [],
   "sources": [],
   "news_failed": true,
-  "joke": "Hỏi: Làm content lúc nào vui nhất? Đáp: Lúc bấm Publish. Buồn nhất: lúc thấy lỗi chính tả sau 3 giây."
+  "joke": "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật."
 }
