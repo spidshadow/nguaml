@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-01",
-  "date_label": "Thứ Ba, 01/12/2026",
-  "generated_at": "2026-12-01T09:48:23+07:00",
+  "date": "2026-12-02",
+  "date_label": "Thứ Tư, 02/12/2026",
+  "generated_at": "2026-12-02T10:00:42+07:00",
   "quote": {
-    "id": 15,
-    "text": "Chào buổi sáng! Mình thức dậy rồi, nhưng quên mất mình định làm gì.",
-    "action": "đứng giữa phòng, ngón móng chạm cằm, dấu chấm hỏi bay trên đầu",
+    "id": 30,
+    "text": "Mình chưa đạt được ước mơ, nhưng mình đạt được 10 tiếng ngủ. Cũng tạm.",
+    "action": "nằm dài trên giường, cái bụng bông nhô lên, huy chương 'NGỦ 10H' trên cổ",
     "image": null
   },
   "headlines": [],
   "schedule": [],
   "sources": [],
   "news_failed": true,
-  "joke": "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật."
+  "joke": "Lập trình viên đi chợ. Vợ dặn: 'Mua 1 ổ bánh mì, nếu có trứng thì mua 6 quả.' Anh ta về với 6 ổ bánh mì. Vì có trứng."
 }
