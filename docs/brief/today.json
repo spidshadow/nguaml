@@ -1,14 +1,14 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T04:53:38+07:00",
+  "generated_at": "2026-12-09T04:59:10+07:00",
   "quote": {
-    "id": 10,
-    "text": "Nghe nói uống nhiều nước tốt cho da. Mình uống cả ly rồi, da vẫn là vải bông.",
-    "action": "ôm ly nước to hơn đầu, bụng tròn căng, soi gương sờ má",
+    "id": 21,
+    "text": "Đồng hồ báo 8 giờ. Mình nói 'còn sớm mà'. 8 giờ 30. Mình nói 'hmm'.",
+    "action": "ngồi trên giường nhìn đồng hồ, tóc rối tung, mắt lờ đờ",
     "image": null,
-    "image_prompt": null,
-    "image_desc": null
+    "image_prompt": "Keep the character exactly as in the reference image: same body shape, fur color, ears, mane, eyes and accessories. The cute plush horse sits lazily on a cozy unmade bed, wrapped in a soft pastel blanket. It has a messy ruffled mane and sleepy, dazed half-open eyes, staring blankly at a small cute alarm clock on a tiny bedside table with a delightfully clueless expression. 2D cute chibi sticker art style, soft smooth outlines, flat colors, soft pastel color palette. Clean simple background, 1:1 square composition, character centered in the lower half, leaving generous empty space at the top. No text, no letters, no logos, no watermark.",
+    "image_desc": "Chú ngựa bông ngồi trên giường với mái tóc rối, mắt lờ đờ nhìn đồng hồ báo thức đầy ngơ ngác."
   },
   "schedule": [],
   "on_this_day": {
@@ -52,5 +52,5 @@
       "failed": true
     }
   ],
-  "joke": "Hỏi: Làm content lúc nào vui nhất? Đáp: Lúc bấm Publish. Buồn nhất: lúc thấy lỗi chính tả sau 3 giây."
+  "joke": "Tôi tự hứa làm xong clip rồi mới được chơi game. Kết quả là clip chưa đâu vào đâu, nhưng tôi đã leo được 3 bậc rank nhờ... nghỉ giải lao giữa giờ."
 }
