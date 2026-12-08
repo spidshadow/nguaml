@@ -1,5 +1,5 @@
-const CACHE = "ngua-ml-v1";
-const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest", "icons/icon-192.png"];
+const CACHE = "ngua-ml-v3";
+const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest", "collection.html", "icons/icon-192.png"];
 
 // ---- IndexedDB nhỏ để giữ phần riêng tư nhận từ push (không bao giờ lên server) ----
 function idb() {

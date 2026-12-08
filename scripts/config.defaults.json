@@ -1,0 +1,89 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "app_url": "https://spidshadow.github.io/nguaml/",
+  "push_contact": "mailto:you@example.com",
+  "max_per_category": 5,
+  "categories": [
+    {
+      "id": "lol",
+      "name": "LoL Esports",
+      "topics": "Tin LoL esports: LCP và các đội Việt Nam, giải quốc tế, chuyển nhượng, patch, kết quả trận đáng chú ý.",
+      "sources": [
+        "https://trang-a.com",
+        "https://trang-b.com"
+      ],
+      "rss": []
+    },
+    {
+      "id": "the_thao",
+      "name": "Thể thao",
+      "topics": "Bóng đá Việt Nam và quốc tế, các giải lớn, thể thao nổi bật khác.",
+      "sources": [],
+      "rss": []
+    },
+    {
+      "id": "manga_anime",
+      "name": "Manga / Anime",
+      "topics": "Manga và anime: phát hành mới, công bố mùa mới, tin nhà xuất bản và studio, phim chuyển thể.",
+      "sources": [],
+      "rss": []
+    },
+    {
+      "id": "giai_tri",
+      "name": "Giải trí (phim ảnh)",
+      "topics": "Phim chiếu rạp và streaming, trailer, phòng vé, giải thưởng, tin diễn viên và đạo diễn.",
+      "sources": [],
+      "rss": []
+    },
+    {
+      "id": "thoi_su",
+      "name": "Thời sự",
+      "topics": "Tin thời sự trong nước và quốc tế quan trọng nhất trong ngày.",
+      "sources": [],
+      "rss": []
+    }
+  ],
+  "schedule": {
+    "lcp_csv": "data/lcp_schedule.csv",
+    "lcp_csv_url": ""
+  },
+  "on_this_day": {
+    "csv": "data/on_this_day.csv",
+    "max_items": 5
+  },
+  "image": {
+    "enabled": true,
+    "reference": "data/ngua-ml-reference.png",
+    "style": "2D cute chibi sticker, soft outlines, flat colors, pastel background",
+    "character_notes": ""
+  },
+  "joke": {
+    "style": "ngắn gọn, vui, sạch, hơi ngố, hợp dân chơi game và làm content, không đả kích cá nhân"
+  },
+  "private": {
+    "enabled_sources": [
+      "google_calendar",
+      "gmail",
+      "google_sheet",
+      "outlook_calendar",
+      "outlook_mail"
+    ],
+    "gmail_query": "is:unread newer_than:1d -category:promotions -category:social",
+    "max_items_each": 5,
+    "sheet": {
+      "spreadsheet_id": "",
+      "range": "Checklist!A1:L500",
+      "date_column": "Ngày",
+      "title_column": "Nội dung",
+      "status_column": "Trạng thái",
+      "done_values": [
+        "done",
+        "xong",
+        "hoàn thành",
+        "ok"
+      ],
+      "date_format": "%d/%m/%Y",
+      "look_ahead_days": 1
+    }
+  }
+}

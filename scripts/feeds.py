@@ -1,0 +1,83 @@
+"""Đọc RSS/Atom trực tiếp từ nguồn người dùng chọn. Nội dung feed là dữ liệu không tin cậy."""
+import html
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import urlparse
+
+import requests
+from defusedxml import ElementTree as ET
+
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def _log(msg):
+    print(f"[feeds] {msg}", file=sys.stderr)
+
+
+def _clean(text, limit=300):
+    return html.unescape(TAG_RE.sub(" ", text or "")).strip()[:limit]
+
+
+def _parse_date(s):
+    if not s:
+        return None
+    try:
+        d = parsedate_to_datetime(s)
+    except (TypeError, ValueError):
+        try:
+            d = datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def _local(tag):
+    return tag.rsplit("}", 1)[-1]
+
+
+def fetch_one(url, cutoff):
+    r = requests.get(url, timeout=20, headers={"User-Agent": "ban-tin-ngua/1.0"})
+    r.raise_for_status()
+    root = ET.fromstring(r.content)
+    host = urlparse(url).netloc.replace("www.", "")
+    out = []
+    for node in root.iter():
+        name = _local(node.tag)
+        if name not in ("item", "entry"):
+            continue
+        f = {}
+        for ch in node:
+            k = _local(ch.tag)
+            if k == "link":
+                f["link"] = ch.get("href") or (ch.text or "").strip()
+            elif k in ("title", "description", "summary", "pubDate", "published", "updated"):
+                f[k] = ch.text or ""
+        when = _parse_date(f.get("pubDate") or f.get("published") or f.get("updated"))
+        if when and when < cutoff:
+            continue
+        if not f.get("title") or not f.get("link", "").startswith("http"):
+            continue
+        out.append(
+            {
+                "title": _clean(f["title"], 200),
+                "snippet": _clean(f.get("description") or f.get("summary"), 300),
+                "url": f["link"],
+                "source": host,
+                "when": when.isoformat() if when else None,
+            }
+        )
+    return out
+
+
+def fetch_all(urls, hours=48, limit=40):
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
+    items = []
+    for u in urls:
+        try:
+            items.extend(fetch_one(u, cutoff))
+        except Exception as e:  # noqa: BLE001 - một feed hỏng không được làm sập cả bản tin
+            _log(f"{u}: {type(e).__name__}: {e}")
+    items.sort(key=lambda i: i["when"] or "", reverse=True)
+    return items[:limit]

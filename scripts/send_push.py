@@ -12,6 +12,9 @@ from pathlib import Path
 
 from pywebpush import WebPushException, webpush
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import config_loader  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 MAX_PAYLOAD = 3000  # giới hạn web push ~4KB, chừa biên an toàn
 
@@ -52,7 +55,7 @@ def build_payload(public, private, app_url):
 
 
 def main():
-    cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    cfg = config_loader.load_config(ROOT)
     public = json.loads((ROOT / "docs/brief/today.json").read_text(encoding="utf-8"))
     pp = ROOT / ".private/private.json"
     private = json.loads(pp.read_text(encoding="utf-8")) if pp.exists() else {}

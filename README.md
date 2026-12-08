@@ -1,6 +1,8 @@
 # Bản tin Ngựa ml
 
-Bản tin 8h sáng trên điện thoại: tin esports/thể thao, lịch thi đấu, họp/email/task, quote Ngựa ml, joke.
+Bản tin 8h sáng trên điện thoại: 5 tin nổi bật x 5 lĩnh vực (LoL Esports, thể thao, manga/anime, giải trí phim ảnh, thời sự), lịch LCP, họp/email/task, quote Ngựa ml, joke.
+
+**Người không code: đọc tài liệu hướng dẫn từng bước trong Claude (Project Bản tin Ngựa ml). File này dành cho tham khảo.**
 Chạy tự động bằng GitHub Actions + Gemini API free, hiển thị bằng PWA, báo bằng web push. Chi phí hướng tới 0đ và không tốn usage Claude.
 
 ## Luồng hoạt động
@@ -58,3 +60,17 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - **iPhone**: push chỉ hoạt động khi app đã được thêm vào Màn hình chính.
 - **Subscription hết hạn**: nếu push báo 404/410, bật lại thông báo trong app và cập nhật secret `PUSH_SUBSCRIPTIONS`.
 - Repo public nên quote, tin, joke là công khai.
+
+## Cập nhật 28/11/2026
+
+- `config.json` mục `categories`: mỗi lĩnh vực có `topics`, `sources` (trang ưu tiên) và `rss` (nếu trang có RSS, app đọc thẳng nên chính xác hơn). Số tin mỗi lĩnh vực: `max_per_category`.
+- Lịch LCP đọc từ `data/lcp_schedule.csv` (cột date,time,match,stage; ngày dd/mm/yyyy) hoặc từ link CSV của Google Sheet trong `schedule.lcp_csv_url`. Không còn để AI đoán lịch.
+- Mỗi lĩnh vực là một lần gọi Gemini (tổng khoảng 6 lần/ngày kèm joke). Nếu gặp lỗi 429 thì đổi `GEMINI_MODEL` sang bản Flash.
+- App có tab theo lĩnh vực và trang `collection.html` (Bộ sưu tập quote).
+
+## Cập nhật 09/12/2026
+
+- **Ảnh quote tự động**: mỗi sáng `scripts/daily_image.py` nhờ model chữ viết một prompt riêng cho quote hôm đó (kèm ghi chú nhân vật trong `config.json` mục `image`), rồi gọi model ảnh với ảnh tham chiếu `data/ngua-ml-reference.png`. Ảnh lưu ở `docs/img/daily/NGÀY.jpg`, lịch sử ở `docs/brief/history.json`. Cần biến `GEMINI_IMAGE_MODEL` (model code tạo ảnh) và key có quyền tạo ảnh. Lỗi bước ảnh thì bản tin vẫn chạy, prompt vẫn lưu và hiện trong app ("Prompt ảnh hôm nay") để dùng tay.
+- Quote đã có ảnh làm sẵn `docs/img/quote-XX.png` thì dùng luôn, không gọi API.
+- **Ngày này năm xưa**: đọc `data/on_this_day.csv` (date,year,title,detail,importance), lấy tối đa 5 mục trùng ngày/tháng hôm nay.
+- **Lịch LCP**: file `data/lcp_schedule.csv` để trống chờ lịch từng trận. File VCS_2027.xlsx hiện chỉ có lịch theo giai đoạn và chứa mục nội bộ, không đưa vào repo công khai.

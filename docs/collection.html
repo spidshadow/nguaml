@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ sưu tập · Bản tin Ngựa ml</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><div class="brand">🐴 Bộ sưu tập quote</div><div class="date"><a class="link" href="./">Quay lại bản tin</a> · <span id="count"></span></div></header>
+  <main><div id="grid" class="grid"></div></main>
+  <script>
+    fetch("brief/history.json?t=" + Date.now()).then((r) => r.json()).then((hs) => {
+      const have = hs.filter((q) => q.image).length;
+      document.getElementById("count").textContent = hs.length + " ngày, " + have + " ảnh";
+      const grid = document.getElementById("grid");
+      if (!hs.length) { grid.textContent = "Chưa có quote nào được lưu."; return; }
+      for (const q of hs) {
+        const t = document.createElement("div"); t.className = "tile";
+        let m;
+        if (q.image) { m = document.createElement("img"); m.src = q.image; m.alt = q.desc || q.text; m.loading = "lazy"; }
+        else { m = document.createElement("div"); m.className = "ph"; m.textContent = "🐴"; }
+        const p = document.createElement("p"); p.textContent = q.text;
+        const d = document.createElement("small"); d.textContent = q.date.split("-").reverse().join("/");
+        t.append(m, p, d); grid.append(t);
+      }
+    }).catch(() => { document.getElementById("grid").textContent = "Chưa tải được bộ sưu tập."; });
+  </script>
+</body>
+</html>

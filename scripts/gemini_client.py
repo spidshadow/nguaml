@@ -1,16 +1,21 @@
 """Gọi Gemini qua REST. Không cần SDK, chỉ cần `requests`.
 
-Model đọc từ env GEMINI_MODEL. Tên model đổi theo thời gian nên KHÔNG hardcode cứng:
-nếu gặp lỗi 404 thì vào https://ai.google.dev/gemini-api/docs/models chọn model Flash mới nhất.
+Tên model đọc từ biến môi trường vì tên model đổi theo thời gian:
+  GEMINI_MODEL        model chữ (tin tức, joke, viết prompt ảnh)
+  GEMINI_IMAGE_MODEL  model tạo ảnh
+Nếu gặp lỗi 404 thì vào https://ai.google.dev/gemini-api/docs/models chọn đúng tên model.
 """
+import base64
 import json
 import os
 import re
+import time
 
 import requests
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_IMAGE_MODEL = "gemini-2.5-flash-image"
 
 
 def _extract_json(text: str):
@@ -23,11 +28,28 @@ def _extract_json(text: str):
     return json.loads(text[start : end + 1])
 
 
-def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, timeout: int = 90):
-    """Trả về (text, sources). sources là list {title, url} khi grounded=True."""
+def _post(model: str, body: dict, timeout: int):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("Thiếu GEMINI_API_KEY")
+    for attempt in range(3):
+        r = requests.post(
+            f"{API_BASE}/{model}:generateContent",
+            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+            json=body,
+            timeout=timeout,
+        )
+        if r.status_code in (429, 503) and attempt < 2:
+            time.sleep(15 * (attempt + 1))  # hết lượt/quá tải tạm thời: chờ rồi thử lại
+            continue
+        break
+    if r.status_code != 200:
+        raise RuntimeError(f"Gemini {r.status_code} ({model}): {r.text[:300]}")
+    return r.json()
+
+
+def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, timeout: int = 90):
+    """Trả về (text, sources). sources là list {title, url} khi grounded=True."""
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
     body = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -35,15 +57,7 @@ def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, t
     }
     if grounded:
         body["tools"] = [{"google_search": {}}]
-    r = requests.post(
-        f"{API_BASE}/{model}:generateContent",
-        headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-        json=body,
-        timeout=timeout,
-    )
-    if r.status_code != 200:
-        raise RuntimeError(f"Gemini {r.status_code}: {r.text[:300]}")
-    data = r.json()
+    data = _post(model, body, timeout)
     cand = (data.get("candidates") or [{}])[0]
     text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
     sources = []
@@ -57,3 +71,24 @@ def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, t
 def generate_json(prompt: str, **kw):
     text, sources = generate(prompt, **kw)
     return _extract_json(text), sources
+
+
+def generate_image(prompt: str, reference_png: bytes | None = None, *, timeout: int = 150) -> bytes:
+    """Tạo ảnh, trả về bytes (PNG/JPEG). reference_png là ảnh nhân vật để giữ đúng hình dáng."""
+    model = os.environ.get("GEMINI_IMAGE_MODEL") or DEFAULT_IMAGE_MODEL
+    parts = []
+    if reference_png:
+        parts.append({"inlineData": {"mimeType": "image/png", "data": base64.b64encode(reference_png).decode()}})
+    parts.append({"text": prompt})
+    body = {
+        "contents": [{"role": "user", "parts": parts}],
+        "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]},
+    }
+    data = _post(model, body, timeout)
+    for cand in data.get("candidates", []):
+        for p in cand.get("content", {}).get("parts", []):
+            blob = p.get("inlineData") or p.get("inline_data")
+            if blob and blob.get("data"):
+                return base64.b64decode(blob["data"])
+    reason = (data.get("candidates") or [{}])[0].get("finishReason", "không rõ")
+    raise RuntimeError(f"Model không trả về ảnh (finishReason: {reason})")

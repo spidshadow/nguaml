@@ -27,12 +27,22 @@ function idbGet(key) {
 
 function renderQuote(q) {
   const media = q.image
-    ? h("img", { class: "quote-img", src: q.image, alt: "Ngựa ml: " + q.action, loading: "lazy" })
+    ? h("img", { class: "quote-img", src: q.image, alt: q.image_desc || "Ngựa ml: " + q.action, loading: "lazy" })
     : h("div", { class: "quote-fallback", "aria-hidden": "true" }, "🐴");
   return h("section", { class: "card quote-card" }, media,
     h("div", { class: "quote-body" },
       h("p", { class: "quote-text" }, q.text),
-      h("p", { class: "quote-action" }, "Ngựa ml đang " + q.action)));
+      h("p", { class: "quote-action" }, q.image_desc || "Ngựa ml đang " + q.action),
+      q.image_prompt ? h("details", { class: "prompt" }, h("summary", {}, "Prompt ảnh hôm nay"), h("p", {}, q.image_prompt)) : null));
+}
+
+function renderOnThisDay(o) {
+  if (!o || !o.items || !o.items.length) return null;
+  return card("Ngày này năm xưa · " + o.date_label,
+    o.items.map((e) => h("div", { class: "item" },
+      h("span", { class: "year" }, String(e.year)),
+      h("span", { class: "title" }, e.title),
+      h("div", { class: "sub" }, (e.detail ? e.detail + " " : "") + "(" + e.years_ago + " năm trước)"))));
 }
 
 function renderPrivate(p, briefDate) {
@@ -51,26 +61,42 @@ function renderPrivate(p, briefDate) {
     rows.length ? rows : h("p", { class: "private-empty" }, "Hôm nay không có họp, email quan trọng hay task đến hạn."));
 }
 
+function renderNews(cats) {
+  const saved = localStorage.getItem("tab");
+  let current = cats.some((c) => c.id === saved) ? saved : cats[0]?.id;
+  const panel = h("div", { class: "news-panel" });
+  const chips = h("div", { class: "chips", role: "tablist" });
+  function paint() {
+    chips.replaceChildren(...cats.map((c) => h("button", {
+      class: "chip" + (c.id === current ? " active" : ""), role: "tab", "aria-selected": String(c.id === current),
+      onclick: () => { current = c.id; localStorage.setItem("tab", c.id); paint(); },
+    }, c.name)));
+    const c = cats.find((x) => x.id === current);
+    panel.replaceChildren(...(c.items.length
+      ? c.items.map((n, i) => h("div", { class: "item" },
+          h("span", { class: "num" }, String(i + 1)),
+          n.url ? h("a", { class: "title", href: n.url, target: "_blank", rel: "noopener noreferrer" }, n.title) : h("span", { class: "title" }, n.title),
+          h("div", { class: "sub" }, n.summary + (n.source ? " (" + n.source + ")" : ""))))
+      : [h("p", { class: "private-empty" }, c.failed ? "Hôm nay chưa lấy được tin mục này." : "Chưa có tin phù hợp.")]));
+  }
+  paint();
+  return h("section", { class: "card" }, h("h2", {}, "Tin sáng"), chips, panel);
+}
+
 function render(d, priv) {
   $("#date").textContent = d.date_label;
   const app = $("#app");
   app.replaceChildren(
     renderQuote(d.quote),
     renderPrivate(priv, d.date),
-    card("Lịch thi đấu hôm nay",
+    card("Lịch LCP hôm nay",
       d.schedule.length
         ? d.schedule.map((s) => h("div", { class: "item" }, h("span", { class: "time" }, s.time),
-            h("span", { class: "title" }, s.match), h("div", { class: "sub" }, s.league)))
-        : h("p", { class: "private-empty" }, d.news_failed ? "Không lấy được lịch hôm nay." : "Hôm nay chưa có trận nào được xác nhận.")),
-    card("Tin sáng",
-      d.headlines.length
-        ? d.headlines.map((n) => h("div", { class: "item" }, h("span", { class: "tag" }, n.category),
-            h("span", { class: "title" }, n.title), h("div", { class: "sub" }, n.summary + (n.source ? " (" + n.source + ")" : ""))))
-        : h("p", { class: "private-empty" }, "Chưa lấy được tin hôm nay.")),
-    card("Joke of the day", h("p", { class: "joke" }, d.joke)),
-    d.sources?.length
-      ? h("div", { class: "sources" }, d.sources.map((s) => h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, s.title || "nguồn")))
-      : null
+            h("span", { class: "title" }, s.match), s.stage ? h("div", { class: "sub" }, s.stage) : null))
+        : h("p", { class: "private-empty" }, "Hôm nay không có trận LCP trong lịch.")),
+    renderOnThisDay(d.on_this_day),
+    renderNews(d.categories || []),
+    card("Joke of the day", h("p", { class: "joke" }, d.joke))
   );
   $("#updated").textContent = "Cập nhật: " + new Date(d.generated_at).toLocaleString("vi-VN");
 }
