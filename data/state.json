@@ -2,6 +2,7 @@
   "used_quote_ids": [
     2,
     3,
+    4,
     6,
     8,
     9,
@@ -37,13 +38,14 @@
     "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
     "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật.",
     "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn.",
-    "Hỏi: Vì sao caption luôn viết xong mới nghĩ ra câu hay hơn? Đáp: Vì não hoạt động theo quy tắc 'sau khi đăng mới tỉnh'."
+    "Hỏi: Vì sao caption luôn viết xong mới nghĩ ra câu hay hơn? Đáp: Vì não hoạt động theo quy tắc 'sau khi đăng mới tỉnh'.",
+    "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật."
   ],
   "history": [
     {
       "date": "2026-12-09",
-      "id": 28,
-      "text": "Mình hứa sẽ chăm chỉ. Từ ngày mai.",
+      "id": 4,
+      "text": "Ai bảo Faker cân team? Mình cân được nguyên bao cỏ nè.",
       "image": null,
       "desc": null
     }
