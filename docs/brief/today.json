@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T04:37:56+07:00",
+  "generated_at": "2026-12-09T04:44:46+07:00",
   "quote": {
-    "id": 19,
-    "text": "Ngoại ngữ của mình: 'hello', 'thank you', và 'cho xin thêm cà rốt'. Đủ sống rồi.",
-    "action": "cầm tờ giấy ghi 3 từ tiếng Anh, vẫy tay chào, tay kia cầm củ cà rốt",
+    "id": 12,
+    "text": "Cố lên nha. Mệt thì mượn cái bụng bông của mình mà gục.",
+    "action": "dang hai tay, ngồi tư thế sẵn sàng đỡ, bụng phồng mềm mại",
     "image": null,
     "image_prompt": null,
     "image_desc": null
@@ -52,5 +52,5 @@
       "failed": true
     }
   ],
-  "joke": "Thằng bạn rank Đồng bảo: 'Tao chỉ không muốn leo thôi.' Ừ, thang máy cũng không muốn chở mày."
+  "joke": "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường."
 }
