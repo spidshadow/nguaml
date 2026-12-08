@@ -1,11 +1,11 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T04:51:41+07:00",
+  "generated_at": "2026-12-09T04:53:38+07:00",
   "quote": {
-    "id": 20,
-    "text": "Thứ Hai mình đứng bằng 3 chân. Chân còn lại vẫn đang ở cuối tuần.",
-    "action": "đứng khập khiễng, một chân sau giơ lên, kéo theo chiếc vali nhỏ",
+    "id": 10,
+    "text": "Nghe nói uống nhiều nước tốt cho da. Mình uống cả ly rồi, da vẫn là vải bông.",
+    "action": "ôm ly nước to hơn đầu, bụng tròn căng, soi gương sờ má",
     "image": null,
     "image_prompt": null,
     "image_desc": null
@@ -52,5 +52,5 @@
       "failed": true
     }
   ],
-  "joke": "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường."
+  "joke": "Hỏi: Làm content lúc nào vui nhất? Đáp: Lúc bấm Publish. Buồn nhất: lúc thấy lỗi chính tả sau 3 giây."
 }

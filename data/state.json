@@ -6,6 +6,7 @@
     6,
     8,
     9,
+    10,
     12,
     13,
     15,
@@ -45,13 +46,14 @@
     "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật.",
     "Thằng bạn rank Đồng bảo: 'Tao chỉ không muốn leo thôi.' Ừ, thang máy cũng không muốn chở mày.",
     "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
-    "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường."
+    "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
+    "Hỏi: Làm content lúc nào vui nhất? Đáp: Lúc bấm Publish. Buồn nhất: lúc thấy lỗi chính tả sau 3 giây."
   ],
   "history": [
     {
       "date": "2026-12-09",
-      "id": 20,
-      "text": "Thứ Hai mình đứng bằng 3 chân. Chân còn lại vẫn đang ở cuối tuần.",
+      "id": 10,
+      "text": "Nghe nói uống nhiều nước tốt cho da. Mình uống cả ly rồi, da vẫn là vải bông.",
       "image": null,
       "desc": null
     }
