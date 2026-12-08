@@ -39,6 +39,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
@@ -48,12 +49,12 @@ jobs:
           MS_TENANT: ${{ vars.MS_TENANT }}
         run: python scripts/build_brief.py
 
-      - name: Commit phần công khai (không gồm họp/email/task)
+      - name: Commit phần công khai (tin tức, quote, ảnh; không gồm họp/email/task)
         if: env.DRY_RUN != '1'
         run: |
           git config user.name "ngua-ml-bot"
           git config user.email "ngua-ml-bot@users.noreply.github.com"
-          git add docs/brief/today.json data/state.json
+          git add -A docs data/state.json
           git diff --staged --quiet || git commit -m "brief $(TZ=Asia/Ho_Chi_Minh date +%F)"
           git push
 
