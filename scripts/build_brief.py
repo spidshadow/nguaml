@@ -94,7 +94,7 @@ Chỉ trả về JSON: {{"items":[{{"index":0,"title":"","summary":""}}]}}"""
 def news_from_search(cat, n, today_str):
     prefer = real_urls(cat.get("sources", []))
     prefer_txt = (
-        "Ưu tiên lấy tin từ các nguồn sau, chỉ dùng nguồn khác khi các nguồn này không có tin phù hợp:\n"
+        "Ưu tiên lấy tin từ các nguồn sau; nếu chưa đủ tin nổi bật thì bổ sung từ nguồn uy tín khác qua Google:\n"
         + "\n".join(f"- {u}" for u in prefer)
         if prefer
         else "Dùng các nguồn báo chính thống, uy tín."
@@ -102,6 +102,7 @@ def news_from_search(cat, n, today_str):
     prompt = f"""Hôm nay là {today_str} (giờ Việt Nam). Dùng Google Search tìm tin MỚI NHẤT (24-48 giờ qua).
 Lĩnh vực: {cat['name']}. Nội dung cần: {cat['topics']}
 {prefer_txt}
+{cat.get('hint', '')}
 
 Chọn đúng tối đa {n} tin NỔI BẬT NHẤT, không trùng nội dung. Tiếng Việt tự nhiên, giữ nguyên thuật ngữ và tên riêng tiếng Anh.
 Mỗi tóm tắt tối đa 25 từ. Không bịa: nếu không đủ {n} tin đáng tin thì trả ít hơn.

@@ -9,38 +9,49 @@
       "name": "LoL Esports",
       "topics": "Tin LoL esports: LCP và các đội Việt Nam, giải quốc tế, chuyển nhượng, patch, kết quả trận đáng chú ý.",
       "sources": [
-        "https://trang-a.com",
-        "https://trang-b.com"
+        "https://www.sheepesports.com/en/lol/recent"
       ],
-      "rss": []
+      "rss": [],
+      "hint": "Nguồn ưu tiên số 1 là Sheep Esports (tài khoản X @Sheep_Esports và trang sheepesports.com, tin chuyển nhượng, rò rỉ, phỏng vấn LoL). Bài tiếng Anh thì dịch và tóm tắt sang tiếng Việt. Bổ sung thêm tin LCP và các đội Việt Nam từ các báo esports uy tín khác nếu cần."
     },
     {
       "id": "the_thao",
       "name": "Thể thao",
       "topics": "Bóng đá Việt Nam và quốc tế, các giải lớn, thể thao nổi bật khác.",
-      "sources": [],
-      "rss": []
+      "sources": [
+        "https://znews.vn/the-thao.html"
+      ],
+      "rss": [],
+      "hint": "Ưu tiên tin trên znews.vn, bổ sung từ các báo uy tín khác qua Google để đủ tin nổi bật."
     },
     {
       "id": "manga_anime",
       "name": "Manga / Anime",
       "topics": "Manga và anime: phát hành mới, công bố mùa mới, tin nhà xuất bản và studio, phim chuyển thể.",
       "sources": [],
-      "rss": []
+      "rss": [],
+      "hint": "znews.vn ít có mục này, hãy ưu tiên znews.vn nếu có tin phù hợp, còn lại tổng hợp từ các trang tin manga/anime uy tín qua Google."
     },
     {
       "id": "giai_tri",
       "name": "Giải trí (phim ảnh)",
       "topics": "Phim chiếu rạp và streaming, trailer, phòng vé, giải thưởng, tin diễn viên và đạo diễn.",
-      "sources": [],
-      "rss": []
+      "sources": [
+        "https://znews.vn/giai-tri.html"
+      ],
+      "rss": [],
+      "hint": "Ưu tiên tin phim ảnh trên znews.vn, bổ sung từ các nguồn uy tín khác qua Google."
     },
     {
       "id": "thoi_su",
       "name": "Thời sự",
       "topics": "Tin thời sự trong nước và quốc tế quan trọng nhất trong ngày.",
-      "sources": [],
-      "rss": []
+      "sources": [
+        "https://znews.vn/xa-hoi.html",
+        "https://lifestyle.zingnews.vn/the-gioi.html"
+      ],
+      "rss": [],
+      "hint": "Ưu tiên znews.vn (mục xã hội và thế giới), bổ sung từ các báo chính thống khác qua Google."
     }
   ],
   "schedule": {
