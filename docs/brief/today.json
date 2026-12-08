@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-07",
-  "date_label": "Thứ Hai, 07/12/2026",
-  "generated_at": "2026-12-07T09:00:29+07:00",
+  "date": "2026-12-08",
+  "date_label": "Thứ Ba, 08/12/2026",
+  "generated_at": "2026-12-08T09:00:04+07:00",
   "quote": {
-    "id": 9,
-    "text": "Trời đẹp ghê, mình ra ngoài đi dạo... ủa sao tự nhiên lại nằm ở nhà rồi?",
-    "action": "đứng ở cửa mang một chiếc giày, mặt ngơ ngác nhìn ra sân",
+    "id": 23,
+    "text": "Ngựa không biết bay, nhưng ngựa ngã rất nghệ thuật.",
+    "action": "đang ngã theo tư thế dang tay như vũ công ba lê, xung quanh bay lả tả những chiếc lá",
     "image": null
   },
   "headlines": [],
   "schedule": [],
   "sources": [],
   "news_failed": true,
-  "joke": "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật."
+  "joke": "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn."
 }
