@@ -1,14 +1,14 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T04:59:10+07:00",
+  "generated_at": "2026-12-09T09:00:25+07:00",
   "quote": {
-    "id": 21,
-    "text": "Đồng hồ báo 8 giờ. Mình nói 'còn sớm mà'. 8 giờ 30. Mình nói 'hmm'.",
-    "action": "ngồi trên giường nhìn đồng hồ, tóc rối tung, mắt lờ đờ",
+    "id": 17,
+    "text": "Cà phê làm mình tỉnh táo hơn. Tỉnh táo nghĩa là nhìn tường 20 phút.",
+    "action": "ôm tách cà phê bốc khói, mắt mở to nhìn thẳng vào bức tường trống",
     "image": null,
-    "image_prompt": "Keep the character exactly as in the reference image: same body shape, fur color, ears, mane, eyes and accessories. The cute plush horse sits lazily on a cozy unmade bed, wrapped in a soft pastel blanket. It has a messy ruffled mane and sleepy, dazed half-open eyes, staring blankly at a small cute alarm clock on a tiny bedside table with a delightfully clueless expression. 2D cute chibi sticker art style, soft smooth outlines, flat colors, soft pastel color palette. Clean simple background, 1:1 square composition, character centered in the lower half, leaving generous empty space at the top. No text, no letters, no logos, no watermark.",
-    "image_desc": "Chú ngựa bông ngồi trên giường với mái tóc rối, mắt lờ đờ nhìn đồng hồ báo thức đầy ngơ ngác."
+    "image_prompt": "Keep the character exactly as in the reference image: same body shape, fur color, ears, mane, eyes and accessories. The cute plush horse is sitting upright on a cozy pastel floor, holding a large ceramic mug of steaming coffee with both front hooves. It has comically wide, unblinking eyes and an adorably blank, zoned-out facial expression, staring straight ahead at an empty wall. Gentle steam wisps rise from the warm cup. Minimalist cozy interior setting, simple pastel wall background, soft clean outlines, flat vector sticker aesthetic. Centered composition, balanced framing with ample negative space at the top, square 1:1 aspect ratio. No text, no letters, no logos, no watermark.",
+    "image_desc": "Ngựa bông ôm tách cà phê bốc khói, mở to mắt ngơ ngác nhìn vào bức tường trống."
   },
   "schedule": [],
   "on_this_day": {
@@ -52,5 +52,5 @@
       "failed": true
     }
   ],
-  "joke": "Tôi tự hứa làm xong clip rồi mới được chơi game. Kết quả là clip chưa đâu vào đâu, nhưng tôi đã leo được 3 bậc rank nhờ... nghỉ giải lao giữa giờ."
+  "joke": "Nghe bảo làm content stress quá thì nên ra ngoài 'chạm vào cỏ' để tìm cảm hứng. Tôi vừa ra công viên đứng cả buổi, bấm phím F mãi mà chả thấy hiện nút tương tác."
 }
