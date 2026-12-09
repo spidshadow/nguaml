@@ -52,26 +52,30 @@ def fetch_one(url, cutoff):
             k = _local(ch.tag)
             if k == "link":
                 f["link"] = ch.get("href") or (ch.text or "").strip()
-            elif k in ("title", "description", "summary", "pubDate", "published", "updated"):
+            elif k in ("title", "description", "summary", "pubDate", "published", "updated", "source"):
                 f[k] = ch.text or ""
         when = _parse_date(f.get("pubDate") or f.get("published") or f.get("updated"))
         if when and when < cutoff:
             continue
         if not f.get("title") or not f.get("link", "").startswith("http"):
             continue
+        title = _clean(f["title"], 200)
+        src_name = (f.get("source") or "").strip() or host
+        if f.get("source") and title.endswith(" - " + src_name):  # Google News gắn tên báo cuối tiêu đề
+            title = title[: -len(src_name) - 3].strip()
         out.append(
             {
-                "title": _clean(f["title"], 200),
-                "snippet": _clean(f.get("description") or f.get("summary"), 300),
+                "title": title,
+                "snippet": "" if host == "news.google.com" else _clean(f.get("description") or f.get("summary"), 300),
                 "url": f["link"],
-                "source": host,
+                "source": src_name,
                 "when": when.isoformat() if when else None,
             }
         )
     return out
 
 
-def fetch_all(urls, hours=48, limit=40):
+def fetch_all(urls, hours=72, limit=40):
     cutoff = datetime.now(timezone.utc) - timedelta(hours=hours)
     items = []
     for u in urls:
@@ -79,5 +83,11 @@ def fetch_all(urls, hours=48, limit=40):
             items.extend(fetch_one(u, cutoff))
         except Exception as e:  # noqa: BLE001 - một feed hỏng không được làm sập cả bản tin
             _log(f"{u}: {type(e).__name__}: {e}")
-    items.sort(key=lambda i: i["when"] or "", reverse=True)
-    return items[:limit]
+    seen, uniq = set(), []
+    for it in sorted(items, key=lambda i: i["when"] or "", reverse=True):
+        k = re.sub(r"\W+", "", it["title"].lower())[:60]
+        if k in seen:
+            continue
+        seen.add(k)
+        uniq.append(it)
+    return uniq[:limit]

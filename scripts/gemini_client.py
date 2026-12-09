@@ -21,11 +21,30 @@ FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.6-flas
 FALLBACK_IMAGE_MODELS = ["gemini-3.1-flash-image", "gemini-3-pro-image"]
 
 
+_last_call = 0.0
+
+
+def _throttle():
+    """Gói miễn phí chỉ cho ~5 lượt/phút với một số model, nên giãn cách mọi lần gọi."""
+    global _last_call
+    gap = float(os.environ.get("GEMINI_MIN_INTERVAL") or 13)
+    wait = _last_call + gap - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    _last_call = time.time()
+
+
 def _candidates(first: str, fallbacks: list) -> list:
     return [first] + [m for m in fallbacks if m != first]
 
 
+_blocked = {}  # loại cuộc gọi ("search"/"plain") đã bị 429 ở mọi model trong lần chạy này
+
+
 def _post_with_fallback(models: list, body: dict, timeout: int):
+    kind = "search" if body.get("tools") else "plain"
+    if kind in _blocked:  # đã thử hết model rồi, không đốt thêm thời gian
+        raise RuntimeError(_blocked[kind])
     last = None
     for m in models:
         try:
@@ -37,6 +56,9 @@ def _post_with_fallback(models: list, body: dict, timeout: int):
                 raise
             why = "404" if msg.startswith("Gemini 404") else "429 hết lượt"
             print(f"[gemini] model {m} không dùng được ({why}), thử model khác", flush=True)
+    if str(last).startswith("Gemini 429"):
+        _blocked[kind] = str(last)
+        print(f"[gemini] mọi model đều 429 với loại gọi '{kind}', bỏ qua loại này đến hết lần chạy", flush=True)
     raise last
 
 
@@ -55,15 +77,17 @@ def _post(model: str, body: dict, timeout: int):
     if not key:
         raise RuntimeError("Thiếu GEMINI_API_KEY")
     for attempt in range(3):
+        _throttle()
         r = requests.post(
             f"{API_BASE}/{model}:generateContent",
             headers={"x-goog-api-key": key, "Content-Type": "application/json"},
             json=body,
             timeout=timeout,
         )
-        if r.status_code in (429, 503) and attempt < 1:
-            time.sleep(20)  # hết lượt/quá tải tạm thời: chờ một lần rồi thử lại, vẫn lỗi thì đổi model
-        break
+        if r.status_code == 503 and attempt < 2:
+            time.sleep(10)  # quá tải tạm thời: chờ rồi thử lại
+            continue
+        break  # 429 thì đổi model luôn, thử lại cùng model không giúp ích
     if r.status_code != 200:
         raise RuntimeError(f"Gemini {r.status_code} ({model}): {r.text[:300]}")
     return r.json()

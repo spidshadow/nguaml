@@ -66,8 +66,26 @@ def pick_quote(quotes, state, rng):
 
 
 # ---------- Tin tức: mỗi lĩnh vực một lần gọi ----------
+def _gnews(q, lang="vi"):
+    from urllib.parse import quote_plus
+    loc = "hl=vi&gl=VN&ceid=VN:vi" if lang == "vi" else "hl=en-US&gl=US&ceid=US:en"
+    return f"https://news.google.com/rss/search?q={quote_plus(q)}&{loc}"
+
+
+# Google News RSS: miễn phí, không tốn hạn mức Gemini Search, tin có link thật.
+# Muốn đổi nguồn thì điền "rss" trong config.json (ưu tiên hơn danh sách này).
+DEFAULT_GNEWS = {
+    "lol": [_gnews("site:sheepesports.com when:3d", "en"), _gnews("LCP Liên Minh Huyền Thoại when:2d"),
+            _gnews("League of Legends esports when:1d", "en")],
+    "the_thao": [_gnews("site:znews.vn bóng đá when:1d"), _gnews("thể thao nổi bật when:1d")],
+    "manga_anime": [_gnews("manga anime when:2d"), _gnews("anime mùa mới when:3d")],
+    "giai_tri": [_gnews("site:znews.vn phim when:2d"), _gnews("phim chiếu rạp phòng vé when:2d")],
+    "thoi_su": [_gnews("site:znews.vn thời sự when:1d"), _gnews("tin thế giới nổi bật when:1d")],
+}
+
+
 def news_from_feeds(cat, n, today_str):
-    items = feeds.fetch_all(real_urls(cat.get("rss", [])))
+    items = feeds.fetch_all(real_urls(cat.get("rss", [])) or DEFAULT_GNEWS.get(cat["id"], []))
     if not items:
         return None
     listing = "\n".join(
@@ -125,8 +143,8 @@ def get_category(cat, n, today_str):
         ]
         return base
     try:
-        res = news_from_feeds(cat, n, today_str) if real_urls(cat.get("rss", [])) else None
-        if res is None:
+        res = news_from_feeds(cat, n, today_str)
+        if res is None:  # RSS không có bài nào thì mới dùng Google Search của Gemini
             res = news_from_search(cat, n, today_str)
         base["items"], base["sources"] = res
     except Exception as e:  # noqa: BLE001
@@ -192,6 +210,8 @@ def make_daily_image(quote, cfg, now, today_str):
     except Exception as e:  # noqa: BLE001
         log(f"viết prompt ảnh lỗi: {e}")
         return
+    if not ic.get("generate", True):
+        return  # chỉ viết prompt (hiện trong app để dán vào Gemini), không gọi API vẽ ảnh nên không tốn phí
     rel = f"img/daily/{now:%Y-%m-%d}.jpg"
     try:
         if daily_image.render(quote["image_prompt"], ROOT / ic.get("reference", ""), ROOT / "docs" / rel):
