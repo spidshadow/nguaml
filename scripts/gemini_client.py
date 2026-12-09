@@ -46,15 +46,19 @@ def _post_with_fallback(models: list, body: dict, timeout: int):
     if kind in _blocked:  # đã thử hết model rồi, không đốt thêm thời gian
         raise RuntimeError(_blocked[kind])
     last = None
+    started = time.time()
     for m in models:
+        if last is not None and time.time() - started > 240:  # tránh chạy quá giới hạn 10 phút của workflow
+            break
         try:
             return _post(m, body, timeout)
         except RuntimeError as e:
             last = e
             msg = str(e)
-            if not (msg.startswith("Gemini 404") or msg.startswith("Gemini 429")):
+            if not msg.startswith(("Gemini 404", "Gemini 429", "Gemini timeout", "Gemini 5")):
                 raise
-            why = "404" if msg.startswith("Gemini 404") else "429 hết lượt"
+            why = next((v for k, v in (("Gemini 404", "404"), ("Gemini 429", "429 hết lượt"),
+                                       ("Gemini timeout", "quá thời gian chờ")) if msg.startswith(k)), "lỗi máy chủ")
             print(f"[gemini] model {m} không dùng được ({why}), thử model khác", flush=True)
     if str(last).startswith("Gemini 429"):
         _blocked[kind] = str(last)
@@ -78,12 +82,15 @@ def _post(model: str, body: dict, timeout: int):
         raise RuntimeError("Thiếu GEMINI_API_KEY")
     for attempt in range(3):
         _throttle()
-        r = requests.post(
-            f"{API_BASE}/{model}:generateContent",
-            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-            json=body,
-            timeout=timeout,
-        )
+        try:
+            r = requests.post(
+                f"{API_BASE}/{model}:generateContent",
+                headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                json=body,
+                timeout=timeout,
+            )
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+            raise RuntimeError(f"Gemini timeout ({model}): {type(e).__name__}") from e
         if r.status_code == 503 and attempt < 2:
             time.sleep(10)  # quá tải tạm thời: chờ rồi thử lại
             continue
@@ -93,7 +100,7 @@ def _post(model: str, body: dict, timeout: int):
     return r.json()
 
 
-def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, timeout: int = 90):
+def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, timeout: int = 75):
     """Trả về (text, sources). sources là list {title, url} khi grounded=True."""
     model = os.environ.get("GEMINI_MODEL") or DEFAULT_MODEL
     body = {
