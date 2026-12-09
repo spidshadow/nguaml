@@ -1,12 +1,13 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T16:28:29+07:00",
+  "generated_at": "2026-12-09T16:46:00+07:00",
   "quote": {
-    "id": 11,
-    "text": "Họp 8h sáng là âm mưu của loài người. Ngựa xin phép ngủ gật có tâm.",
-    "action": "ngồi họp trước laptop, mắt nhắm, đầu gật gù, bút trượt khỏi móng",
-    "image": "img/quote-11.png",
+    "id": 49,
+    "text": "Tập tạ cùng mini: mini nâng một cọng cỏ, mình nâng cả bao. Cân team ổn.",
+    "action": "Ngựa ml nâng bao cỏ lên đầu, Ngựa ml mini nâng một cọng cỏ nhỏ xíu, cả hai mặt rất tự hào",
+    "mini": true,
+    "image": "img/quote-49.png",
     "image_prompt": null,
     "image_desc": null
   },
@@ -21,32 +22,32 @@
       "name": "LoL Esports",
       "items": [
         {
-          "title": "Riot Games cập nhật Bộ quy tắc 2027 cấm tuyển thủ tham gia thị trường dự đoán",
-          "summary": "Riot Games cấm các tuyển thủ esports tham gia thị trường dự đoán game.",
+          "title": "Riot Games cấm tuyển thủ cá cược",
+          "summary": "Riot Games cập nhật Bộ quy tắc ứng xử 2027, cấm tuyển thủ tham gia thị trường dự đoán.",
           "source": "Sheep Esports",
           "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPUGZIMXhLV0pZeUI5V3dIS0RvV0IwVFhPV21iSndfejBsei1kMHNmbFNPWTlkUG13VU0zel92VWgzLU5YYzREeHRuNUg3alVQZDA3Q0MzcXphZXZyVERDZ2hmMVdZcUpIOTNGU3lEYlQ4enpwNGNySUE5cVdWM056RkxWbktpaDM0N0t4dzVlMVhLOEtrSUZ2LUgxVk4welpIT2tTNExmcklzLThXWEJCLU5lOTdOUHlaMWNXNlZWNUl0NFQzeHRoQ29sZkU?oc=5"
         },
         {
-          "title": "CTBC Flying Oyster chiêu mộ lại Jungler JunJia cho mùa giải LCP 2027",
-          "summary": "CTBC Flying Oyster đưa JunJia trở lại để tái thiết đội hình LCP 2027.",
+          "title": "CTBC Flying Oyster chiêu mộ JunJia",
+          "summary": "Jungler JunJia tái hợp CTBC Flying Oyster để xây dựng lại đội hình cho mùa giải LCP 2027.",
           "source": "EGamersWorld",
           "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQcTR2TlJfcUdsVkxjaXNqZW1xZmdsQWVscnpqNHNBdWsyajN3Mko3VjNPSVhuYVJtX3pMdkVDWlRwNjBuWTAyc3lMdTZyTW5ENTNHTkJXbXhMSUsweDBlUlJhMjZ4RTZ4NlpBVnd0MzhHWFAzSnRxczhJeEplM3h4aXNkSndJN2VkOXloNTdTdjBLUnBMakxEMDVqcmxRbjRsdHc?oc=5"
         },
         {
-          "title": "Cập nhật đội hình LCK 2027: Zeus tái hợp T1, Viper dẫn dắt DRX",
-          "summary": "Zeus quay lại T1 và Viper gia nhập DRX trong đội hình LCK 2027.",
+          "title": "Cập nhật đội hình LCK 2027",
+          "summary": "Zeus quay lại T1 và Viper dẫn dắt đội hình mới của DRX cho mùa giải 2027.",
           "source": "Howl.Link",
           "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5kWTcwRGczRndaQnlFUlVSa0U3VkRocEp4UmNCbUp5RTZfUnB3REU3aWxZbWRiTEVjY2Fv?oc=5"
         },
         {
-          "title": "Riot Games chính thức mang Liên Minh Huyền Thoại và TFT lên nền tảng Roblox",
-          "summary": "Riot Games ra mắt các tựa game LoL và TFT trên Roblox.",
+          "title": "Riot đưa LoL và TFT lên Roblox",
+          "summary": "Riot Games chính thức ra mắt các tựa game LoL và TFT trên nền tảng Roblox.",
           "source": "Esports.gg",
           "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5xeVFRNFYwOUZ3Y0ExLXRQY0xWRjZuaG1iTG5CVkwyNnBKakJDczBoWFE1VDI3cGlMQ2E0NUdsY3V4RW1iWm9OdmtyM2JtaGhva3JhZHhJdUlENVlTOGdBOTgtUQ?oc=5"
         },
         {
-          "title": "LPL 2027 công bố thể thức mới với loạt trận BO1 cấm chọn mù",
-          "summary": "LPL 2027 áp dụng thể thức thi đấu BO1 cấm chọn mù mới.",
+          "title": "LPL 2027 áp dụng thể thức mới",
+          "summary": "Giải đấu LPL 2027 công bố thể thức thi đấu mới với loạt trận BO1 chọn ẩn.",
           "source": "WIN.GG",
           "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9rWnUxSkI5QUZES3RoaHloVkdnLTVtdDNVXzdWQWNxT0lldnJKYWpkZkwteUpxSjNFVm5kTWpwWHlHbFl1bmc?oc=5"
         }
@@ -59,34 +60,34 @@
       "name": "Thể thao",
       "items": [
         {
-          "title": "Tuyển Việt Nam có thể dự Nations League châu Á?",
+          "title": "Tuyển Việt Nam sẽ dự Nations League châu Á?",
           "summary": "Đội tuyển Việt Nam đứng trước cơ hội tham dự giải đấu UEFA Nations League phiên bản châu Á trong thời gian tới.",
           "source": "Znews",
           "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQellhYjB4WVRCTm1QNlVfNUVBWEExYmxuLXhtZjVtVndfalBuRG5JQ2VCUkhpbEg5Z1FMTzZMM3RwUGR2Wm9hYUF6eEhLYWMyQkJWMXM5aDFPNjB6RzdJVGhXb0lITjMxbXAtbVRNS0RyYmhuT1p0SE1PSmxKVHNtYWVB?oc=5"
         },
         {
-          "title": "MU được khuyên chiêu mộ tiền vệ Nusa",
-          "summary": "Giới chuyên môn nhận định Manchester United nên nhanh chóng chiêu mộ tài năng trẻ Nusa để tăng cường sức mạnh hàng công.",
+          "title": "MU nên chiêu mộ Nusa",
+          "summary": "Giới chuyên môn nhận định Manchester United nên cân nhắc chiêu mộ tài năng trẻ Antonio Nusa để tăng cường sức mạnh.",
           "source": "Znews",
           "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE0yWnhWMHJ1MFVUdllxS1FMT3pGMEhmQ0xFWk9xZ20wUEVIcXZETV9sNnRGZGlDUGRGTDF5OC12MUxJWlNBcWYtR1pBVjZHME5JeFpsX0Mwbno3Q2pnWFE?oc=5"
         },
         {
-          "title": "Võ sĩ gốc Việt thượng đài tại UFC 335",
-          "summary": "Võ sĩ gốc Việt chính thức bước lên sàn đấu đỉnh cao thế giới tại sự kiện võ thuật tổng hợp UFC 335.",
+          "title": "Liverpool học hỏi thương mại từ MU",
+          "summary": "Liverpool cần những chiến lược cụ thể để vươn tới đẳng cấp kinh doanh và thương mại hùng mạnh như đại kình địch MU.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNa3NuWjhINTdhQllvT2dwU2ZBM0NvLW9ISm5TT0pvZVJuY2JwWFRJbEhKbFFuSmd6d3NSY1FQYU5MeVVITUJuWURtMnJ3UUp1ZF9yYlNPZ2w4TEp4ek1HY0lkYUZ1OUZYTkFjVExjVm5DY3VfaDZYWlZGMmphVGtqZU5PTmtUR1JMZUZOV3RJc2dQNUEx?oc=5"
+        },
+        {
+          "title": "CLB Công an Hà Nội đấu đại diện Campuchia",
+          "summary": "CLB Công an Hà Nội chuẩn bị kỹ lưỡng trước cuộc đối đầu với đội bóng mạnh nhất đến từ Campuchia.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPMWFKSGRlQ1BVTnIwTUc4TU55bUZ5dGFGVFpXbndHOGtSYkdMU2RMQUx5cm5EME82VUlLRzlZVHE0ZTZHWDUxTndWaHpkQnFFQ2FTelpBVmNsWC00N2M5U201c1pMNkd6cFhxNnpPN3M4cUZsVnZNVkU2YUptV2ZId0o5TXlGQ1JHUVlGSnRZMG1UWk9rVGl4U2hXWjFHTThuYWc?oc=5"
+        },
+        {
+          "title": "Võ sĩ gốc Việt thượng đài ở UFC 335",
+          "summary": "Võ sĩ gốc Việt sẵn sàng bước lên võ đài danh giá UFC 335 để tranh tài với các đối thủ hàng đầu.",
           "source": "Znews",
           "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ZeXZTajQwSDlNVkF5SnZvQkFlUTNnd1ZfQjItTjZCQWVfQnBxVTVmOTV1THFMOWw5V09XeVlmRWFMMXRCdlpVRjRnQm13dXpVX2Y4akpXaWZZSEJaRV8tVHZTVm15ZmdQNEVwa2N4SWFhSkJVQnpVdQ?oc=5"
-        },
-        {
-          "title": "Chuyện gì đang xảy ra với Bayern Munich?",
-          "summary": "Đội bóng khổng lồ nước Đức Bayern Munich đang đối mặt với nhiều bất ổn và thách thức lớn trong mùa giải này.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBkdmlVMlNiVXprN0ZmQmdkUU9lbGFRMmMxa1VLT0EybGJIOXZXY05WZUZ5TEZWbDZreXR3bnJIbE8wbElOblhkVVBNb0dBMFRReElHblF2V2RhZE50NjZwUXZGQ0ptaW5OVmFwOUdWR0VMSkY5eVBZcFFsakIzQQ?oc=5"
-        },
-        {
-          "title": "Donnarumma mắc sai lầm khiến Man City trả giá",
-          "summary": "Thủ thành Donnarumma để lại vết gợn với pha xử lý bất cẩn, khiến Manchester City phải nhận kết quả cay đắng.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORGRXU2RGQVRVNkl5SUlMbjQ0YjVRa2RZejhnSk0zT0tPdUx6UFlXS0sxSHM1TXBtVjU0ZzRSMmpCN3dYbVZrbExyWUhiQjdoSTAtTG1tTEFrSkpvaGdPSTM1cTdHaDJGM2dHRkxlNHNRdnhidktkbmI5WERiTHdsejluQ0g?oc=5"
         }
       ],
       "sources": [],
@@ -97,32 +98,32 @@
       "name": "Manga / Anime",
       "items": [
         {
-          "title": "Jun Maeda qua đời ở tuổi 51",
-          "summary": "\"Phù thủy nước mắt\" Jun Maeda qua đời ở tuổi 51 sau thời gian chống chọi với bệnh ung thư vòm họng.",
+          "title": "Nhà biên kịch Jun Maeda qua đời",
+          "summary": "Phù thủy nước mắt Jun Maeda qua đời ở tuổi 51, để lại niềm tiếc thương sâu sắc cho làng anime.",
           "source": "Lag.vn",
           "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRnBCLUw0NU5YaE5PVmxwOC1nVzJiVlVFQWp2d0FmcGdKUWFfUXY3eTlMUmNObWhUbE56LWRtYXgxaTEzb0FQYlFpeVVNOFItdF8yT2h4NHcwVHNkUkVNdHZQTEtpQTF1Q1JYTGJDQTducUtWSTdaeHl3aGxnQ3M0dGFfblJNNkcyV0c5dXNrTm9QWkJBNTZtYkE5cTMxV050TGdzUUhsLXJ6eTNCbnhR0gGuAUFVX3lxTE83WnZWUEt2RFh1NDFVN2VBYU81bXFRb3dyblBNVjZ6eWhZaTl3UEdvdEpZYUotZDZZZGl1NHA4R21DQ2pkSTRJSk5lZVpHaGkwa0FJdW5rZkZDUFRlRGYzeFYtSk5KcWM5VUhVT08zbjhnVDFRR0RDazdRQm9FVl94OExNOFc5OUFwV3MwREFFTUM0NDZmeHJvWDJUWWNWMlExdzk2VWhxOThYajFUUQ?oc=5"
         },
         {
-          "title": "WIT STUDIO chuyển thể Kiss Shitai Otoko",
-          "summary": "Truyện ngắn Kiss Shitai Otoko của Taizan 5 được WIT STUDIO chuyển thể thành anime chiếu rạp năm 2027.",
+          "title": "WIT Studio chuyển thể Kiss Shitai Otoko",
+          "summary": "Truyện ngắn của Taizan 5 được WIT Studio chuyển thể thành anime chiếu rạp ra mắt năm 2027.",
           "source": "Lag.vn",
           "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQTzB6ZDZBZGFkR1pjRFZpMzhSVVRHcmNhRW5FbW5rUDBNZnpqN1pmUWxOYVdGa3JBV29NLWoyRUNuQ3oyZFFMYU0wUm5Najhzd3N5VW1EZmJ6bXB4QTB1dW5jTFBpVmhVLXVJN3lzTzRrbXZzSWJZUXh5c2FwaldjeURmMTNwc1JvLTVDLXV3d25INVXSAZIBQVVfeXFMUDFMTXhaVE9oX2huVnduSmtZeWVqaTJtYXhzR3ZjSUx2WjZTZlJvMDdUQXpHbWxzOW5uRVdtcnN6LXRaSWF6Zm93eTNoUlhMQkNOVW9FSU5Jb1VOUG0zWGstTG5WdE42UkxHVVZHREZqV05zczZERE4yTG94ZE5yNDNlNHR3R1R1V0IyeTUyTUpHNXc?oc=5"
         },
         {
-          "title": "Bất ngờ danh tính bà nội của Luffy",
-          "summary": "Tác giả Eiichiro Oda bất ngờ tiết lộ danh tính bà nội của Luffy trong One Piece.",
-          "source": "VOH",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSUJyYWdtcjItaUN3ZldsN1QyRVRwMGhRb3lUUWg2NGN6Q2tROHlJNjhGQ1pXa3ZZLXVoLXByaU9ZT0pSU0ctYUxRanM1VDRKbGdmMVlPQV9lTjF6RUZLWkY0Vm11T1ZtMThRLVJZVmRiRjAxZjMxdmtveDRoU3M4Vk1mLUE4RU81RlpmNW5RSUxUcHhxMUtNRkx4T3NSV09COHdlSnZsa1FlX0d1eFpxRVNodmMwR0t1R1E?oc=5"
+          "title": "One Piece phá vỡ lời cảnh báo của Oda",
+          "summary": "Arc Elbaf trong One Piece chính thức phá vỡ lời cảnh báo lớn nhất của Oda sau chap 1201.",
+          "source": "m.gamek.vn",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPc0pfbUN6NVlkbVZYSWVDa1lxT2hlblVySXZJcEJQVzdUbThmT1dmaWVkNEhzVy1GS0xscGZSdlRBY04tX0RfNUFsTG5MVXFacVdfQVhLTV9aUC04RjFQd1NNa29YbGdpRHFsMmFpWUdDblk3YlJBejZVY1pWb3VrY3ozUnVwSy03c1VDZ29Ha3E2VFAzN01VRnpmTDFWMlhoX1pOa19uX1N3SGVwRFFjcmYwRjE1MEVCbUhrSHU1QktuZkU?oc=5"
         },
         {
-          "title": "One Piece hé lộ hai movie mới và tạo hình trẻ của Gol D. Roger",
-          "summary": "Tác giả One Piece hé lộ lớn về hai movie mới cùng tạo hình trẻ trung của Gol D. Roger.",
+          "title": "Tác giả Oda hé lộ thông tin movie mới",
+          "summary": "Tác giả One Piece hé lộ thông tin về hai movie mới và tạo hình trẻ trung của Gol D. Roger.",
           "source": "m.gamek.vn",
           "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNazZkUmRrZGVjX0NoUW0zeEMwTEx2a3NOcXBaekJ5UFVpbEJJamVvcEtrZFlvVGVnUXdfZGlMbnFLam1oNzM3M1UxNUdoNmdHODItTEI5YW9FUTdMVW1McF8xV1c1Ujhwc3J5b2oweWdxSXRuMFE1Q2pNd1VkWkh6cmtJQzF6Ylh4UlZ4eWhmUVRCUGtMNGVtYTR2bExKQUhvQzVGS1BBWW5YVzlEZ3NMb0EtdnJhS1RBMnZvWElmN0RDcm9RWFVtNUllNG83YlhzRnc?oc=5"
         },
         {
-          "title": "Phòng vé Nhật Bản lập kỷ lục lịch sử mới",
-          "summary": "Bom tấn VIVANT thu 5,8 tỷ Yên sau 3 ngày, vượt qua cả Kimetsu no Yaiba: Vô Hạn Thành.",
+          "title": "Phòng vé Nhật Bản lập kỷ lục lịch sử",
+          "summary": "Bom tấn VIVANT thu về 5,8 tỷ Yên sau 3 ngày, vượt qua cả Kimetsu no Yaiba.",
           "source": "Lag.vn",
           "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbEpvell0bVd3c20xUVJtS1RZVG9CbE1JTGtIczVrd1BXajlxZjNBTDg4cjlJcTZRekFudHlsM0lCR2Vob1RDdTNSRGVtc1E4RWNqVXJBT094dzJpTmJvNDlkdTQyNHd2UTdpcndpSGZRMERaRS1idWJmdm5DbkFKcWJVSGs2VEkwYnFyNnRucTVsR3ZvN0JmN0NDcWV0d9IBngFBVV95cUxPbEpvell0bVd3c20xUVJtS1RZVG9CbE1JTGtIczVrd1BXajlxZjNBTDg4cjlJcTZRekFudHlsM0lCR2Vob1RDdTNSRGVtc1E4RWNqVXJBT094dzJpTmJvNDlkdTQyNHd2UTdpcndpSGZRMERaRS1idWJmdm5DbkFKcWJVSGs2VEkwYnFyNnRucTVsR3ZvN0JmN0NDcWV0dw?oc=5"
         }
@@ -135,34 +136,34 @@
       "name": "Giải trí (phim ảnh)",
       "items": [
         {
-          "title": "Phim 'Trại buôn người' vượt 300 tỷ đồng, làm bản T13",
-          "summary": "Phim điện ảnh 'Trại buôn người' thắng lớn tại phòng vé và lên kế hoạch làm bản T13.",
+          "title": "Phim 'Trại buôn người' vượt mốc 300 tỷ đồng",
+          "summary": "Tác phẩm điện ảnh cán mốc doanh thu ấn tượng và dự kiến làm phần tiếp theo.",
           "source": "Baolangson.vn",
           "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQS2R2MkdPRzF2SHdWSk9vNXRvcUdEQnN2WUszZWtrRDltdVp2YXczeDJyZk9wWlVLLUJoVFJtQjkzY1QxNDVjTUhlbU9oUzJiaWxWQ2YtajUxLUpRMTY5REJnelpyN1gwZjNCUU5RSjFra29EcmFKbnBScUtEZXhPLXBGZndDZjN1eENaVjhnNWxxcGdiS2lwd0w2aDNwNXg2SkFJOUZ1YUVDUm8?oc=5"
         },
         {
-          "title": "Thực trạng đáng buồn của phim Việt ngoài rạp",
-          "summary": "Thống kê cho thấy hàng loạt phim Việt thua lỗ nặng khi chen chân ra rạp.",
+          "title": "Thực trạng phim Việt thua lỗ nặng ngoài rạp",
+          "summary": "Thị trường điện ảnh đối mặt thử thách lớn khi hàng loạt tác phẩm ngã ngựa.",
           "source": "Báo Tiền Phong",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcGxvVDFjaFBRbnUxanNkbVQzMHNBamE2bWpsUTREZFplWW9JeGQ2OUQ3SlU3SkVzb3h0VDRfS2ttSW9iZkNCUVZ3NURteFM3YURzdGpuRWhqb0xiV01jdlVSaXh2aGhVa2xEQjROT3AyNEhlQTBSTHo4eXVjWlpqdnJVTkxUNjN2cmVzRzNGSEYwYThGdXZnMDBR?oc=5"
         },
         {
-          "title": "Phòng vé ngày 9/12: 'Con mắt thứ ba' dẫn đầu",
-          "summary": "Tác phẩm 'Con mắt thứ ba' tiếp tục giữ vững ngôi vương tại các rạp chiếu phim.",
+          "title": "'Con mắt thứ ba' dẫn đầu phòng vé ngày 9/12",
+          "summary": "Bộ phim tiếp tục khẳng định sức hút mạnh mẽ tại các rạp chiếu.",
           "source": "Tạp chí Bóng đá",
           "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOTFRCZGFVVTNRUmlBTExfM1JmQmRjSjlJMnlnVzV4OTNHUk5iaXhmUGdXQVZ3bFQ5cFYwMGwxTXZFWFZETGhNa3JxRnBITFVaTHZYQm5XbC1hbzN0djhDd2hVYWxJQnFlZ3AxdzhZQjZ1bHhwQi13VU9qcjdUR2RiREs4YllqN29kMnZEUWdZU2xEUEc2ay1zVFVBUUJaNzh6Um9abExBRHZybnFhQ0NRUkJTdTYzMmpVSDNWZ2ZJVV9LcHlSbGxVbF9Xa2ZrT3pMbWdzNmkxN0E5OHM?oc=5"
         },
         {
-          "title": "Tác giả 'Batman: The Dark Knight Returns' qua đời",
-          "summary": "Ngành truyện tranh thế giới tiếc thương khi tác giả huyền thoại của Batman qua đời.",
+          "title": "Tăng Duy Tân và Bích Phương lộ ảnh tình cảm",
+          "summary": "Cặp đôi nghệ sĩ gây chú ý với khoảnh khắc ngọt ngào bên nhau.",
           "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWDRoQXBDemhOUkZab3E2VTN5TUFjbmJrRzRpY2dwamdmNlQ5NGtQaHZlLXVsQVZhWFYwbnNoR2tXMWpjQXlDcXFSV3drcmZQVU9sVEd5Q3FOUTVISy1HeU9tTFAxRnhXMi1ENE5xa2pjU0htNURya0hTbFlveUd1M3hfX2xDZ0E?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOaHZPaVlENWhVWGtvZlRLeEhiT2FTVkFYYVBlNlNraWp1bkY5VkQ2R3FIMHZZeFNDUTNmY1BRQ19MYUZmRkxraFdzZ2FHQ29oQVctNzJxWXlnMmlFeHlPVmUzVFRNNmZNUEpKYWRrVHFhTDdWc25mNFEzc3VoOGlmdk1pTlRIbmc?oc=5"
         },
         {
-          "title": "Định dạng SCREENX thiết lập kỷ lục doanh thu 2026",
-          "summary": "Công nghệ chiếu phim 270 độ SCREENX đạt mốc doanh thu kỷ lục trong năm 2026.",
-          "source": "Vietnam.vn",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxONElmWE5SaGxMa1N2SlBoSi1FZEZxbVk3bFlSTWRQbW5RSUd3TVF6QWtGWlFLTTc0dnk2V2tTVXI0akI1YzYxNXJmVlpfWDlocW8wV2FVWk1VRUd1N01CZklwOTNPa2ZYdERVdDVSUXRUaU9Xd0RUVGNkS1d1RGEwQTUwbWY5M01obWNaWmhNc20?oc=5"
+          "title": "Tác giả 'Batman: The Dark Knight Returns' qua đời",
+          "summary": "Ngành truyện tranh thế giới tiếc thương sự ra đi của tượng đài lớn.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWDRoQXBDemhOUkZab3E2VTN5TUFjbmJrRzRpY2dwamdmNlQ5NGtQaHZlLXVsQVZhWFYwbnNoR2tXMWpjQXlDcXFSV3drcmZQVU9sVEd5Q3FOUTVISy1HeU9tTFAxRnhXMi1ENE5xa2pjU0htNURya0hTbFlveUd1M3hfX2xDZ0E?oc=5"
         }
       ],
       "sources": [],
@@ -173,39 +174,39 @@
       "name": "Thời sự",
       "items": [
         {
-          "title": "Chủ tịch HĐND Hà Nội chất vấn vụ vỉa hè vừa lát đã đục",
-          "summary": "Lãnh đạo Hà Nội yêu cầu làm rõ việc vỉa hè vừa lát xong lại phải đục lên.",
+          "title": "Chủ tịch HĐND Hà Nội chất vấn vụ vỉa hè mới lát đã bị đục",
+          "summary": "Lãnh đạo Hà Nội yêu cầu Chủ tịch phường giải trình về việc vỉa hè vừa lát xong đã phải đục lên.",
           "source": "Znews",
           "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNMHIzeHZOYVFZcjZIdlpzb0dFY0pzak9CMFVDSjJTYU1NbHJXdjQ1bjVmOU12aGY2QXlnYTR6Q0w1TkFLU0I5M3psNVlKR1ZfbVcyeFdsSjl1S3ZWSDlPelc5UEdKMk1NWnlYcVNHYTdkdWY1c3Mtc3g0bS1MRWlsclRlOWdpWW83V0MtX3g4OXV5SlQ2cE1SQ1FVdnc3V1NmY2YtZXZuWmxmdzBVLWlN?oc=5"
         },
         {
-          "title": "Đồng Nai thông qua chủ trương lập Khu kinh tế Long Thành",
-          "summary": "Tỉnh Đồng Nai chính thức thông qua chủ trương thành lập Khu kinh tế đặc biệt Long Thành.",
+          "title": "Đồng Nai thông qua chủ trương thành lập Khu kinh tế đặc biệt Long Thành",
+          "summary": "Đồng Nai quyết định thành lập Khu kinh tế đặc biệt Long Thành nhằm thúc đẩy phát triển kinh tế.",
           "source": "Znews",
           "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQa0NjbXB0MnJWODU1MVhMRmIwb25GUXhtemdHQjF3ejZ4MW9ZMTczVk9tMi1JR0JlUDlHWVN6NmtSdWZxaDZqZnJtdlJtUG1Zalo2TmlFeDVoQkVPMGZqNUlJTWhibDZ0VU1hTWlFbE5qcVVkZDBoc3JFNWRPaDFUTkJMbE43XzE4bVJZTHBneG5GSkMzekRBRWFBbDR3Zy1ETHJ5NnVGZXY?oc=5"
         },
         {
-          "title": "Mâu thuẫn Afghanistan và Pakistan leo thang",
-          "summary": "Căng thẳng ngoại giao và an ninh giữa Afghanistan và Pakistan tiếp tục gia tăng.",
+          "title": "Tổng thống Zelensky lo ngại về sự chia rẽ nội bộ Ukraine",
+          "summary": "Tổng thống Ukraine bày tỏ quan ngại sâu sắc trước tình trạng chia rẽ nội bộ đang diễn ra.",
           "source": "TAMDA MEDIA",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNU1o0ODkyTWhPVGFHVVdYdFdZbEcxUVBiSUZJc1NiSFlmc09NTkk1RmxWSHFYaWVLVl9ZS2dCRWd4czFVSXU2UkhuODhzeUl3M3hwazJ5NEJzM3JuSmFtQk5sdWhnRF9TX1ZqRGZmb000clZ0WlVwT1M5czVkOUF5S1JmM2lhQk0?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWEVBVlAteDlDMDJ6YVR4U3J3OTVXaVZMNHNiVUVsczhwU0xuYmxxcktSc3ZuRDNfUlJvS0ViZ2kwU1U4RG92VDY4aURiekYzdld1WGJ1RTc5X19ISmpOUm9lNjVJQl9pd3pla1pyX29aSWdhRmtSWDlkc0FiaVl1UDMtMHdqUV9Fb180MW53MA?oc=5"
         },
         {
-          "title": "Chủ tịch TP.HCM: Phải nỗ lực từng ngày cuối năm 2026",
-          "summary": "Chủ tịch TP.HCM yêu cầu toàn bộ hệ thống nỗ lực hết mình trong những ngày còn lại của năm.",
+          "title": "Chủ tịch TP.HCM yêu cầu nỗ lực hết mình trong những ngày cuối năm 2026",
+          "summary": "Chủ tịch TP.HCM nhấn mạnh cần tập trung cao độ và nỗ lực trong mọi ngày còn lại của năm.",
           "source": "Znews",
           "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNNXF0b0I0R0xiZjllMXFteFY2c1NnOXBSbWRsUnVtaEQ4NjJ5VDRITVVwbjJDSWpqOFVmOHlzbkh3Z2I0R2lLeU5id3hncHgxeTlnTzFhOW52VEx0ZnlFTWNPTnlYM29Gb2o5cUxMNTdxODl0SkJvT1g3Vml5VGNRQWJYN0dXTjk5MGhSdURUSUdRVE9BbzVmb3JB?oc=5"
         },
         {
-          "title": "Đắk Lắk có tân Phó Chủ tịch UBND tỉnh",
-          "summary": "Chánh Văn phòng Tỉnh ủy được bầu giữ chức Phó Chủ tịch UBND tỉnh Đắk Lắk.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPRGhqVVN0bmpONldCVzhXNUIzdUl5VWxkdlpTWEd0UmxudjREWmZ0QWNQeUhVUWJ3SllLZEhMU3duZEdWT0dXcUxVZ0F6RGhmOEFQeWxZUVkxWWlrMllhYmNpNHZIUi0xbmh5bTVoZlctXzJ3NTU3RjV1OUFiejNZQnVQN0VNU0JTUHA4Y01lU1JqSjdkMXNhMk5ZemVKQjBKcVlxQ1hpekZ0QQ?oc=5"
+          "title": "G20 mở thêm cơ hội thúc đẩy hợp tác Việt Nam - Mỹ",
+          "summary": "Hội nghị G20 tạo ra nhiều động lực mới giúp tăng cường quan hệ hợp tác giữa Việt Nam và Mỹ.",
+          "source": "tin.skydoor.net",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORjJfT0xvQ3pWckZUSWs5eUk5MjdiNXNWaVB3b0hYand4OEo4NDg5WGVZRzFwaklmbmtpc0h1WUhyMHJvdDhUaE1RTUlBZXhKSVBObmNHa0VTR1R5Yk1oamRNTTIzSzlJTlRUc1VWTnZPSU10dTRLYnpwd3J2ZmV6Mm9ybW5mTzh4b3hzOFl1MWQ1emhIM2RYQllXTmF1UXc?oc=5"
         }
       ],
       "sources": [],
       "failed": false
     }
   ],
-  "joke": "Làm content thủ khác gì đánh rank đâu, cắm mắt cả buổi xong vẫn bị đối thủ... quăng visual."
+  "joke": "Làm content thủ khác gì chơi game nhập vai đâu, mở mắt ra là thấy làm nhiệm vụ phụ, còn thanh năng lượng thì tụt về đáy xã hội vì đói."
 }

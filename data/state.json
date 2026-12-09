@@ -27,7 +27,8 @@
     29,
     30,
     35,
-    42
+    42,
+    49
   ],
   "recent_jokes": [
     "Hỏi: Vì sao caption luôn viết xong mới nghĩ ra câu hay hơn? Đáp: Vì não hoạt động theo quy tắc 'sau khi đăng mới tỉnh'.",
@@ -57,14 +58,15 @@
     "Nghe bảo làm content stress quá thì nên ra ngoài 'chạm vào cỏ' để tìm cảm hứng. Tôi vừa ra công viên đứng cả buổi, bấm phím F mãi mà chả thấy hiện nút tương tác.",
     "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
     "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn.",
-    "Làm content thủ khác gì đánh rank đâu, cắm mắt cả buổi xong vẫn bị đối thủ... quăng visual."
+    "Làm content thủ khác gì đánh rank đâu, cắm mắt cả buổi xong vẫn bị đối thủ... quăng visual.",
+    "Làm content thủ khác gì chơi game nhập vai đâu, mở mắt ra là thấy làm nhiệm vụ phụ, còn thanh năng lượng thì tụt về đáy xã hội vì đói."
   ],
   "history": [
     {
       "date": "2026-12-09",
-      "id": 11,
-      "text": "Họp 8h sáng là âm mưu của loài người. Ngựa xin phép ngủ gật có tâm.",
-      "image": "img/quote-11.png",
+      "id": 49,
+      "text": "Tập tạ cùng mini: mini nâng một cọng cỏ, mình nâng cả bao. Cân team ổn.",
+      "image": "img/quote-49.png",
       "desc": null
     }
   ]
