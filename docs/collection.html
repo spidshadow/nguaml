@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><div class="brand">🐴 Bộ sưu tập quote</div><div class="date"><a class="link" href="./">Quay lại bản tin</a> · <span id="count"></span></div></header>
+  <header><div class="brand"><img class="logo" src="icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Bộ sưu tập quote</div><div class="date"><a class="link" href="./">Quay lại bản tin</a> · <span id="count"></span></div></header>
   <main><div id="grid" class="grid"></div></main>
   <script>
     fetch("brief/history.json?t=" + Date.now()).then((r) => r.json()).then((hs) => {

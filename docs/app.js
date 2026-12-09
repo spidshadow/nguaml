@@ -27,12 +27,11 @@ function idbGet(key) {
 
 function renderQuote(q) {
   const media = q.image
-    ? h("img", { class: "quote-img", src: q.image, alt: q.image_desc || "Ngựa ml: " + q.action, loading: "lazy" })
+    ? h("img", { class: "quote-img", src: q.image, alt: "Ngựa ml", loading: "lazy" })
     : h("div", { class: "quote-fallback", "aria-hidden": "true" }, "🐴");
   return h("section", { class: "card quote-card" }, media,
     h("div", { class: "quote-body" },
       h("p", { class: "quote-text" }, q.text),
-      h("p", { class: "quote-action" }, q.image_desc || "Ngựa ml đang " + q.action),
       q.image_prompt ? h("details", { class: "prompt" }, h("summary", {}, "Prompt ảnh hôm nay"), h("p", {}, q.image_prompt)) : null));
 }
 
