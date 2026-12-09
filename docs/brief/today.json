@@ -1,13 +1,13 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T13:35:24+07:00",
+  "generated_at": "2026-12-09T15:35:24+07:00",
   "quote": {
-    "id": 42,
-    "text": "Đừng buồn nha. Mini cũng buồn, hai nỗi buồn nhỏ gộp lại thành một cái ôm.",
-    "action": "ngồi cạnh nhau, Ngựa ml vỗ đầu Ngựa ml mini, cả hai mắt long lanh, bên cạnh có tách trà",
+    "id": 35,
+    "text": "Mini ơi, deadline tới rồi! Dạ, tụi mình cùng xỉu nha anh.",
+    "action": "cả hai nằm ngửa bất động dưới chiếc đồng hồ báo thức khổng lồ, mắt xoay vòng",
     "mini": true,
-    "image": "img/quote-42.png",
+    "image": "img/quote-35.png",
     "image_prompt": null,
     "image_desc": null
   },
@@ -53,5 +53,5 @@
       "failed": true
     }
   ],
-  "joke": "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường."
+  "joke": "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn."
 }
