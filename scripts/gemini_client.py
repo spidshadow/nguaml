@@ -14,8 +14,30 @@ import time
 import requests
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = "gemini-2.5-flash"
-DEFAULT_IMAGE_MODEL = "gemini-2.5-flash-image"
+DEFAULT_MODEL = "gemini-3.5-flash"
+DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-image"
+# Nếu model bị Google gỡ (lỗi 404), tự thử lần lượt các model dự phòng này
+FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"]
+FALLBACK_IMAGE_MODELS = ["gemini-3.1-flash-image", "gemini-3-pro-image"]
+
+
+def _candidates(first: str, fallbacks: list) -> list:
+    return [first] + [m for m in fallbacks if m != first]
+
+
+def _post_with_fallback(models: list, body: dict, timeout: int):
+    last = None
+    for m in models:
+        try:
+            return _post(m, body, timeout)
+        except RuntimeError as e:
+            last = e
+            msg = str(e)
+            if not (msg.startswith("Gemini 404") or msg.startswith("Gemini 429")):
+                raise
+            why = "404" if msg.startswith("Gemini 404") else "429 hết lượt"
+            print(f"[gemini] model {m} không dùng được ({why}), thử model khác", flush=True)
+    raise last
 
 
 def _extract_json(text: str):
@@ -39,9 +61,8 @@ def _post(model: str, body: dict, timeout: int):
             json=body,
             timeout=timeout,
         )
-        if r.status_code in (429, 503) and attempt < 2:
-            time.sleep(15 * (attempt + 1))  # hết lượt/quá tải tạm thời: chờ rồi thử lại
-            continue
+        if r.status_code in (429, 503) and attempt < 1:
+            time.sleep(20)  # hết lượt/quá tải tạm thời: chờ một lần rồi thử lại, vẫn lỗi thì đổi model
         break
     if r.status_code != 200:
         raise RuntimeError(f"Gemini {r.status_code} ({model}): {r.text[:300]}")
@@ -57,7 +78,7 @@ def generate(prompt: str, *, grounded: bool = False, temperature: float = 0.9, t
     }
     if grounded:
         body["tools"] = [{"google_search": {}}]
-    data = _post(model, body, timeout)
+    data = _post_with_fallback(_candidates(model, FALLBACK_MODELS), body, timeout)
     cand = (data.get("candidates") or [{}])[0]
     text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []))
     sources = []
@@ -84,7 +105,7 @@ def generate_image(prompt: str, reference_png: bytes | None = None, *, timeout: 
         "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]},
     }
-    data = _post(model, body, timeout)
+    data = _post_with_fallback(_candidates(model, FALLBACK_IMAGE_MODELS), body, timeout)
     for cand in data.get("candidates", []):
         for p in cand.get("content", {}).get("parts", []):
             blob = p.get("inlineData") or p.get("inline_data")
