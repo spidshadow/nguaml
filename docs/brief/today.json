@@ -1,14 +1,15 @@
 {
   "date": "2026-12-09",
   "date_label": "Thứ Tư, 09/12/2026",
-  "generated_at": "2026-12-09T09:00:25+07:00",
+  "generated_at": "2026-12-09T13:35:24+07:00",
   "quote": {
-    "id": 17,
-    "text": "Cà phê làm mình tỉnh táo hơn. Tỉnh táo nghĩa là nhìn tường 20 phút.",
-    "action": "ôm tách cà phê bốc khói, mắt mở to nhìn thẳng vào bức tường trống",
-    "image": null,
-    "image_prompt": "Keep the character exactly as in the reference image: same body shape, fur color, ears, mane, eyes and accessories. The cute plush horse is sitting upright on a cozy pastel floor, holding a large ceramic mug of steaming coffee with both front hooves. It has comically wide, unblinking eyes and an adorably blank, zoned-out facial expression, staring straight ahead at an empty wall. Gentle steam wisps rise from the warm cup. Minimalist cozy interior setting, simple pastel wall background, soft clean outlines, flat vector sticker aesthetic. Centered composition, balanced framing with ample negative space at the top, square 1:1 aspect ratio. No text, no letters, no logos, no watermark.",
-    "image_desc": "Ngựa bông ôm tách cà phê bốc khói, mở to mắt ngơ ngác nhìn vào bức tường trống."
+    "id": 42,
+    "text": "Đừng buồn nha. Mini cũng buồn, hai nỗi buồn nhỏ gộp lại thành một cái ôm.",
+    "action": "ngồi cạnh nhau, Ngựa ml vỗ đầu Ngựa ml mini, cả hai mắt long lanh, bên cạnh có tách trà",
+    "mini": true,
+    "image": "img/quote-42.png",
+    "image_prompt": null,
+    "image_desc": null
   },
   "schedule": [],
   "on_this_day": {
@@ -52,5 +53,5 @@
       "failed": true
     }
   ],
-  "joke": "Nghe bảo làm content stress quá thì nên ra ngoài 'chạm vào cỏ' để tìm cảm hứng. Tôi vừa ra công viên đứng cả buổi, bấm phím F mãi mà chả thấy hiện nút tương tác."
+  "joke": "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường."
 }
