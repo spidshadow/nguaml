@@ -7,6 +7,7 @@
     8,
     9,
     10,
+    11,
     12,
     13,
     15,
@@ -55,14 +56,15 @@
     "Tôi tự hứa làm xong clip rồi mới được chơi game. Kết quả là clip chưa đâu vào đâu, nhưng tôi đã leo được 3 bậc rank nhờ... nghỉ giải lao giữa giờ.",
     "Nghe bảo làm content stress quá thì nên ra ngoài 'chạm vào cỏ' để tìm cảm hứng. Tôi vừa ra công viên đứng cả buổi, bấm phím F mãi mà chả thấy hiện nút tương tác.",
     "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
-    "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn."
+    "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn.",
+    "Làm content thủ khác gì đánh rank đâu, cắm mắt cả buổi xong vẫn bị đối thủ... quăng visual."
   ],
   "history": [
     {
       "date": "2026-12-09",
-      "id": 35,
-      "text": "Mini ơi, deadline tới rồi! Dạ, tụi mình cùng xỉu nha anh.",
-      "image": "img/quote-35.png",
+      "id": 11,
+      "text": "Họp 8h sáng là âm mưu của loài người. Ngựa xin phép ngủ gật có tâm.",
+      "image": "img/quote-11.png",
       "desc": null
     }
   ]
