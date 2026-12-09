@@ -14,10 +14,10 @@ import time
 import requests
 
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
-DEFAULT_MODEL = "gemini-3.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_IMAGE_MODEL = "gemini-3.1-flash-image"
 # Nếu model bị Google gỡ (lỗi 404), tự thử lần lượt các model dự phòng này
-FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.6-flash"]
+FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash"]
 FALLBACK_IMAGE_MODELS = ["gemini-3.1-flash-image", "gemini-3-pro-image"]
 
 
