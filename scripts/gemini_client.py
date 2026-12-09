@@ -38,6 +38,7 @@ def _candidates(first: str, fallbacks: list) -> list:
     return [first] + [m for m in fallbacks if m != first]
 
 
+_bad_models = set()  # model đã treo/hết lượt/lỗi trong lần chạy này: các lần gọi sau cho xuống cuối hàng
 _blocked = {}  # loại cuộc gọi ("search"/"plain") đã bị 429 ở mọi model trong lần chạy này
 
 
@@ -47,6 +48,7 @@ def _post_with_fallback(models: list, body: dict, timeout: int):
         raise RuntimeError(_blocked[kind])
     last = None
     started = time.time()
+    models = [m for m in models if m not in _bad_models] + [m for m in models if m in _bad_models]
     for m in models:
         if last is not None and time.time() - started > 240:  # tránh chạy quá giới hạn 10 phút của workflow
             break
@@ -55,6 +57,7 @@ def _post_with_fallback(models: list, body: dict, timeout: int):
         except RuntimeError as e:
             last = e
             msg = str(e)
+            _bad_models.add(m)
             if not msg.startswith(("Gemini 404", "Gemini 429", "Gemini timeout", "Gemini 5")):
                 raise
             why = next((v for k, v in (("Gemini 404", "404"), ("Gemini 429", "429 hết lượt"),
