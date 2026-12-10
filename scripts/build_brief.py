@@ -28,6 +28,7 @@ import config_loader  # noqa: E402
 import daily_image  # noqa: E402
 import feeds  # noqa: E402
 import gemini_client  # noqa: E402
+import images  # noqa: E402
 import private_sources  # noqa: E402
 
 DRY = os.environ.get("DRY_RUN") == "1"
@@ -105,7 +106,8 @@ Chỉ trả về JSON: {{"items":[{{"index":0,"title":"","summary":""}}]}}"""
             src = items[int(row["index"])]
         except (KeyError, ValueError, IndexError):
             continue
-        out.append({"title": row["title"], "summary": row["summary"], "source": src["source"], "url": src["url"]})
+        out.append({"title": row["title"], "summary": row["summary"], "source": src["source"], "url": src["url"],
+                    "image": src.get("image")})
     return out, []
 
 
@@ -229,16 +231,75 @@ def update_history(state, quote, now):
 
 
 # ---------- Ngày này năm xưa: kho CSV do người dùng cung cấp ----------
+def _read_csv_text(url_env, url_cfg, local_path):
+    """Ưu tiên link CSV (Google Sheet 'Publish to web'), lỗi thì dùng file trong repo."""
+    url = os.environ.get(url_env, "").strip() or (url_cfg or "").strip()
+    if url.startswith("https://"):
+        try:
+            import requests
+
+            r = requests.get(url, timeout=30)
+            r.raise_for_status()
+            text = r.content.decode("utf-8-sig")
+            if text.lstrip().startswith("<"):
+                raise ValueError("link trả về trang web chứ không phải CSV (chưa Publish to web, hoặc chọn sai định dạng)")
+            return text
+        except Exception as e:  # noqa: BLE001
+            log(f"đọc Google Sheet lỗi ({type(e).__name__}: {e}), dùng file trong repo")
+    return local_path.read_text(encoding="utf-8-sig") if local_path.exists() else ""
+
+
+VN_RE = __import__("re").compile(r"Saigon|\bGAM\b|Team Flash|VCS|Việt Nam|LCP|SofM|Vietnam|VETV|Phong Vũ|Buffalo|MVK|Luxury|Adonis|CERBERUS|GIGABYTE|EVOS|Bigkoro|LMHT|GPL|MDCS")
+
+
 def get_on_this_day(cfg, today):
     oc = cfg.get("on_this_day", {})
     out = {"date_label": today.strftime("%d/%m"), "items": []}
-    path = ROOT / oc.get("csv", "data/on_this_day.csv")
-    if not path.exists():
+    text = _read_csv_text("ON_THIS_DAY_CSV_URL", oc.get("csv_url"), ROOT / oc.get("csv", "data/on_this_day.csv"))
+    if not text:
         return out
+    # Nhận cả tiêu đề của Google Sheet (Ngày-tháng, Năm, Tiêu đề, Link, Độ chắc chắn) lẫn tiêu đề CSV cũ
+    alias = {"date": "date", "ngay": "date", "ngày": "date", "ngày-tháng": "date", "ngày tháng": "date",
+             "year": "year", "nam": "year", "năm": "year",
+             "title": "title", "tieu_de": "title", "tiêu đề": "title", "su_kien": "title", "sự kiện": "title",
+             "detail": "detail", "chi_tiet": "detail", "chi tiết": "detail", "mo_ta": "detail", "mô tả": "detail",
+             "importance": "importance", "do_quan_trong": "importance", "độ quan trọng": "importance",
+             "url": "url", "link": "url",
+             "độ chắc chắn": "conf", "do chac chan": "conf", "confidence": "conf"}
+    rows = []
+    for row in csv.DictReader(io.StringIO(text)):
+        r = {alias.get(k.strip().lower(), k): (v or "").strip() for k, v in row.items() if k}
+        parts = r.get("date", "").replace("-", "/").split("/")
+        try:
+            day, month = int(parts[0]), int(parts[1])
+            year = int(parts[2]) if len(parts) > 2 and parts[2] else int(r.get("year", ""))
+        except (ValueError, IndexError):
+            continue
+        if (day, month) != (today.day, today.month) or not r.get("title") or year >= today.year:
+            continue
+        conf = r.get("conf", "").lower()
+        if conf.startswith("thấp"):  # chưa chắc thì không đăng lên bản tin
+            continue
+        if r.get("importance"):
+            try:
+                imp = int(r["importance"])
+            except ValueError:
+                imp = 3
+        else:
+            imp = 3 if conf.startswith("trung") else 4
+            if VN_RE.search(r["title"]):
+                imp += 1
+        link = r.get("url", "")
+        rows.append({"year": year, "years_ago": today.year - year, "title": r["title"], "detail": r.get("detail", ""),
+                     "url": link if link.startswith("https://") else "", "_imp": imp})
+    rows.sort(key=lambda x: (-x["_imp"], x["year"]))
+    out["items"] = [{k: v for k, v in r.items() if k != "_imp"} for r in rows[: int(oc.get("max_items", 5))]]
+    return out
     alias = {"date": "date", "ngay": "date", "ngày": "date", "year": "year", "nam": "year", "năm": "year",
              "title": "title", "tieu_de": "title", "tiêu đề": "title", "su_kien": "title", "sự kiện": "title",
              "detail": "detail", "chi_tiet": "detail", "chi tiết": "detail", "mo_ta": "detail", "mô tả": "detail",
-             "importance": "importance", "do_quan_trong": "importance", "độ quan trọng": "importance"}
+             "importance": "importance", "do_quan_trong": "importance", "độ quan trọng": "importance",
+             "url": "url", "link": "url"}
     rows = []
     for row in csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig"))):
         r = {alias.get(k.strip().lower(), k): (v or "").strip() for k, v in row.items() if k}
@@ -254,7 +315,9 @@ def get_on_this_day(cfg, today):
             imp = int(r.get("importance") or 3)
         except ValueError:
             imp = 3
-        rows.append({"year": year, "years_ago": today.year - year, "title": r["title"], "detail": r.get("detail", ""), "_imp": imp})
+        link = r.get("url", "")
+        rows.append({"year": year, "years_ago": today.year - year, "title": r["title"], "detail": r.get("detail", ""),
+                     "url": link if link.startswith("https://") else "", "_imp": imp})
     rows.sort(key=lambda x: (-x["_imp"], x["year"]))
     out["items"] = [{k: v for k, v in r.items() if k != "_imp"} for r in rows[: int(oc.get("max_items", 5))]]
     return out
@@ -297,6 +360,12 @@ def main():
         if i and not DRY:
             time.sleep(4)  # giãn nhịp để không chạm giới hạn lượt/phút của gói miễn phí
         categories.append(get_category(cat, n, today_str))
+
+    if not DRY:
+        try:
+            images.enrich(categories)
+        except Exception as e:  # noqa: BLE001 - thiếu ảnh không được làm hỏng bản tin
+            log(f"lấy ảnh minh họa lỗi: {type(e).__name__}: {e}")
 
     joke = get_joke(cfg, state.get("recent_jokes", []), rng)
     state["recent_jokes"] = (state.get("recent_jokes", []) + [joke])[-30:]

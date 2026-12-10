@@ -10,6 +10,7 @@ import requests
 from defusedxml import ElementTree as ET
 
 TAG_RE = re.compile(r"<[^>]+>")
+IMG_RE = re.compile(r"<img\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"']", re.I)
 
 
 def _log(msg):
@@ -48,12 +49,24 @@ def fetch_one(url, cutoff):
         if name not in ("item", "entry"):
             continue
         f = {}
+        img = None
         for ch in node:
             k = _local(ch.tag)
             if k == "link":
                 f["link"] = ch.get("href") or (ch.text or "").strip()
             elif k in ("title", "description", "summary", "pubDate", "published", "updated", "source"):
                 f[k] = ch.text or ""
+            if k in ("thumbnail", "content", "enclosure", "image") and not img:
+                kind = (ch.get("type") or ch.get("medium") or "image").lower()
+                cand = ch.get("url") or ch.get("href")
+                if cand and kind.startswith("image"):
+                    img = cand
+            if k in ("encoded", "content") and ch.text and not img:
+                m = IMG_RE.search(ch.text)
+                img = m.group(1) if m else None
+        if not img:
+            m = IMG_RE.search(f.get("description") or f.get("summary") or "")
+            img = m.group(1) if m else None
         when = _parse_date(f.get("pubDate") or f.get("published") or f.get("updated"))
         if when and when < cutoff:
             continue
@@ -70,6 +83,7 @@ def fetch_one(url, cutoff):
                 "url": f["link"],
                 "source": src_name,
                 "when": when.isoformat() if when else None,
+                "image": img,
             }
         )
     return out

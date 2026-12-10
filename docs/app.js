@@ -41,7 +41,9 @@ function renderOnThisDay(o) {
     o.items.map((e) => h("div", { class: "item" },
       h("span", { class: "year" }, String(e.year)),
       h("span", { class: "title" }, e.title),
-      h("div", { class: "sub" }, (e.detail ? e.detail + " " : "") + "(" + e.years_ago + " năm trước)"))));
+      h("div", { class: "sub" }, (e.detail ? e.detail + " " : "") + "(" + e.years_ago + " năm trước)"),
+      typeof e.url === "string" && e.url.startsWith("https://")
+        ? h("a", { class: "map-link", href: e.url, target: "_blank", rel: "noopener noreferrer" }, "Xem bài gốc") : null)));
 }
 
 function renderPrivate(p, briefDate) {
@@ -50,7 +52,11 @@ function renderPrivate(p, briefDate) {
   const stale = p.date && p.date !== briefDate;
   const rows = [];
   p.meetings?.forEach((m) => rows.push(h("div", { class: "item" },
-    h("span", { class: "time" }, m.time), h("span", { class: "title" }, m.title), h("div", { class: "sub" }, m.source))));
+    h("span", { class: "time" }, m.time), h("span", { class: "title" }, m.title),
+    m.place ? h("div", { class: "sub" }, "📍 " + m.place) : null,
+    typeof m.url === "string" && m.url.startsWith("https://")
+      ? h("a", { class: "map-link", href: m.url, target: "_blank", rel: "noopener noreferrer" }, "Mở bản đồ") : null,
+    h("div", { class: "sub" }, m.source))));
   p.emails?.forEach((m) => rows.push(h("div", { class: "item" },
     h("span", { class: "tag" }, "Email"), h("span", { class: "title" }, m.subject), h("div", { class: "sub" }, m.from + " · " + m.source))));
   p.tasks?.forEach((t) => rows.push(h("div", { class: "item" },
@@ -58,6 +64,35 @@ function renderPrivate(p, briefDate) {
   return card("Việc hôm nay của bạn",
     stale ? h("div", { class: "warn" }, "Dữ liệu này của ngày " + p.date + ", chưa cập nhật cho hôm nay.") : null,
     rows.length ? rows : h("p", { class: "private-empty" }, "Hôm nay không có họp, email quan trọng hay task đến hạn."));
+}
+
+const CAT_ICON = { lol: "⚔️", the_thao: "⚽", manga_anime: "🎌", giai_tri: "🎬", thoi_su: "📰" };
+
+// Khung màu theo chủ đề, dùng khi tin không có ảnh hoặc ảnh lỗi
+function newsPlaceholder(catId) {
+  return h("div", { class: "news-ph cat-" + catId, "aria-hidden": "true" }, CAT_ICON[catId] || "📰");
+}
+
+function newsThumb(n, catId, cls) {
+  const wrap = h("div", { class: "news-media " + cls });
+  const ph = newsPlaceholder(catId);
+  if (typeof n.image === "string" && n.image.startsWith("https://")) {
+    const img = h("img", { src: n.image, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+    img.addEventListener("error", () => wrap.replaceChildren(ph));
+    wrap.append(img);
+  } else wrap.append(ph);
+  return wrap;
+}
+
+function newsItem(n, catId, hero) {
+  const safeUrl = typeof n.url === "string" && n.url.startsWith("http") ? n.url : null;
+  const body = h("div", { class: "news-body" },
+    h("div", { class: "news-title" }, n.title),
+    h("div", { class: "sub" }, n.summary || ""),
+    n.source ? h("div", { class: "news-src" }, n.source) : null);
+  const attrs = { class: "news-item" + (hero ? " hero" : "") };
+  if (safeUrl) Object.assign(attrs, { href: safeUrl, target: "_blank", rel: "noopener noreferrer" });
+  return h(safeUrl ? "a" : "div", attrs, newsThumb(n, catId, hero ? "hero-media" : "thumb-media"), body);
 }
 
 function renderNews(cats) {
@@ -69,13 +104,10 @@ function renderNews(cats) {
     chips.replaceChildren(...cats.map((c) => h("button", {
       class: "chip" + (c.id === current ? " active" : ""), role: "tab", "aria-selected": String(c.id === current),
       onclick: () => { current = c.id; localStorage.setItem("tab", c.id); paint(); },
-    }, c.name)));
+    }, (CAT_ICON[c.id] ? CAT_ICON[c.id] + " " : "") + c.name)));
     const c = cats.find((x) => x.id === current);
     panel.replaceChildren(...(c.items.length
-      ? c.items.map((n, i) => h("div", { class: "item" },
-          h("span", { class: "num" }, String(i + 1)),
-          n.url ? h("a", { class: "title", href: n.url, target: "_blank", rel: "noopener noreferrer" }, n.title) : h("span", { class: "title" }, n.title),
-          h("div", { class: "sub" }, n.summary + (n.source ? " (" + n.source + ")" : ""))))
+      ? c.items.map((n, i) => newsItem(n, c.id, i === 0))
       : [h("p", { class: "private-empty" }, c.failed ? "Hôm nay chưa lấy được tin mục này." : "Chưa có tin phù hợp.")]));
   }
   paint();

@@ -180,6 +180,62 @@ def outlook_mail(tok, limit):
     return out
 
 
+# ---------- Lịch cá nhân tự nhập (secret PERSONAL_EVENTS, không lên repo công khai) ----------
+def personal_events(now, days_ahead=2):
+    """Đọc CSV (cột: date,time,title,place,url) từ secret PERSONAL_EVENTS hoặc file .private/events.csv.
+    Trả về sự kiện hôm nay và trong vài ngày tới, ví dụ: 11/12/2026,15:00,Họp SM DVA,DOSE Coffee,https://..."""
+    import csv
+    import io
+    from pathlib import Path
+
+    text = os.environ.get("PERSONAL_EVENTS", "").strip()
+    url = os.environ.get("PERSONAL_EVENTS_URL", "").strip()
+    if url.startswith("https://"):  # Google Sheet 'Publish to web' dạng CSV, ưu tiên hơn secret dán tay
+        try:
+            r = requests.get(url, timeout=30)
+            r.raise_for_status()
+            got = r.content.decode("utf-8-sig")
+            if got.lstrip().startswith("<"):
+                raise ValueError("link trả về trang web chứ không phải CSV")
+            text = got.strip()
+        except Exception as e:  # noqa: BLE001
+            _log(f"lịch cá nhân từ Google Sheet lỗi ({type(e).__name__}: {e}), dùng secret PERSONAL_EVENTS nếu có")
+    local = Path(__file__).resolve().parent.parent / ".private/events.csv"
+    if not text and local.exists():
+        text = local.read_text(encoding="utf-8-sig")
+    if not text:
+        return []
+    alias = {"date": "date", "ngày": "date", "ngay": "date", "time": "time", "giờ": "time", "gio": "time",
+             "title": "title", "nội dung": "title", "noi dung": "title", "place": "place", "địa điểm": "place",
+             "dia diem": "place", "url": "url", "link": "url", "ghi chú": "note"}
+    out = []
+    for row in csv.DictReader(io.StringIO(text)):
+        r = {alias.get(k.strip().lower(), k.strip().lower()): (v or "").strip() for k, v in row.items() if k}
+        d = None
+        for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
+            try:
+                d = datetime.strptime(r.get("date", ""), fmt).date()
+                break
+            except ValueError:
+                continue
+        if not d or not r.get("title"):
+            continue
+        delta = (d - now.date()).days
+        if delta < 0 or delta > days_ahead:
+            continue
+        hhmm = r.get("time", "") or "Cả ngày"
+        if delta == 0:
+            label, sort = hhmm, hhmm
+        elif delta == 1:
+            label, sort = f"Mai {hhmm}", "~" + d.isoformat() + hhmm
+        else:
+            label, sort = f"{d:%d/%m} {hhmm}", "~" + d.isoformat() + hhmm
+        url = r.get("url", "")
+        out.append({"time": label, "title": r["title"], "source": "Lịch cá nhân", "place": r.get("place", ""),
+                    "url": url if url.startswith("https://") else "", "sort": sort})
+    return out
+
+
 # ---------- Tổng hợp ----------
 def collect(cfg, now):
     """cfg = config['private'], now = datetime có timezone. Trả về dict meetings/emails/tasks."""
@@ -223,5 +279,13 @@ def collect(cfg, now):
         run("outlook_calendar", lambda: outlook_calendar(mtok, day_start, day_end, limit), "meetings")
         run("outlook_mail", lambda: outlook_mail(mtok, limit), "emails")
 
-    result["meetings"].sort(key=lambda m: (m["time"] == "Cả ngày", m["time"]))
+    try:
+        result["meetings"].extend(personal_events(now))
+    except Exception as e:  # noqa: BLE001
+        _log(f"personal_events: lỗi {type(e).__name__}: {e}")
+        result["errors"].append("personal_events")
+
+    result["meetings"].sort(key=lambda m: (m["time"] == "Cả ngày", m.get("sort", m["time"])))
+    for m in result["meetings"]:
+        m.pop("sort", None)
     return result

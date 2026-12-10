@@ -23,7 +23,7 @@ Vì sao tách công khai/riêng tư: GitHub Pages của repo miễn phí là cô
 
 1. **Tạo repo GitHub** (public), đẩy toàn bộ thư mục này lên. Bật Pages: Settings > Pages > Deploy from branch > `main` / `/docs`.
 2. **Sửa `config.json`**: `app_url` (địa chỉ Pages của bạn), `push_contact` (email của bạn), danh sách chủ đề.
-3. **Gemini key**: lấy ở Google AI Studio, thêm secret `GEMINI_API_KEY`. Thêm variable `GEMINI_MODEL` (tên model Flash hiện hành, xem ai.google.dev/gemini-api/docs/models). Mặc định trong code là `gemini-2.5-flash`, nếu báo lỗi 404 thì đổi tên này.
+3. **Gemini key**: lấy ở Google AI Studio, thêm secret `GEMINI_API_KEY`. Thêm variable `GEMINI_MODEL` (tên model Flash hiện hành, xem ai.google.dev/gemini-api/docs/models). Mặc định trong code là `gemini-3.5-flash-lite` (tự thử `gemini-3.6-flash`, `gemini-3.8-flash` nếu bị 404, 429 hoặc quá thời gian chờ). Xem model key của bạn dùng được ở aistudio.google.com/rate-limit.
 4. **Khoá VAPID**: mở `https://<tên>.github.io/ban-tin-ngua/setup.html` trên máy tính, bấm "Tạo khoá". Dán khoá công khai vào `docs/config.js` rồi commit. Lưu khoá riêng vào secret `VAPID_PRIVATE_KEY`.
 5. **Đăng ký điện thoại**: mở app trên điện thoại.
    - iPhone (iOS 16.4 trở lên): Safari > Chia sẻ > Thêm vào MH chính, rồi mở từ icon mới.
@@ -74,3 +74,11 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - Quote đã có ảnh làm sẵn `docs/img/quote-XX.png` thì dùng luôn, không gọi API.
 - **Ngày này năm xưa**: đọc `data/on_this_day.csv` (date,year,title,detail,importance), lấy tối đa 5 mục trùng ngày/tháng hôm nay.
 - **Lịch LCP**: file `data/lcp_schedule.csv` để trống chờ lịch từng trận. File VCS_2027.xlsx hiện chỉ có lịch theo giai đoạn và chứa mục nội bộ, không đưa vào repo công khai.
+
+
+## Cập nhật 10/12/2026
+- **Hình minh họa tin**: `scripts/images.py` lấy ảnh og:image của bài gốc (giải mã link Google News bằng `googlenewsdecoder`), chỉ lưu link ảnh. Tin nào không có ảnh sẽ hiện khung màu theo chủ đề. Tin đầu mỗi mục hiển thị ảnh lớn.
+- **Lịch cá nhân**: thêm secret `PERSONAL_EVENTS` (CSV: date,time,title,place,url; ngày dd/mm/yyyy). Sự kiện hôm nay và 2 ngày tới hiện trong thẻ "Việc hôm nay của bạn" kèm địa điểm và nút "Mở bản đồ". Dữ liệu này không lên repo công khai.
+- **Ngày này năm xưa**: `data/on_this_day.csv` có thêm cột `url` (link bài gốc), 80 mục từ Google Sheet "LMHT Master".
+
+- **Đọc thẳng từ Google Sheet**: secret `ON_THIS_DAY_CSV_URL` (tab Ngày này năm xưa) và `PERSONAL_EVENTS_URL` (tab Lịch cá nhân) là link CSV từ Google Sheets > Chia sẻ > Xuất bản lên web (chọn đúng tab, định dạng CSV). Link lỗi thì tự dùng file CSV trong repo. Tab Ngày này năm xưa dùng đúng tiêu đề hiện tại (Ngày-tháng, Năm, Tiêu đề, Link, Độ chắc chắn), mục "Thấp" tự bị bỏ.
