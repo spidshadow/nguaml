@@ -47,6 +47,9 @@ jobs:
           MS_CLIENT_SECRET: ${{ secrets.MS_CLIENT_SECRET }}
           MS_REFRESH_TOKEN: ${{ secrets.MS_REFRESH_TOKEN }}
           MS_TENANT: ${{ vars.MS_TENANT }}
+          PERSONAL_EVENTS: ${{ secrets.PERSONAL_EVENTS }}
+          PERSONAL_EVENTS_URL: ${{ secrets.PERSONAL_EVENTS_URL }}
+          ON_THIS_DAY_CSV_URL: ${{ secrets.ON_THIS_DAY_CSV_URL }}
         run: python scripts/build_brief.py
 
       - name: Commit phần công khai (tin tức, quote, ảnh; không gồm họp/email/task)
