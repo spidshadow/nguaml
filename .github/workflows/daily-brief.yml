@@ -21,7 +21,7 @@ concurrency:
 jobs:
   brief:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
     steps:
