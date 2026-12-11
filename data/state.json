@@ -27,12 +27,12 @@
     29,
     30,
     35,
+    36,
     42,
     44,
     49
   ],
   "recent_jokes": [
-    "Hỏi: Vì sao caption luôn viết xong mới nghĩ ra câu hay hơn? Đáp: Vì não hoạt động theo quy tắc 'sau khi đăng mới tỉnh'.",
     "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn.",
     "Trên đời có 10 loại người: người hiểu nhị phân và người không. Còn dân content thì có thêm loại thứ 3: người đang chờ duyệt bài.",
     "Thằng bạn rank Đồng bảo: 'Tao chỉ không muốn leo thôi.' Ừ, thang máy cũng không muốn chở mày.",
@@ -61,7 +61,8 @@
     "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn.",
     "Làm content thủ khác gì đánh rank đâu, cắm mắt cả buổi xong vẫn bị đối thủ... quăng visual.",
     "Làm content thủ khác gì chơi game nhập vai đâu, mở mắt ra là thấy làm nhiệm vụ phụ, còn thanh năng lượng thì tụt về đáy xã hội vì đói.",
-    "Làm content giống hệt chạy bo PUBG, bình yên cày cuốc cả buổi, chỉ đến vòng cuối mới nhận ra mình quên... loot đồ sống ảo."
+    "Làm content giống hệt chạy bo PUBG, bình yên cày cuốc cả buổi, chỉ đến vòng cuối mới nhận ra mình quên... loot đồ sống ảo.",
+    "Làm content sáng tạo khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... cài app chống nắng."
   ],
   "history": [
     {
@@ -76,6 +77,13 @@
       "id": 44,
       "text": "Pentakill của tụi mình: mỗi đứa ngã 2,5 lần.",
       "image": "img/quote-44.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-11",
+      "id": 36,
+      "text": "Mình ăn phần to, mini ăn phần nhỏ. Rồi mini ăn luôn phần của mình.",
+      "image": "img/quote-36.png",
       "desc": null
     }
   ]
