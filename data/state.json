@@ -30,10 +30,10 @@
     36,
     42,
     44,
+    47,
     49
   ],
   "recent_jokes": [
-    "Deadline giống như nhà vệ sinh công cộng: ai cũng biết nó ở đó, nhưng chỉ nhớ ra khi quá muộn.",
     "Trên đời có 10 loại người: người hiểu nhị phân và người không. Còn dân content thì có thêm loại thứ 3: người đang chờ duyệt bài.",
     "Thằng bạn rank Đồng bảo: 'Tao chỉ không muốn leo thôi.' Ừ, thang máy cũng không muốn chở mày.",
     "Lập trình viên đi chợ. Vợ dặn: 'Mua 1 ổ bánh mì, nếu có trứng thì mua 6 quả.' Anh ta về với 6 ổ bánh mì. Vì có trứng.",
@@ -62,7 +62,8 @@
     "Làm content thủ khác gì đánh rank đâu, cắm mắt cả buổi xong vẫn bị đối thủ... quăng visual.",
     "Làm content thủ khác gì chơi game nhập vai đâu, mở mắt ra là thấy làm nhiệm vụ phụ, còn thanh năng lượng thì tụt về đáy xã hội vì đói.",
     "Làm content giống hệt chạy bo PUBG, bình yên cày cuốc cả buổi, chỉ đến vòng cuối mới nhận ra mình quên... loot đồ sống ảo.",
-    "Làm content sáng tạo khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... cài app chống nắng."
+    "Làm content sáng tạo khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... cài app chống nắng.",
+    "Làm content khác gì đánh rank đâu, cắm mắt sáng tạo cả buổi xong bị thuật toán ban phát cho... cục tạ."
   ],
   "history": [
     {
@@ -84,6 +85,13 @@
       "id": 36,
       "text": "Mình ăn phần to, mini ăn phần nhỏ. Rồi mini ăn luôn phần của mình.",
       "image": "img/quote-36.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-12",
+      "id": 47,
+      "text": "Có mini thì sáng thứ Hai bớt đáng sợ. Chỉ bớt đúng một nửa thôi.",
+      "image": "img/quote-47.png",
       "desc": null
     }
   ]

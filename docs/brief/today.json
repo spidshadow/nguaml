@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-11",
-  "date_label": "Thứ Sáu, 11/12/2026",
-  "generated_at": "2026-12-11T09:25:57+07:00",
+  "date": "2026-12-12",
+  "date_label": "Thứ Bảy, 12/12/2026",
+  "generated_at": "2026-12-12T09:28:14+07:00",
   "quote": {
-    "id": 36,
-    "text": "Mình ăn phần to, mini ăn phần nhỏ. Rồi mini ăn luôn phần của mình.",
-    "action": "ngồi trước một củ cà rốt, Ngựa ml mini ôm miếng cà rốt to hơn đầu, Ngựa ml ngơ ngác nhìn đĩa trống",
+    "id": 47,
+    "text": "Có mini thì sáng thứ Hai bớt đáng sợ. Chỉ bớt đúng một nửa thôi.",
+    "action": "cả hai kéo vali nhỏ xíu ra cửa, mắt thâm quầng, Ngựa ml mini ngồi trên vali",
     "mini": true,
-    "image": "img/quote-36.png",
+    "image": "img/quote-47.png",
     "image_prompt": null,
     "image_desc": null
   },
   "schedule": [],
   "on_this_day": {
-    "date_label": "11/12",
+    "date_label": "12/12",
     "items": []
   },
   "categories": [
@@ -22,39 +22,39 @@
       "name": "LoL Esports",
       "items": [
         {
-          "title": "Riot Games bác bỏ tin đồn sáp nhập LCS và CBLOL",
-          "summary": "Trưởng bộ phận LoL Esports Chris Greeley khẳng định không có kế hoạch sáp nhập LCS và CBLOL.",
+          "title": "League of Legends chiến thắng giải Esport xuất sắc tại The Game Awards 2026",
+          "summary": "Minh chứng sức hút toàn cầu của tựa game LMHT với giải thưởng danh giá.",
           "source": "Insider Gaming",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQS0lnNUFBU2plTHQwelR6aVZTODV2VmZIT290UjBNbUExTFVQS0ZhLW80VE5oSXpZUF9NUWs0Zkhvc1FsNy10cHZIYkthUTFkajAzRFNyXzNtSjBnUXd1MkZicGNoZkpNc0VOajMwRXJkLXFXb0xfR2s2R01Yc3hCeldQbzBnUQ?oc=5",
-          "image": "https://insider-gaming.com/wp-content/uploads/2026/12/photo-collage.png-98-1024x576.png"
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYWJxYmJHMkE4Mm5PWkczMWR0WHBFV0Z4Qm5NMjk2dEhVMWhFdEhVdkRRUHJETkRFLWJMZkJ2N2lVeXRpZWxxVDNKSjZUREhoMHUzT09OTE1EbHBjclJ0Z2k0Z0ZrUm5ialJhMlBmZ09EaWhxNFQtVlRmNnU1Z08wVw?oc=5",
+          "image": "https://insider-gaming.com/wp-content/uploads/2026/12/league-of-legends-new-dawn-1024x576.png"
         },
         {
-          "title": "Biến động suất tham dự CBLOL mùa giải 2027",
-          "summary": "KaBuM! hợp tác cùng Ilha Das Lendas gia nhập CBLOL, trong khi LOS tiếp quản suất đối tác của Leviatán.",
-          "source": "Hotspawn",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE43Nl9ITGJLb1NTTml4cS1aenpHbXE3d011cWFCeUpZTExla1dvUjFiV3JvaURKYkFtNDNld2dGa21mWHdjWVZyRWY0VUhLLVQzUnE5OVNSaWVjTUFyQlB0Ql9ZU2ZOS0VRWEZfZGg1ZndITlBOUXlCdk4xZjg?oc=5",
-          "image": "https://www.hotspawn.com/wp-content/uploads/2026/12/Kabum-CBLOL.webp"
+          "title": "LOS tiếp quản suất nhượng quyền CBLOL 2027",
+          "summary": "LOS chính thức trở thành đội đối tác thay thế tại CBLOL năm tới.",
+          "source": "The Esports Advocate",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5yODE2WXpIMktpekd5RjE4S3V0NGRwVFBUTllfQnA4d2dYUG1uajZUUW9LVzFONTd6R0lqRWhHTlFRZ3MwM2FKZlRrWjdaUmxXYWhzS3VDSHMzWGU5WFlWX1RPVW5sZC1qU0c5Um5rYUpOVFVURUdF?oc=5",
+          "image": "https://esportsadvocate.net/wp-content/uploads/2026/12/los-cblol-partner-slot.webp"
         },
         {
-          "title": "LoL Preseason 2027 hé lộ bản cập nhật chất lượng lớn",
-          "summary": "Giai đoạn tiền mùa giải 2027 của Liên Minh Huyền Thoại sẽ mang đến nhiều cải tiến chất lượng trải nghiệm.",
-          "source": "Insider Gaming",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNV2kyNlZNM3RJa2FsZG1QMzJTNzAyUmJIWkUzaUZjck0yQ1A3ZWlVQjBmOFo5SkZUTGhmeVJKMzdyUl8ydmE4UG5fbDVSOXBXYmQwaHpDTkxuZUZ4MnAxMWFPYWFtQ1ZQNF9CYWJyYlVXTmNzaHV5ZS1ZU0M0dFFtaTlPRi1hOHg5WU5ja2NLZnJqT3lTTWc?oc=5",
-          "image": "https://insider-gaming.com/wp-content/uploads/2026/12/Vayne_PROJECTSkin.jpg"
+          "title": "Team Vitality giải thể đội hình Game Changers sau 3 năm",
+          "summary": "Tổ chức esports châu Âu dừng chân tại đấu trường nữ sau ba năm hoạt động.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQR1Q2UEZBM1NJZHhsWkNYNkJyUVVtUE0wUVBxX1p4VEV0VjgwM1JmdjdoMnlPamt4aUZfYlJOcVVDMWtIRUhydVhLR1lDbkVERzZzZ3hFamtvLW9MRjFKa2Z3LXBqdFg0WkE4TUlxY0d3Q1p2NW1lbWw1VVdyeEVtYzdINGsxb2hKeDcyTWhXRGhzRWZSRTJVWnU3QnpmcHp5THliZkY4Skd3N3BEQWQ3cGN3RXhzbnRFYmR1SzlBZkFDU1hoRWVLV1ZCTFk1UGxJM1E?oc=5",
+          "image": null
         },
         {
-          "title": "Nongshim RedForce nhận khoản đầu tư khủng 22,8 triệu USD",
-          "summary": "Nongshim tiếp tục rót vốn mạnh mẽ nhằm phát triển bền vững và đẩy mạnh marketing toàn cầu cho đội tuyển.",
-          "source": "Hotspawn",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRUhXRkpaeXhmdWtaRXJKaG8xWWNfWWVJQ1gxc0h5bkZ3WkJfQXZHMXIzZVpNSS1adC1telRhT0hCYnZqRUR6YVRfZ2RIakpaR2lWb2VvQmN5a0hFcGpFUGFqRUdCdC1maGdieVFoMTRyVWhSQUlmamUxZG44azA3bmxWR2s2azM4QWMtT0h5VjVVeWIzV3lEcmcwM3FLQQ?oc=5",
-          "image": "https://www.hotspawn.com/wp-content/uploads/2026/12/nonghsim-redforce.webp"
+          "title": "Fnatic nghi vấn bị tấn công dữ liệu ảnh hưởng hơn 300.000 tài khoản",
+          "summary": "Sự cố bảo mật lớn nhắm vào thông tin người dùng của tổ chức Fnatic.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRzdxU2oxUnRGZ1hjRGVUcks5enNGUFBtZ2VVSWJtLXhzSnRlMm5TSGE0a0JtM0xHTGdUT2NhdG8zOGxIMm5wM3pQYUNzOXVEbHR2WG41aGs0Umx4d2s0aXJSWnloV00yWm45ZGFUUXk1RjZSQmdsbWxpbU1OZERSdkVDcmN2U0xLbHEyTEtYVFM0OTlIS25RSS1hT3MxZlJxRVZMRFZrZGdYRzUxV0RsaE9EZllSa0VTdXlwMTdsU2hTaVpBQTVpeEpBdGxYZw?oc=5",
+          "image": null
         },
         {
-          "title": "Riot Games cấm tuyển thủ LoL và Valorant tham gia thị trường dự đoán",
-          "summary": "Riot siết chặt quy định, cấm các tuyển thủ chuyên nghiệp tham gia vào các thị trường dự đoán esports.",
-          "source": "Insider Gaming",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWURpTEM3RnhoSEFWZ2M5QmtQQXd3QVdEZk9TSDVfYzVHdlFSSnM3dzYzWXIwNUNSXzZiZmRPc1R2SHEwS19od2dUbFFmUnpNNjRvY0FpbE1kQ2w1SnJUY25aaGJvT3hLdzNaQlhMNHMxay1oWmR2b2g4bllSQzdoNld2U2JxOS0yQXNiMHhkekVEWHc?oc=5",
-          "image": "https://insider-gaming.com/wp-content/uploads/2026/12/riot-hq-street-view-2023.jpg"
+          "title": "Cập nhật tình hình các đội tuyển tại CBLOL 2026",
+          "summary": "KaBuM duy trì vị thế Tier 1 trong khi LEVIATAN chính thức rời giải đấu.",
+          "source": "Mais Esports",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPYjIwamc2eUltMVhOeThLdXBZWFE2SzY0eFVwMTBtSEpmeUl1djJYWXZHcGlKTUw5REJmVThZSmlRNUpUQXA0Sjl4Zkt2a1FZUjNWX3VMR0hMV21QWmJMRnZuZ2NQR20yYmItekRTZUpCbHgtVE0tbVpNOEVvYVpTQVhzSmFLWVduY3RRN3R3d3BXWFVhYTJCNkVrdV9kUkFsZlBsTWRhSQ?oc=5",
+          "image": null
         }
       ],
       "sources": [],
@@ -65,39 +65,39 @@
       "name": "Thể thao",
       "items": [
         {
-          "title": "Truyền thông thế giới phản ứng vụ MU sang Việt Nam",
-          "summary": "Truyền thông quốc tế chú ý đặc biệt khi Manchester United sang Việt Nam thi đấu.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQNGFjMHNpeHZpUGczcHVER1dLVS02azF3TnBubnYtVDBSaGNBdl9PcDJVekJYdDFwSFdYTTg1N2F3WHRlTzFlYXBkbzB2YWtjMlptNmJTRk13MHpHMGx0a2R0NkllUEFyLUFHRlNjdkRjOHVZMDY5QlJzdTVDeXhaOUhrZ1pVM3NDUTgxeHp3?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/wobjcak/2026_12_11/Screenshot_9.jpg"
-        },
-        {
-          "title": "Unai Emery từ chối MU",
-          "summary": "Huấn luyện viên Emery từ chối dẫn dắt MU để tiếp tục gắn bó với Aston Villa.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNMzVYeVB4OGU2NlJWVkNJcEtWYzZ3UWNuV0VndDYtUkpmRFl6WjNoWkJxTkNNMGwtTFF1dlVITTg2YlRDZURwT3BrbnZrRzlPeUFQMUpGQ285SzVSbFV3LW9sSVp3WGhhckhTQVRaNVI5RFBFMVhNUWhXQlZ4dzJGX0tzaFpqYUZxX01IUUNyX1c?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/pwivobiu/2026_12_11/2026_11_21T152538Z_1246309604_UP1EMBL16UPKL_RTRMADP_3_SOCCER_ENGLAND_AVL_SUN.JPG"
-        },
-        {
-          "title": "Chiêm Hồng Thái lập sê-ri 17 điểm",
-          "summary": "Cơ thủ Việt Nam tỏa sáng với sê-ri 17 điểm tại World Cup billiards Hurghada 2026.",
-          "source": "Laodong.vn",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSldPZTloa21IQUFmM01hZG9UWkdzT2FjV1V1a2Jic196VWpIc0gwVjRBem5qQ0pOUVM4U2pBZmlrRkJLN3RQX2kyY3RpQXpkMy1mZkhXdXRhTWZTQVpYRUZ4Z2x1YjFqN3A0bTF4WnQ2UV9VRGtZbUlTd01hc1R0VldsVmFOTjJHZ2NDNFExY3hzaWgzazNOUlpXTk81bVY0MUh2S2w5anFtT2pXNFRXRFhSTVVXR3UweTBvSw?oc=5",
-          "image": null
-        },
-        {
-          "title": "Thể dục dụng cụ TP.HCM giành 4 HCV",
-          "summary": "Đội tuyển thể dục dụng cụ TP.HCM bùng nổ giành 4 Huy chương Vàng trong ngày thi đấu thứ hai.",
+          "title": "Trực tiếp Lễ bế mạc Đại hội Thể thao toàn quốc 2026",
+          "summary": "Lễ bế mạc Đại hội Thể thao toàn quốc 2026 chính thức diễn ra với nhiều dấu ấn đáng nhớ.",
           "source": "VOH",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUTg2OG9Ia0dFUEVOY2wydFpQVVktX1UyZGtNbll1MzhxSGhWOVI3UkU3MHJKT3lFQjFMM2Qwb2hGR2FJN0Z5WkNGNVdsY0xudDQ5eVlxcGRCRDMyWVhtY0xlRUN6RHlaSklCMUJnUHlrbzhkQTc2SEd4VmRld0ZYcGxPXzVJVDEwaC1qeG1LWlFiX3l4b0xmaDhkQUdSUkxBbl9MMElhTW5COTY5alZFVlItd0pwT0NydVhFSzdkR1RfNE5rV0E?oc=5",
-          "image": "https://image.voh.com.vn/voh/image/2026/12/11/anh-man-hinh-2026-12-11-luc-011840-1796926995857707554852-0-0-1340-2560-crop-1796927275635111687594-075202.png?w=600"
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPd09EX0MwZ2RzcjZCdGlNRnczaWU5a08zN3EzakJYVFotb01jeWZYMUNQMm5FeWhRel9wbWVBanR2Nmh3SEY3MjdYbjNlNVBKbHhJcEJ6Vm5taFE4ZEtNWWtIc0NOaEg5WjZzN2ZRS2oyMzlXSjAtRGZfSFljcEVqRGRfZmlfTXNkck1QcTZ4NUNta1UwUVE?oc=5",
+          "image": "https://image.voh.com.vn/voh/image/2026/12/12/le-be-mac-dai-hoi-the-thao-toan-quoc-17970307420311921090831-13-0-683-1280-crop-1797030778275977998910-080701.jpg?w=600"
         },
         {
-          "title": "Real Madrid định đoạt tương lai Vinicius",
-          "summary": "Ban lãnh đạo Real Madrid chính thức đưa ra quyết định quan trọng về tương lai của Vinicius.",
+          "title": "Bóng đá Anh đối mặt nguy cơ mất suất Champions League",
+          "summary": "Các CLB Ngoại hạng Anh đứng trước thử thách lớn về số lượng suất tham dự Champions League.",
           "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYRVJHYm9hZVFGQmQtcXZUSXJOSVpUdFpEWU12aXI3bWdySHVVZ3huTTVVMV96Wm12UndfRWlFMEwzd1R6dXZybkNrZzEtcENlaHpuUGU5S0trMVpxUDVYNzZZZmwwWFZCZTIxTEI0dHhRcTJBT2c?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/qdhcadxwp/2026_12_11/vinicius_1.JPG"
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbUs0Y19vUlJjZVJjX1JCNzUwaXBYMXV3VHM5d3FSd1E0a1JsVUltM25FNVFQRENpWlNYY281NzVCYThTYURaclpZb3FUWlFpNmN5NV9pZGhiX0tWVVJNMTM5aEg1aVBXRzhwMDkxaWFxLWhDbmp5eWs2TFg1VHV3WXZYdTUyOFJjUUZ6U1dvZW4?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/pwivobiu/2026_12_12/RSJUYEM465OKZDPFIHV6IVJRQE.jpg"
+        },
+        {
+          "title": "De Bruyne đạt thỏa thuận gia nhập đội bóng mới",
+          "summary": "Tiền vệ ngôi sao Kevin De Bruyne đã hoàn tất thỏa thuận để chuyển đến bến đỗ mới.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUmIyeGZUeVU4TzJHNFl2Z0FnaVN2ZmlRSWQ2c0VfRUE4bHppeVR6WHBJdkdPWlBObHJueXZ1SC11QWszUVhUbGY4MHRXeWhOZHRMREpoS2JvNW4yU3l3SmVaenMzakFwaGZuc09zTk80WnNmSUdjUFhSLVpGZlJJUg?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/mfnuy/2026_12_12/De_Bruyne.JPG"
+        },
+        {
+          "title": "Tuyển thủ Việt Nam ôm mặt thất vọng khi chìm sâu ở đáy bảng",
+          "summary": "Đại diện Việt Nam gặp khó khăn lớn và rơi xuống nhóm cuối bảng xếp hạng.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPWnJnTWtzcTg0S21zeHkwTV9mWUd2S1dGT09Ba2ozckM1TGtmQ0N6Q2E4X1kycE1MNk9fT1ZoSEg3a2ZiY0ZvOEx1WmZRVV9DMHZlbVJZeFJWcU9pYUlNSlZqNGVPeEE1R0NmY21KcURZRkUzcEp6cmR4ZUlFQWZ2Zjl6cmRwOVRDVC1OYVdFMA?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/jopluat/2026_12_12/The_Cong_Viettel.jpg"
+        },
+        {
+          "title": "Alex Pereira trước trận đấu 'được ăn cả, ngã về không'",
+          "summary": "V võ sĩ Alex Pereira chuẩn bị bước vào thử thách mang tính bước ngoặt sự nghiệp.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPUkNSelBEUXV4akI3NmlRaDIwZnF5bWhkWm1KMm1ZUkhzb05qOUxKcThXZUc5M29DLWp2bmZFa3NSeE9OajZKc0pGR3JpOWR4cEctakhGWWF0bk5POGFscHljczBnci1TN3lKcHZ5MGpEZkh3V0U4LWhKejdUSVBlZ2RfSG5EYkVFMExNR1FYX1RKQkVP?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/qfsyy/2026_12_12/7GCGUVK6IBIANMY2HVG32HCU2Q.jpg"
         }
       ],
       "sources": [],
@@ -108,36 +108,36 @@
       "name": "Manga / Anime",
       "items": [
         {
-          "title": "Nhà sáng tạo Jun Maeda qua đời ở tuổi 51",
-          "summary": "Cộng đồng anime bàng hoàng tiễn biệt \"phù thủy nước mắt\" Jun Maeda qua đời do ung thư vòm họng.",
-          "source": "Lag.vn",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRnBCLUw0NU5YaE5PVmxwOC1nVzJiVlVFQWp2d0FmcGdKUWFfUXY3eTlMUmNObWhUbE56LWRtYXgxaTEzb0FQYlFpeVVNOFItdF8yT2h4NHcwVHNkUkVNdHZQTEtpQTF1Q1JYTGJDQTducUtWSTdaeHl3aGxnQ3M0dGFfblJNNkcyV0c5dXNrTm9QWkJBNTZtYkE5cTMxV050TGdzUUhsLXJ6eTNCbnhR0gGuAUFVX3lxTE83WnZWUEt2RFh1NDFVN2VBYU81bXFRb3dyblBNVjZ6eWhZaTl3UEdvdEpZYUotZDZZZGl1NHA4R21DQ2pkSTRJSk5lZVpHaGkwa0FJdW5rZkZDUFRlRGYzeFYtSk5KcWM5VUhVT08zbjhnVDFRR0RDazdRQm9FVl94OExNOFc5OUFwV3MwREFFTUM0NDZmeHJvWDJUWWNWMlExdzk2VWhxOThYajFUUQ?oc=5",
-          "image": "https://static.lag.vn/upload/news/26/12/09/from-clannad-to-charlotte-6-greatest-jun-maeda-anime-of-all-time-ranked_UNKS.jpg?w=800&encoder=wic&subsampling=444"
-        },
-        {
-          "title": "Pokémon tái xuất màn ảnh rộng sau 7 năm",
-          "summary": "Phim điện ảnh Pokémon mới do CloverWorks sản xuất, lấy bối cảnh đời thực Nhật Bản và vắng bóng Ash Ketchum.",
+          "title": "Pokémon trở lại màn ảnh rộng sau 7 năm",
+          "summary": "Thương hiệu Pokémon tái xuất rạp chiếu phim với bối cảnh đời thực Nhật Bản và không có Ash Ketchum.",
           "source": "m.gamek.vn",
           "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOQjAwa05SUi1WcmMwMWN1QWhJNzBHQlBuX1VaMThwNV9JM3BBalJCUG1LZ3QtLTNsOVMybEFweHRwaFdfVzRJbXQ3czl5UU1HY283dzVoYklVY2x5a1hQNzd3RnVoUDM3QWR6Sjh4S1Zib3hoeTN1X1dVZUtmSE1XZGlvN2M1QjNBSDVkN1ZVNXVtZTBadGxENE53QkJnN1lhMDVlRDdvV20wZ1poblZEc0JERUdJVEFoZXVtelpwdTFGcHlaVnh2R3AzS081M0xoeE1HdUxacC1jQklQRkhlbWRxd2E4UQ?oc=5",
           "image": null
         },
         {
-          "title": "Hậu truyện Thất hình đại tội đi đến hồi kết",
-          "summary": "Bộ truyện \"Thất hình đại tội: Tứ kỵ sĩ Khải Huyền\" chính thức bước vào hồi kết từ ngày 23/12/2026.",
+          "title": "Ba anime chuyển thể phát hành đầu năm 2027",
+          "summary": "Ba bộ anime chuyển thể từ manga sắp đổ bộ thị trường Việt Nam vào đầu năm 2027.",
+          "source": "Tuổi Trẻ Cười",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUU9FeU5fNzE5dUVxOEhNX05JY0R0WUd0VTFfdmdUSFJHMzdJM3FWNk5QTGhPalB1OW40aVlyVWVNNEV6TE0wRDdaX2RMb3MydVM1Mmdla3NldTg1N0p1cllJX0lLQ003ai1OSHptdFRFekhQYmxIbHFYcFR5bm16NGtvdDRMa1ZiS2V1RktTTmFNdzBmdkVKcHRVQzFFQTZPVHB6c0I1TmQtcWVYYi05UzJGMmN6TUhZSDBYeQ?oc=5",
+          "image": "https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/12/10/poster-marriagetoxin-1796913342847682540456-183-0-557-714-crop-1796919574885193982442.jpg"
+        },
+        {
+          "title": "Hậu truyện Thất hình đại tội bước vào hồi kết",
+          "summary": "Thất hình đại tội: Tứ kỵ sĩ Khải Huyền chính thức kết thúc vào ngày 23/12/2026.",
           "source": "Lag.vn",
           "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcUtoVXhtNDhnUTZUc1JadVl1blRtWllHSFc1SWtVNWtLLWtCVWpFTFQwM0lqNWxITXBqWlRUM040R1ZzM2lIeVdjSjZybG1hT2RUcEtHS2g0dzNRM1lQZ3VLLXRfWnhpb2hFUkhPQVBlMzVhd3R2YlFOOEtBaDQtZUdYR1FEMlktd0JXZUYwVVR3NElVdDVKVWs1V1UtNl94Z2JySTFRM2R4NUFoUXIwdVFFYTZ1Q0g1OEd5bkc4MG9pOFg5d3c00gHGAUFVX3lxTE5uNVFLbXUtUjdVQmdZa0ZuNExhZTdvVG5qRXZRRG1CNUZGN0VhOWlCR3U1TC0waVpQNC1fY2hoZjJwbGJmNnNGcDlxeU9GaU9JOVBWY1NZX2p6V1lyZENjYXB1c3V3S3pXSW1yTzNLVFdJLURiaGFsUFRNZ3BmdkZhVXN1TVlKSjFPdHNOZmFpWlZ4SzhMdGpET2NKUHUzdElFN0JzY29xLUdvcVZPSEc2dXF3MDB0dUFTcjdqNVNmelhtRGcwQQ?oc=5",
           "image": "https://static.lag.vn/upload/news/26/12/10/nguon-goc-suc-manh-tu-ky-si-khai-huyen-nanatsu-no-taizai-5_KAFJ_WJDQ.jpg?w=800&encoder=wic&subsampling=444"
         },
         {
-          "title": "Mai mối cho độc sư mùa 2 công bố lịch chiếu",
-          "summary": "Anime tung visual và trailer mới, chốt lịch phát sóng mùa 2 vào ngày 5/1/2027.",
+          "title": "Kenshi Yonezu vẽ minh họa cho Dược sư tự sự",
+          "summary": "Ca sĩ Kenshi Yonezu gây ấn tượng mạnh khi khoe tài năng hội họa qua tranh minh họa Dược sư tự sự.",
           "source": "Lag.vn",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMG5ZdFRpdnlXMDYtWjZobmJxRVpBYTh6RkZodXNpWWFSQzlCaE5pUkEyd0xSVGF2ZEQzRU1CUnVFSC1lRUVnRFlCS0VQZ1JGWFltVzE2NWhoVlF4VmpScThDUDVDOEVkcDBwbjZyZUxoOFFadUg0WkJOdlFnQkp2eUlkMXZjTldhNWtUbGE5TUNaWFpndXpkUm5WSdIBmgFBVV95cUxQTXVGRnNkMWhIMElobm1xUWRsUHhDbTgwWmFsZUxOSS1NTXlGbWpIbDRMTlRXZDlOWWtJWUY2NFpqdWxaS0JfUEZXaXVpeTJsTXpGekR5YnhzNFlHejNNMHZyYjRSc0pXS05YX0d2LVBUTzdIVmpWR2xmb2pURHlqVTZyaTNKSEpPTS1lT0U3Sk1nMzFLU21CUENn?oc=5",
-          "image": "https://static.lag.vn/upload/news/26/12/10/Marriagetoxin__1__MVFQ.jpg?w=800&encoder=wic&subsampling=444"
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZ2NYTml3TDRncTljNVdScmpHS3lZOVY2eXQ2ellLb2w1dHhCZ29FdHIxYnN3cm9peTItM2lMam82T3ZCU0l6U3dubnNTd1pBY0FLanRQNmtiYTIxM3lmWkJiaUtCQ3V0YWVUSG9OczQ3eUxINm1HVzhWeUlrTFJUVlkwREhWWHM4VUl1bF8xcGJJNHJJYm9FZkx4cXBYbldxUU50UE8xdXh3UjjSAaoBQVVfeXFMTzg2RmkyWHBEcUliSVJxbHU0cjUyYUhSSFhuWE82RVlfajNKMWJHcnQ5Q2Z5TTUzYXFZWnBBMU9WTXh3NGxwWlpsREI1MER5cFRyMTM0QkdlRlBKWGlSWXQxblhiVGJMaHc0WWN4MDJvSlhBQ0NyV2JScWMxVjZnUkxqMVJfRFl2N1BmSzZoeXRueUZKNTA5SDN1ZjZ0NGtNYldIU2duWTk0Snc?oc=5",
+          "image": "https://static.lag.vn/upload/news/26/12/11/175931863273_ZCKM.jpg?w=800&encoder=wic&subsampling=444"
         },
         {
-          "title": "Ani-One Vietnam phát sóng lại Haikyu!! miễn phí",
-          "summary": "Siper phẩm bóng chuyền Haikyu!! được Ani-One Vietnam phát sóng lại miễn phí từ ngày 14/12.",
+          "title": "Ani-One Vietnam phát sóng lại Haikyu!!",
+          "summary": "Ani-One Vietnam phát sóng miễn phí siêu phẩm bóng chuyền Haikyu!! từ ngày 14/12.",
           "source": "Lag.vn",
           "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNU93NThyM2Ridy1RMERTd25WYnBvcnJQOFNxc3E1VERvYm11Y3JWNWFFOTFha1RPQWUxaVI0b0p5YjhETDkzWTFLdmJqNXMyWWZ3ZTVkYzJ3THVxNVpWNWVqWXN0cmI5NkREN0FOcFJINnQ4Tkt4STdLVzZuSjJ4NGMxUHJpZ1dtLThSUktxRG15d1ZmOTZj0gGWAUFVX3lxTE1IUU5SVGZIdFZxdGR5X3dfTjQ0Zkhodm5SeGxxcmNNcGZQeThBVUV1Y2ZybWYzSzdhamRCeHp5WFgwUkMtN005ckN6bVRzNWJZcE5PdDZTMi1WYzFrdG10ZEJOWERYVDBXWnk3dE00X2JlNmRWcjN3Ym1DdWhpS2VaNlRPcVV2UUhoaVR4T1hzV01Hb183dw?oc=5",
           "image": "https://static.lag.vn/upload/news/26/12/09/AAAABX58ZHJSJU8h1yubDb40QOYcaKS3x68Hu9_vnui-LXijJHnYCVFYPCOMMq0wFXdZoS6smTxleP7KVrQ23_ZBXPuIVYNrOULGn3o3_YFGI.jpg?w=800&encoder=wic&subsampling=444"
@@ -151,39 +151,39 @@
       "name": "Giải trí (phim ảnh)",
       "items": [
         {
-          "title": "Phòng vé cuối tuần: 'Avengers: Doomsday' cạnh tranh gay gắt",
-          "summary": "Bom tấn 'Avengers: Doomsday' đạt 930.000 vé, liệu có vượt qua thành tích của 'Bão tuyết'?",
-          "source": "씨네플레이",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nZDJFWklUakp3dW83SzVDVFpwQTk0Y0ZaS3VwNGFUX1BOb2FMWVNNeE0zOFFNbjRPTXhVLVF4bE5Lc2JCby1PSUt2aFdIdVdIT1pCVGpwV0daNk0?oc=5",
-          "image": "https://cdn.www.cineplay.co.kr/w1200/q100/f_jpg/article-images/2026-12-10/9028af08-bafa-4aad-98e8-7bd7a9b2b2d3.jpg"
+          "title": "'Avengers: Doomsday' đạt lượng đặt vé khủng",
+          "summary": "Bom tấn 'Avengers: Doomsday' ghi nhận lượng vé đặt trước kỷ lục, khuấy đảo phòng vé toàn cầu.",
+          "source": "스타뉴스",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFAwM0ZteXdfS3hxbGJ0ZkxhNGFScEdvLUdSRXI0U3o3VWFQOFk3bi11RG05LS03YVJhMVNtOFFDRHhoaHpwRkE0ZmtKS2dZYXI3UU5FRUpXN29vaTRzU2RlVDNvc1U1dVBCR2FXT0I4QnBPSUpsSjlV?oc=5",
+          "image": "https://www.starnewskorea.com/og-card/vi/2026121209033568730/1-20261212095419.jpg"
         },
         {
-          "title": "Trấn Thành đối đầu bom tấn ngoại gần 500 tỷ",
-          "summary": "Phim Việt của Trấn Thành đứng trước thử thách lớn khi đối đầu bom tấn Hollywood gần 500 tỷ.",
-          "source": "Tạp chí Saostar",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbEFTVDQtU1FjUUk0bDJXZWlwQk9nNHdJb0hkYUtUNFpTallpa2VvS3NjbXNFV1MySjE1LUVGRnQ3d0JXdDJzOWFNemxrTVJvQm1CSWJhb29lc2VSN2Y0Y1AyU0NTZ2NxNlhKbVY3anNLMzV0OTNTTERoTEZfZGRfVTNxRUV0aFRBR213Yk0yTG9WOGhnenRaU050TUo0ZUk?oc=5",
-          "image": "https://ss-images.saostar.vn/w1200/2026/12/10/pc/1796897978348/zh14jpyy391-h54zjt5hiz2-0xp90bjvi93.jpg"
+          "title": "'Thám tử Kiên' 2 ra mắt Tết 2027",
+          "summary": "Phim điện ảnh 'Thám tử Kiên' phần 2 hé lộ chuỗi án mạng rùng rợn, chính thức ra rạp mùa Tết 2027.",
+          "source": "VOH",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQU1liLWdxbkRxeFZMZS14UVFyd3VUVTN6cUlpRDRCTnhQQUo2WDhyc2JjNkRSYnViWk92Unc4SDV4TGg0RjRuMzZrZ014TzRtY3AyaTRyQS1JWllPRGhyeTlKYUM4bkZpcmpncnlTbE82Q1RxUENjS3kwVDVTYVNQYWFPSE0xUS1HZUQtNC1TTkp4R2VM?oc=5",
+          "image": "https://image.voh.com.vn/voh/image/2026/11/12/le-hoi-164247.jpg?w=600"
         },
         {
-          "title": "Triển lãm 'Thanh gươm diệt quỷ' quy mô lớn tại Busan",
-          "summary": "Triển lãm hoành tráng của 'Thanh gươm diệt quỷ' chính thức khai mạc tại Busan, Hàn Quốc.",
-          "source": "씨네플레이",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0xdG8tYzhGakZXbURVY0x4aXBVSjE5TzFkS282OFVIWnNySjViMFBFaDVsSUFBcDNWRko0RTlSbTdKVmdIZGJfd2RzVXQ0UERrRU82OGVmMl9oMVE?oc=5",
-          "image": "https://cdn.www.cineplay.co.kr/w1200/q100/f_jpg/article-images/2026-12-11/5085c8ad-ab1d-4d1c-bc91-3d69c82d81f5.jpg"
+          "title": "Phòng vé Việt cuối năm cạnh tranh khốc liệt",
+          "summary": "Thị trường phòng vé Việt Nam cuối năm đang rất sôi động và cạnh tranh gay gắt giữa các bộ phim.",
+          "source": "Kenh14.vn",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNeWhsMXF5V01zeHhzWlJyd01mU0ExbmNlaWgySzM2WFJSLWlkd1FXbXc0cWczdExQdnBXUHRHQ01zNDRDRDJtczdhM2liM1NENi1aczNxR1BXWThHMFZmaVAtU3N0ZFBudkNLcGJReTVjR3Z6ZEVpMFlDZnpIcDQyM2VGS2Y0N1F0?oc=5",
+          "image": "https://kenh14cdn.com/thumb_w/1200/203336854389633024/2026/12/11/ava-fb-1796986712198141944286-0-0-498-951-crop-1796986723820401722865.jpg"
         },
         {
-          "title": "'Con mắt thứ ba' dẫn đầu phòng vé",
-          "summary": "'Con mắt thứ ba' tạm dẫn đầu doanh thu trước thềm đổ bộ của 'Dune 3' và 'Avengers: Doomsday'.",
-          "source": "Vietnam.vn",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOZXpXcEdNMWVtdi1MRmpjYzczQXp6M2IxV0J4UEdYbzJMN280clRiY29CNXNqS1htSWNmVFhsemxUNUlZVzlmZWVwYk1ybWJjaWNVRjVwd1p0RlhnV3RJdHVNSVpuZ1RBbm1yN21kZnRjbmF5ekpzaExWODRFVGM1Slgxd05TaWY5cVFNeTVDWjRzSklMMkVjTTFoMzdTZVk?oc=5",
-          "image": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/10/1796899970326_phim-con-mat-thu-ba-1796897206914159296083-21-0-445-678-crop-17968975044811942929458.jpeg"
+          "title": "'Chiikawa' tiến quân tới LHP Rotterdam",
+          "summary": "Sau khi càn quét phòng vé Nhật Bản, siêu phẩm 'Chiikawa' tiếp tục vươn tầm quốc tế tại LHP Rotterdam.",
+          "source": "Lag.vn",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQRTExZVI3TUk1bVNxY2R2VFVQeW9lOV9veWprNFRoZmVaaVJkNW1ZOEhaTzIzelNDT0g5cTZndmlSdFptV2pzR29XQzBnV0ZDWUlUT3FNZFl5OVpXMV9fUTNSTDRKa3gzS2VPZHpfQ2ozNHN3WV9rVXdobF9GUnN2Nko3NDRrd3FtUWUxbG05U3FoeVdDeW5CaTlDWXVqQdIBnAFBVV95cUxOd21hZk16ano1ZHFDOUdkX1pVaWlBVjVvY3pCRmVIQlZ4N0FXUzgxOXJmS0NDYVEyT2NidUNmdHBwOEdwQklqVHcwM202Wmg1LWFvZE5BWDd0eS1LS3I1SzBySkU4RDVydlJ5OWZHMDNfa1VBNjI0ZVUwQmZhNExpRW4ycG1lQk04TGxsaXp6eEszY21HYWZ0N3B5TlA?oc=5",
+          "image": "https://static.lag.vn/upload/news/26/12/11/filters_quality_95_format_webp___10__WEPT.png?w=800&encoder=wic&subsampling=444"
         },
         {
-          "title": "Phim lịch sử tại phòng vé Việt: Mỏ vàng hay canh bạc?",
-          "summary": "Sự đổ bộ của các dự án phim lịch sử đặt ra nhiều thách thức cho phòng vé Việt.",
-          "source": "Baolangson.vn",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbHdTREdUbHBlU1lXVF9aa2hydG53TjBNMjBWWHVCX1FTV2locFlMZ2VzdEJlaTgwTHE5aFd1cXJYcjRDSHdZdlZMZC1VZjB4N0F4ZTNtcjZ1Q0hGY0V6NEw2VTFqYW5LNWhGaHVrN0tlakZaQVRTcUlmNURpNGVPME01S2gyX3dkY1JLY0ZXXzVvS1BaS3RJNVBTOVBsMDNBYWVYVFktODM?oc=5",
-          "image": "https://mediabls.mediatech.vn/upload/image/202607/thumbnail/675595_thumb_1783040247_07572903.jpg"
+          "title": "'Mẹ Mìn 2' hé lộ bí mật về Ông Kẹ",
+          "summary": "Phần tiếp theo của 'Mẹ Mìn 2' chính thức xác nhận ra mắt, hé lộ nhiều bí mật bất ngờ về nhân vật Ông Kẹ.",
+          "source": "Thế giới điện ảnh",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMTVQVDQydmZsb1dSV0RpTzZsRE9nV2NBbVFMZ3FDdmZ1aThOYVY5dDV6NjN2MUNXa3lMZ19WdUROOTUwVGtHblZBUmMxT20yQ2VjRDVabE1XeEp3V2JJRy16UFVyWGhHN29rMURidHBwRE9rSmZQZDM2anpob3ZUejNtWVd5MzhVWGlnSFhBaUpDZFlmeWpF?oc=5",
+          "image": "https://thegioidienanh.vn/stores/news_dataimages/2026/122026/10/21/in_social/1796912158120-275152913200071332-8240997664855113512-baf65c8f220ebed893771b3ad2ef9a6220261210211837.jpg?randTime=1797042582"
         }
       ],
       "sources": [],
@@ -194,44 +194,44 @@
       "name": "Thời sự",
       "items": [
         {
-          "title": "Ông Gadi Eisenkot trở thành tân Thủ tướng Israel",
-          "summary": "Ông Gadi Eisenkot chính thức nhậm chức Thủ tướng Israel, mang theo những thông điệp mới về chính trị và kinh tế.",
+          "title": "Nga và Ukraine đồng ý ngừng bắn dịp lễ cuối năm",
+          "summary": "Nga và Ukraine đạt thỏa thuận ngừng bắn quan trọng trong dịp lễ cuối năm.",
           "source": "Báo Gia Lai điện tử",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPdHM0YVkxdm9XejNCQWVlRjZXeHZCeXZwU2hlQWMzMnMzeWVCNGdTS2tZX21jdWZXMGpEcE9HdzdNMnpncEJtbWlhWTlaZ1JEUHJldnhXbWhZTXpuRFQtc0k5dWJGd2kzeHBUbmxxRWFpd0t3VWlEYW5IWEJ6Qi1TZGxtb0NNcFpLYV92RGhIWFczT2VRc0k1WWVHcWN2d2xfZHRKbXAyTkVMLWoxN2M2WjRVTm1JMGxxY1p3cFpGTkhFZw?oc=5",
-          "image": "https://cdn.baogialai.com.vn/images/qV3Yd1CfhqHph_PxVgM2iWz9kEPKlfuXl6XQ574mO7qCQYeqZiisqY7O4WVBOvCQRLCZ_KKXZb8110JNaF2xxXAuMMyGOSt3VwPmexL9JpPv5nqq5GdISqdsizurE9lE/ong-gadi-eisenkot-tro-thanh-thu-tuong-israel.jpg.webp"
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYUd0eHFKRDljSUtVVUNSMlptQlRwbDFscWtfcGtrWTBjSEhONUduWEZfY1g3Q2hpUW1KTU5fU1dnMzhQbEJRWDF6QjNmWnhybUJKeFZWT0VoXzFnamZ4MWtfV0oySHhidnhxQ0J1OHJDdlQ5ZEFJaGFieWlTenI2bk9Jd2xsc0xDMDFNaUdEazVCMHNjZ2ZmSDQ1VUhLc25xNm5FQlBSdHRHTFc2TGxfOURsVzV6NnowX1E?oc=5",
+          "image": "https://cdn.baogialai.com.vn/images/qV3Yd1CfhqHph_PxVgM2iWz9kEPKlfuXl6XQ574mO7rMP2UwEXRlylataGBRdZJZC8V_v7b9jyHRsj90UaFLwsaGRRPS7o19dkzVLkTUQe6jyCfvBo8TsoX1Wv3ZMJaQyldyAhyLSbJagQv5Abw3MwdMQUHDWlmPGivRBbsP27g/tong-thong-trump-thong-bao-nga-va-ukraine-dong-y-ngung-ban-trong-dip-le-cuoi-nam.jpg.webp"
         },
         {
-          "title": "96% doanh nghiệp Việt dự kiến tăng lương năm 2027",
-          "summary": "Đa số doanh nghiệp Việt Nam lên kế hoạch tăng lương cho nhân sự trong năm 2027 với những điều kiện đi kèm.",
-          "source": "CafeF",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOeDdEOHhjUC1XVGY3MDRlREo4cTJiVnhJYnByVm0yY01VZEl6N01KTGJzYUxjazRSNXBlVXhkRXNjTkhSdXdLX05HYkpYQ1U1MXlYbk9jay1fZGRwWVlnU0EyX1M2ZXJqWFNYVTdZTHNMSjV2QVhWeVNPbW01TUJrLVFocklQRDZuZm41YWM3SmNMdXNQbFlTMkdMenJQSTRLSUNNekcwbk4wX0dLWmNiRTRIMkZWSF9jWEotZU1sXy1RYkxGdkdlQy1rRmE0MDRzUVk5bWdIRFhXZXJHdklYMlE5TEpFOEk?oc=5",
-          "image": "https://cafefcdn.com/thumb_w/1200/203337114487263232/2026/12/10/avatar1796932348064-17969323484412140937674.png"
+          "title": "Tin tức quốc tế 12.12: Chỉ đạo mới của ông Trump",
+          "summary": "Cập nhật các chỉ đạo mới từ ông Trump cùng diễn biến đáng chú ý tại Trung Đông và Ukraine.",
+          "source": "Thanh Niên",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaWJwZ2YzLWlsbEF1SFdLSnZCbVN1X2ZNM2FPaTdvcklTUTdaYmtqVHFoU3cyNXliUk9GX2xjVXBBckZYSF9MaHV4UUlZdDl4MFREU2hqUjRwWmZkN1lsZFNjRzNFcTNMTVdja3ZzNXBkZE1vNEwzbFRFMHZwSThoOEtxODN4MXVKcEVfREVJOGo4T3RPT2RpR1MxYmtwUDB3UHAxV0tGSkNFYktoekVEdVhzTldNMlBMNTdvOXVFQ0E2UQ?oc=5",
+          "image": "https://images2.thanhnien.vn/zoom/1200_630/528068263637045248/2026/12/12/2026-12-10t162619z1655394430rc245paew15ertrmadp3usa-trump-1797037914669992784558-535-508-1339-2044-crop-17970379723291132191112.jpg"
         },
         {
-          "title": "Miền Bắc đón không khí lạnh, vùng núi rét hại",
-          "summary": "Thời tiết ngày 12/12 ghi nhận miền Bắc đón không khí lạnh liên tiếp, vùng núi Đông Bắc Bộ rét hại dưới 14 độ C.",
+          "title": "Người dân tham quan miễn phí Triển lãm Quốc phòng",
+          "summary": "Hôm nay, người dân được tự do tham quan Triển lãm Quốc phòng quốc tế.",
           "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUXhzZF9PUnc1M2ExbFJhVHlDemF1OEZ3bmVOSFRjbkVvOTN5c083NlhvVTZkQWswaEM1dlVmOGFKOGp3cGg2aGoyNmdYVk0wRk8tel83TkhULWNjMzc3emt1NEJOaml0eGQ2YWtTLVlMVWQxc1pqRDFnSDlIQ2N2cy1TandHaDhDNDdCUHlycnpkcS1yNm1ud2ZHNGY3T1RzNFRqcg?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/ecfzyryrzly/2026_12_07/khong_khi_lanh_0809_1.jpg"
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZkNtNGlrVmJ4VGNpZzQ3TnZDeUZMOTdlRVFhVUZEQjhiQzctR0NscFowNkVQa3FIbTFlVEllcWdRQ3ZFcmRhVWpLMnZ1YllqVUlacDRlWkJnVzVlRUF2Zk5uYTFGekxSNTlWV3E1SVV0R1NQUlRCQmMyUUhaZkpwWGZxcURWaVl5WDlWSHJPU19tSzRxQ2VkbmxNcWkzX1F2UFFz?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/ecfzyryrzly/2026_12_08/Thumb1.jpg"
         },
         {
-          "title": "Diễn biến mới 'siêu' cảng 153.000 tỷ của Vingroup",
-          "summary": "Cập nhật các tiến độ và diễn biến mới nhất tại dự án siêu cảng trị giá 153.000 tỷ do liên danh Vingroup đầu tư.",
+          "title": "Kết luận mới của Bộ Chính trị về biên chế",
+          "summary": "Bộ Chính trị ban hành kết luận mới về vị trí việc làm và phương án biên chế.",
           "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPOUpFak1NZGh5VFFPaUhrRWhhQ1lMWHhiSnhHdmI2N0NZVzFRcHBBbGFfMi14VkZ3aWpxYWRzZ1JabXJ6blAxZE43TGVodDdYVndfWTRUSVpPelplYjVrNUxPN0RHd3lqNGhka1VfWGpWVnVGc3FnNWRhTEYzZWhWaE94TF9ndVhQa1VZMEN5aWg4NkIyMWJJVEhRdnZqRVk?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/zdhwqmjwq/2026_04_18/cang_znews_51.JPG"
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdEtHVktGSENMdExJNW9FMERwZzMwOGg0bEUxbkt6ZzJya0t3OUNyVnpNMkxZbnFjWXlCWDItTWc5NTBTb2ROMzhnc1VvbGpMUkNJLTlBNDNoN0JnQVVLYjNNNWRlenE3MmE5LXdSSWpJOHdaTGl1REZGWWlTdDlLeUVwM2V3NU1FVXQ5WGktaWFPUk1rbXFhc0ROT3lyMWxZcGVnZUw4RQ?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/ecfzyryrzly/2026_12_08/img_4800.jpg"
         },
         {
-          "title": "Donald Trump đổ lỗi cho Fed vụ chứng khoán bốc hơi",
-          "summary": "Ông Donald Trump quy trách nhiệm cho Fed khiến thị trường chứng khoán mất 2,3 nghìn tỷ USD sau lần tăng lãi suất.",
-          "source": "BeInCrypto",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE55RVFmSk1CazZjVXRpOUJBMDNBYjJQTFV0b01lQnRsN0JrMUp1RGpNelByYXEza3kwaHFZUU5VQjNVMUx4MzJNMjQ5SG50WWVyeFg2MHFhRkFnTTNEcXF3U3ZKVFFMYl9BakJYWg?oc=5",
-          "image": null
+          "title": "Nổ bom xe ở Kiev, tướng Ukraine có thể thiệt mạng",
+          "summary": "Vụ nổ bom xe tại Kiev làm dấy lên nghi vấn tướng hàng đầu Ukraine thiệt mạng.",
+          "source": "TAMDA MEDIA",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdlNTc0FpQ0pNZnpiNTU1VE5MMnhqM25FX0QtY1JaNG1ST3BFbG9tVkZxRG9Sak00WUJKdW8wSjhmd1RjNlVoUTBvalc0c2tzcTZ0VnVhNTN4NE1BdkU1U0J5bGxFVEMzY2lGeVRTNjEtdVlXR00xY3c2RDBXLUk2RzF0STZFMTJGY3c?oc=5",
+          "image": "https://d300nzfp1n1jsy.cloudfront.net/media_nobomxeokievtuo_0_1796998545195_8a9e991652.webp"
         }
       ],
       "sources": [],
       "failed": false
     }
   ],
-  "joke": "Làm content sáng tạo khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... cài app chống nắng."
+  "joke": "Làm content khác gì đánh rank đâu, cắm mắt sáng tạo cả buổi xong bị thuật toán ban phát cho... cục tạ."
 }
