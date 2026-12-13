@@ -96,7 +96,7 @@ a.news-item:active { opacity: .75; }
 .map-link:hover { text-decoration: underline; }
 
 /* ---- Lối vào Tủ truyện và Review phim ---- */
-.apps { max-width: 560px; margin: 8px auto 0; padding: 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.apps { max-width: 560px; margin: 8px auto 0; padding: 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .app-tile { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 12px 14px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; }
 .app-tile span { grid-row: span 2; font-size: 28px; }
 .app-tile b { font-size: 15px; line-height: 1.2; }
