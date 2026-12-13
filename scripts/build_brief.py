@@ -295,19 +295,27 @@ def _otd_rows_from_published_tab(oc):
     import re
 
     url, gid = os.environ.get("ON_THIS_DAY_CSV_URL", "").strip(), str(oc.get("gid", "")).strip()
-    if not gid or not url.startswith("https://docs.google.com/spreadsheets/d/e/") or "gid=" not in url:
+    if not gid or not url.startswith("https://docs.google.com/spreadsheets/"):
+        log("ngày này năm xưa: link trong secret không phải link Google Sheet, bỏ qua bước đọc tab")
         return None
+    if "gid=" in url:
+        tab_url = re.sub(r"gid=\d+", f"gid={gid}", url)
+    else:
+        tab_url = url + ("&" if "?" in url else "?") + f"gid={gid}" + ("&single=true" if "/pub" in url else "")
+    if "/pub" in tab_url and "single=" not in tab_url:
+        tab_url += "&single=true"
+    kind = "pub" if "/d/e/" in url else ("export" if "/export" in url else ("gviz" if "/gviz/" in url else "khác"))
     try:
         import requests
 
-        r = requests.get(re.sub(r"gid=\d+", f"gid={gid}", url), timeout=30)
+        r = requests.get(tab_url, timeout=30)
         r.raise_for_status()
         text = r.content.decode("utf-8-sig")
         if text.lstrip().startswith("<"):
             raise ValueError("tab này chưa được Publish to web")
         rows = list(csv.DictReader(io.StringIO(text)))
     except Exception as e:  # noqa: BLE001
-        log(f"đọc tab {oc.get('sheet', gid)} qua link Publish lỗi ({type(e).__name__}: {e}), dùng link gốc")
+        log(f"đọc tab {oc.get('sheet', gid)} qua link dạng {kind} lỗi ({type(e).__name__}: {e}), dùng link gốc")
         return None
     log(f"ngày này năm xưa: đọc {len(rows)} dòng từ tab {oc.get('sheet', gid)}")
     return rows or None
