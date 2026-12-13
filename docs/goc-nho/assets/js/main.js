@@ -188,7 +188,7 @@
     if (f) {
       f.className = 'site-footer';
       f.innerHTML = '<div class="wrap"><p>' + esc(S.name || 'Góc nhỏ') + ', ' + new Date().getFullYear() + '.</p>' +
-        '<p>' + (window.TMDB && !window.TMDB.hasKey ? 'Poster phim lấy từ Wikipedia.' :
+        '<p>' + (!/^([a-f0-9]{32}|eyJ.*)$/i.test(String(S.tmdbKey || '').trim()) ? 'Poster phim lấy từ Wikipedia.' :
           'Dữ liệu phim từ TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.') + '</p></div>';
     }
   }
