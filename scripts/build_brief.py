@@ -253,74 +253,109 @@ def _read_csv_text(url_env, url_cfg, local_path):
 VN_RE = __import__("re").compile(r"Saigon|\bGAM\b|Team Flash|VCS|Việt Nam|LCP|SofM|Vietnam|VETV|Phong Vũ|Buffalo|MVK|Luxury|Adonis|CERBERUS|GIGABYTE|EVOS|Bigkoro|LMHT|GPL|MDCS")
 
 
+OTD_ALIAS = {
+    "date": "date", "ngay": "date", "ngày": "date", "ngày-tháng": "md", "ngày tháng": "md",
+    "year": "year", "nam": "year", "năm": "year",
+    "title": "title", "tieu_de": "title", "tiêu đề": "title", "tiêu đề (ngắn)": "title", "su_kien": "title", "sự kiện": "title",
+    "detail": "detail", "chi_tiet": "detail", "chi tiết": "detail", "chi tiết (rút gọn)": "detail", "mo_ta": "detail", "mô tả": "detail",
+    "importance": "importance", "do_quan_trong": "importance", "độ quan trọng": "importance",
+    "ưu tiên": "priority", "uu tien": "priority",
+    "url": "url", "link": "url",
+    "độ chắc chắn": "conf", "do chac chan": "conf", "confidence": "conf",
+}
+
+
+def _otd_rows_from_sheet(oc):
+    """Đọc tab Google Sheet riêng tư bằng Sheets API (token Google sẵn có trong secrets, quyền chỉ đọc)."""
+    sid, tab = oc.get("spreadsheet_id"), oc.get("sheet")
+    if not sid or not tab or not os.environ.get("GOOGLE_REFRESH_TOKEN"):
+        return None
+    try:
+        import requests
+        from urllib.parse import quote
+
+        tok = private_sources._google_token()
+        r = requests.get(f"https://sheets.googleapis.com/v4/spreadsheets/{sid}/values/{quote(tab + '!A1:Z5000', safe='')}",
+                         headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        r.raise_for_status()
+        values = r.json().get("values", [])
+    except Exception as e:  # noqa: BLE001
+        log(f"đọc Google Sheet ngày này năm xưa lỗi ({type(e).__name__}: {e}), dùng nguồn dự phòng")
+        return None
+    if not values:
+        return None
+    head = values[0]
+    log(f"ngày này năm xưa: đọc {len(values) - 1} dòng từ Google Sheet tab {tab}")
+    return [dict(zip(head, row + [""] * (len(head) - len(row)))) for row in values[1:]]
+
+
+def _otd_date(r):
+    """Trả về (ngày, tháng, năm) từ cột Ngày (yyyy-mm-dd hoặc dd/mm/yyyy), Ngày-tháng (mm-dd hoặc dd/mm) và Năm."""
+    import re
+
+    year = int(r["year"]) if str(r.get("year", "")).strip().isdigit() else None
+    s = (r.get("date") or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", s)
+    if m:
+        return int(m[3]), int(m[2]), int(m[1])
+    m = re.fullmatch(r"(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}))?", s)
+    if m:
+        return int(m[1]), int(m[2]), int(m[3]) if m[3] else year
+    m = re.fullmatch(r"(\d{1,2})-(\d{1,2})", (r.get("md") or "").strip())  # dạng mm-dd của sheet
+    if m:
+        return int(m[2]), int(m[1]), year
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})", (r.get("md") or "").strip())
+    if m:
+        return int(m[1]), int(m[2]), year
+    return None
+
+
+def _otd_detail(title, detail):
+    """Bỏ phần chi tiết chỉ là ghi chú nghiên cứu (Đối chiếu..., A | B -> C) hoặc trùng tiêu đề."""
+    d = " ".join((detail or "").split())
+    if not d or d == title or d.lower().startswith("đối chiếu") or "->" in d:
+        return ""
+    return d if len(d) <= 160 else d[:157].rstrip() + "..."
+
+
 def get_on_this_day(cfg, today):
     oc = cfg.get("on_this_day", {})
     out = {"date_label": today.strftime("%d/%m"), "items": []}
-    text = _read_csv_text("ON_THIS_DAY_CSV_URL", oc.get("csv_url"), ROOT / oc.get("csv", "data/on_this_day.csv"))
-    if not text:
-        return out
-    # Nhận cả tiêu đề của Google Sheet (Ngày-tháng, Năm, Tiêu đề, Link, Độ chắc chắn) lẫn tiêu đề CSV cũ
-    alias = {"date": "date", "ngay": "date", "ngày": "date", "ngày-tháng": "date", "ngày tháng": "date",
-             "year": "year", "nam": "year", "năm": "year",
-             "title": "title", "tieu_de": "title", "tiêu đề": "title", "su_kien": "title", "sự kiện": "title",
-             "detail": "detail", "chi_tiet": "detail", "chi tiết": "detail", "mo_ta": "detail", "mô tả": "detail",
-             "importance": "importance", "do_quan_trong": "importance", "độ quan trọng": "importance",
-             "url": "url", "link": "url",
-             "độ chắc chắn": "conf", "do chac chan": "conf", "confidence": "conf"}
-    rows = []
-    for row in csv.DictReader(io.StringIO(text)):
-        r = {alias.get(k.strip().lower(), k): (v or "").strip() for k, v in row.items() if k}
-        parts = r.get("date", "").replace("-", "/").split("/")
-        try:
-            day, month = int(parts[0]), int(parts[1])
-            year = int(parts[2]) if len(parts) > 2 and parts[2] else int(r.get("year", ""))
-        except (ValueError, IndexError):
+    raw = _otd_rows_from_sheet(oc)
+    if raw is None:
+        text = _read_csv_text("ON_THIS_DAY_CSV_URL", oc.get("csv_url"), ROOT / oc.get("csv", "data/on_this_day.csv"))
+        raw = list(csv.DictReader(io.StringIO(text))) if text else []
+    rows, seen = [], set()
+    for row in raw:
+        r = {OTD_ALIAS.get(k.strip().lower(), k): (v or "").strip() for k, v in row.items() if k}
+        dmy = _otd_date(r)
+        if not dmy or not dmy[2]:
             continue
+        day, month, year = dmy
         if (day, month) != (today.day, today.month) or not r.get("title") or year >= today.year:
             continue
         conf = r.get("conf", "").lower()
         if conf.startswith("thấp"):  # chưa chắc thì không đăng lên bản tin
             continue
-        if r.get("importance"):
-            try:
-                imp = int(r["importance"])
-            except ValueError:
-                imp = 3
+        key = (year, r["title"].lower())
+        if key in seen:
+            continue
+        seen.add(key)
+        if r.get("importance", "").isdigit():
+            imp = int(r["importance"])  # file CSV cũ: số càng lớn càng quan trọng
         else:
-            imp = 3 if conf.startswith("trung") else 4
+            imp = 4 if r.get("priority", "1") == "1" else 3  # sheet: Ưu tiên 1 quan trọng hơn 2
+            if conf.startswith("trung"):
+                imp -= 1
             if VN_RE.search(r["title"]):
                 imp += 1
         link = r.get("url", "")
-        rows.append({"year": year, "years_ago": today.year - year, "title": r["title"], "detail": r.get("detail", ""),
+        rows.append({"year": year, "years_ago": today.year - year, "title": r["title"],
+                     "detail": _otd_detail(r["title"], r.get("detail")),
                      "url": link if link.startswith("https://") else "", "_imp": imp})
     rows.sort(key=lambda x: (-x["_imp"], x["year"]))
     out["items"] = [{k: v for k, v in r.items() if k != "_imp"} for r in rows[: int(oc.get("max_items", 5))]]
-    return out
-    alias = {"date": "date", "ngay": "date", "ngày": "date", "year": "year", "nam": "year", "năm": "year",
-             "title": "title", "tieu_de": "title", "tiêu đề": "title", "su_kien": "title", "sự kiện": "title",
-             "detail": "detail", "chi_tiet": "detail", "chi tiết": "detail", "mo_ta": "detail", "mô tả": "detail",
-             "importance": "importance", "do_quan_trong": "importance", "độ quan trọng": "importance",
-             "url": "url", "link": "url"}
-    rows = []
-    for row in csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig"))):
-        r = {alias.get(k.strip().lower(), k): (v or "").strip() for k, v in row.items() if k}
-        parts = r.get("date", "").replace("-", "/").split("/")
-        try:
-            day, month = int(parts[0]), int(parts[1])
-            year = int(parts[2]) if len(parts) > 2 and parts[2] else int(r.get("year", ""))
-        except (ValueError, IndexError):
-            continue
-        if (day, month) != (today.day, today.month) or not r.get("title") or year >= today.year:
-            continue
-        try:
-            imp = int(r.get("importance") or 3)
-        except ValueError:
-            imp = 3
-        link = r.get("url", "")
-        rows.append({"year": year, "years_ago": today.year - year, "title": r["title"], "detail": r.get("detail", ""),
-                     "url": link if link.startswith("https://") else "", "_imp": imp})
-    rows.sort(key=lambda x: (-x["_imp"], x["year"]))
-    out["items"] = [{k: v for k, v in r.items() if k != "_imp"} for r in rows[: int(oc.get("max_items", 5))]]
+    out["items"].sort(key=lambda x: x["year"])
     return out
 
 

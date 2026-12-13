@@ -36,7 +36,7 @@ function renderQuote(q) {
 }
 
 function renderOnThisDay(o) {
-  if (!o || !o.items || !o.items.length) return null;
+  if (!o || !o.items || !o.items.length) return document.createDocumentFragment(); // ngày không có mục thì ẩn thẻ
   return card("Ngày này năm xưa · " + o.date_label,
     o.items.map((e) => h("div", { class: "item" },
       h("span", { class: "year" }, String(e.year)),
