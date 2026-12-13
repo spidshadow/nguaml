@@ -1,0 +1,61 @@
+[
+  {
+    "tmdb": 129,
+    "rating": 10,
+    "watched": "2026-10-24",
+    "note": "Xem lại trên máy chiếu ở nhà.",
+    "review": "[Review mẫu] Thay bằng cảm nhận thật của bạn.\n\nDòng trống để xuống đoạn mới. Có thể dùng **chữ đậm** và *chữ nghiêng*.",
+    "title": "Spirited Away",
+    "original_title": "千と千尋の神隠し",
+    "year": "2001",
+    "genres": ["Hoạt hình", "Phiêu lưu"]
+  },
+  {
+    "tmdb": 27205,
+    "rating": 8.5,
+    "watched": "2026-10-11",
+    "review": "[Review mẫu] Một đoạn ngắn cũng được, không cần dài.",
+    "title": "Inception",
+    "year": "2010",
+    "genres": ["Khoa học viễn tưởng", "Hành động"]
+  },
+  {
+    "tmdb": 372058,
+    "rating": 9,
+    "watched": "2026-09-27",
+    "note": "Xem ở rạp.",
+    "review": "[Review mẫu] Phim có thể xem lại nhiều lần thì nên ghi rõ là lần thứ mấy.",
+    "title": "Your Name",
+    "original_title": "君の名は。",
+    "year": "2016",
+    "genres": ["Hoạt hình", "Lãng mạn"]
+  },
+  {
+    "tmdb": 496243,
+    "rating": 9.5,
+    "watched": "2026-09-06",
+    "review": "[Review mẫu] Review có thể trống, trang sẽ hiện dòng \"Chưa có review\".",
+    "title": "Parasite",
+    "original_title": "기생충",
+    "year": "2019",
+    "genres": ["Chính kịch", "Hồi hộp"]
+  },
+  {
+    "tmdb": 313369,
+    "rating": 8,
+    "watched": "2026-08-15",
+    "review": "[Review mẫu] Chấm 8 là một điểm số thật, không phải ai cũng 10.",
+    "title": "La La Land",
+    "year": "2016",
+    "genres": ["Nhạc kịch", "Lãng mạn"]
+  },
+  {
+    "tmdb": 76,
+    "rating": 9,
+    "watched": "2026-07-19",
+    "review": "[Review mẫu] Các trường title, year, genres ở dữ liệu mẫu chỉ để xem thử khi chưa có API key. Xóa đi thì web sẽ tự lấy từ TMDB.",
+    "title": "Before Sunrise",
+    "year": "1995",
+    "genres": ["Lãng mạn", "Chính kịch"]
+  }
+]
