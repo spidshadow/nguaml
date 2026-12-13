@@ -5,7 +5,7 @@ Mỗi phim có trường "wiki" (tên bài, "vi:" để lấy bài tiếng Việ
 "wiki" hoặc bài không có ảnh thì tìm theo tên + năm. Phim đã có poster thì giữ nguyên,
 trừ khi chạy với --force.
 """
-import json, re, sys, time, urllib.parse, urllib.request
+import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = "nguaml-poster-script/1.0 (personal movie list; GitHub Actions)"
 FILES = ["docs/phim/movies.json", "docs/phim/wishlist.json"]
@@ -14,17 +14,48 @@ FILM = re.compile(r"\b(film|movie|phim)\b", re.I)
 
 
 def api(lang, **params):
-    params.update(format="json", formatversion="2", redirects="1")
+    params.update(format="json", formatversion="2", redirects="1", maxlag="5")
     url = f"https://{lang}.wikipedia.org/w/api.php?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": UA})
-    for i in range(3):
+    for i in range(5):
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
+                time.sleep(1)  # nhẹ tay với Wikipedia
                 return json.load(r)
+        except urllib.error.HTTPError as e:
+            wait = int(e.headers.get("Retry-After") or 0) or 15 * (i + 1)
+            print("  lỗi", lang, e.code, "- chờ", wait, "giây")
+            time.sleep(min(wait, 90))
         except Exception as e:  # noqa: BLE001
             print("  lỗi", lang, e)
-            time.sleep(2 * (i + 1))
+            time.sleep(5 * (i + 1))
     return {}
+
+
+def batch_images(lang, titles):
+    """Một lần gọi lấy ảnh cho tối đa 50 bài. Trả về {tên gốc: (ảnh, link, mô tả)}."""
+    out = {}
+    for k in range(0, len(titles), 50):
+        chunk = titles[k:k + 50]
+        d = api(lang, action="query", titles="|".join(chunk), prop="pageimages|description",
+                piprop="thumbnail", pithumbsize="500", pilicense="any", pilimit="50")
+        q = d.get("query", {})
+        alias = {}
+        for key in ("normalized", "redirects"):
+            for r in q.get(key, []):
+                alias[r["from"]] = r["to"]
+        found = {}
+        for pg in q.get("pages", []):
+            t = pg.get("thumbnail", {}).get("source")
+            if t and not pg.get("missing"):
+                found[pg["title"]] = (t, f"https://{lang}.wikipedia.org/wiki/" + urllib.parse.quote(pg["title"].replace(" ", "_")), pg.get("description", ""))
+        for orig in chunk:
+            t = orig
+            for _ in range(3):
+                t = alias.get(t, t)
+            if t in found:
+                out[orig] = found[t]
+    return out
 
 
 def page_image(lang, title):
@@ -63,20 +94,36 @@ def find(item):
 
 
 def main():
+    docs = []
     for path in FILES:
         data = json.load(open(path, encoding="utf-8"))
         items = data.get("movies") or data.get("items") or []
-        for it in items:
-            if it.get("poster") and not FORCE:
-                continue
-            got = find(it)
-            if got:
-                it["poster"], it["poster_page"] = got[0], got[1]
-                print("ok ", it["title"], "->", got[1])
-            else:
-                it.pop("poster", None)
-                print("--  không thấy poster:", it["title"])
-            time.sleep(0.3)
+        docs.append((path, data, [it for it in items if FORCE or not it.get("poster")]))
+    todo = [it for _, _, items in docs for it in items]
+    # 1) gom theo trường "wiki": vài lần gọi cho cả danh sách
+    by_lang = {"en": [], "vi": []}
+    for it in todo:
+        w = (it.get("wiki") or "").strip()
+        if w:
+            lang, title = ("vi", w[3:]) if w.startswith("vi:") else ("en", w)
+            by_lang[lang].append(title)
+    got = {lang: batch_images(lang, sorted(set(t))) for lang, t in by_lang.items() if t}
+    for it in todo:
+        w = (it.get("wiki") or "").strip()
+        hit = None
+        if w:
+            lang, title = ("vi", w[3:]) if w.startswith("vi:") else ("en", w)
+            hit = got.get(lang, {}).get(title)
+        if not hit:  # 2) phim chưa có bài/ảnh: tìm theo tên
+            q = f'{it["title"]} {it.get("year", "")}'.strip()
+            hit = search_image("en", q + " film") or search_image("vi", q + " phim")
+        if hit:
+            it["poster"], it["poster_page"] = hit[0], hit[1]
+            print("ok ", it["title"], "->", hit[1])
+        else:
+            it.pop("poster", None)
+            print("--  không thấy poster:", it["title"])
+    for path, data, _ in docs:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
             f.write("\n")

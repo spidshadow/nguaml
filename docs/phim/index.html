@@ -19,12 +19,14 @@
     .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
     .mv { appearance: none; border: 1px solid var(--line); background: var(--card); color: inherit; text-align: left; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer; font: inherit; display: flex; flex-direction: column; }
     .mv:active { opacity: .8; }
+    .mv.has-rv { border: 3px solid #2fb170; box-shadow: 0 0 0 3px rgba(47,177,112,.18), 0 6px 16px rgba(47,177,112,.22); }
+    .mv.has-rv .cap b::before { content: "✍️ "; }
     .poster { position: relative; aspect-ratio: 2/3; width: 100%; background: linear-gradient(135deg, #ffe3ec, #dff3ff); overflow: hidden; }
     .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .poster .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-weight: 800; font-size: 17px; line-height: 1.25; color: #3a2e2a; }
     .score { position: absolute; top: 8px; right: 8px; min-width: 40px; padding: 3px 8px; border-radius: 99px; font-weight: 800; font-size: 14px; text-align: center; color: #fff; background: #8a7a72; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
     .s10 { background: #e0457b; } .s9 { background: #ff8fab; color: #4a1024; } .s8 { background: #f4a261; color: #3d2104; } .s7 { background: #8ecae6; color: #08324a; } .s6 { background: #a8a29e; }
-    .rv { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.92); color: #3a2e2a; }
+    .rv { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #2fb170; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
     .mv .cap { padding: 8px 10px 10px; }
     .mv .cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.3; }
     .mv .cap small { color: var(--muted); font-size: 12px; }
@@ -158,7 +160,7 @@
 
   function paintGrid() {
     const ms = list();
-    $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv", type: "button", onclick: () => open(m) },
+    $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv" + (m.review ? " has-rv" : ""), type: "button", onclick: () => open(m) },
       poster(m.poster, m.title, [h("span", { class: "score " + tier(m.score) }, fmt(m.score)), m.review ? h("span", { class: "rv" }, "Có review") : null]),
       h("div", { class: "cap" }, h("b", {}, m.title), h("small", {}, [m.year, m.director].filter(Boolean).join(" · ")))))
       : [h("p", { class: "muted" }, "Không có phim nào khớp.")]));
