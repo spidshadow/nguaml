@@ -1,4 +1,4 @@
-const CACHE = "ngua-ml-v13";
+const CACHE = "ngua-ml-v14";
 const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "manifest.webmanifest", "collection.html", "icons/icon-192.png"];
 
 // ---- IndexedDB nhỏ để giữ phần riêng tư nhận từ push (không bao giờ lên server) ----
@@ -36,7 +36,7 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
   // Bản tin, danh sách phim và link truyện đổi thường xuyên: luôn lấy bản mới trước.
-  const isData = /\/(brief|phim|goc-nho)\/|\/truyen\/(links\.json|index\.html|$)/.test(new URL(req.url).pathname);
+  const isData = /\/(brief|phim)\/|\/truyen\/(links\.json|index\.html|$)/.test(new URL(req.url).pathname);
   // Dữ liệu bản tin: ưu tiên mạng, rớt mạng mới dùng cache. Còn lại: cache trước.
   e.respondWith(
     isData
