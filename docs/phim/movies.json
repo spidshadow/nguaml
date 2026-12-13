@@ -11,7 +11,9 @@
    "genre": "",
    "review": "",
    "wiki": "One Flew Over the Cuckoo's Nest (film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/26/One_Flew_Over_the_Cuckoo%27s_Nest_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/One_Flew_Over_the_Cuckoo%27s_Nest_%28film%29"
   },
   {
    "id": 2,
@@ -22,7 +24,9 @@
    "genre": "",
    "review": "",
    "wiki": "Dead Talents Society",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/03/Deadtalentssocietyposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Dead_Talents_Society"
   },
   {
    "id": 3,
@@ -44,7 +48,9 @@
    "genre": "",
    "review": "",
    "wiki": "Full River Red",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a6/Full_River_Red_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Full_River_Red"
   },
   {
    "id": 5,
@@ -55,7 +61,9 @@
    "genre": "",
    "review": "",
    "wiki": "A Sun",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/9a/A_Sun_2019.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/A_Sun"
   },
   {
    "id": 6,
@@ -66,7 +74,9 @@
    "genre": "",
    "review": "",
    "wiki": "Cliff Walkers",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/87/Impasse.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Cliff_Walkers"
   },
   {
    "id": 7,
@@ -77,7 +87,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Grandmaster (film)",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/23/The_Grandmaster_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Grandmaster_%28film%29"
   },
   {
    "id": 8,
@@ -88,7 +100,9 @@
    "genre": "",
    "review": "",
    "wiki": "Indochine (film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/29/Indochine-movie-poster-1992-french.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Indochine_%28film%29"
   },
   {
    "id": 9,
@@ -99,7 +113,9 @@
    "genre": "",
    "review": "",
    "wiki": "",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/3/32/Lust_caution.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/S%E1%BA%AFc%2C_Gi%E1%BB%9Bi_%28phim%29"
   },
   {
    "id": 10,
@@ -110,7 +126,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Lover (1992 film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/b/b8/The-Lover-poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Lover_%281992_film%29"
   },
   {
    "id": 11,
@@ -121,7 +139,9 @@
    "genre": "",
    "review": "",
    "wiki": "Nobody (2025 film)",
-   "score": 9.5
+   "score": 9.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/28/Nobody_2025_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Nobody_%282025_film%29"
   },
   {
    "id": 12,
@@ -132,7 +152,9 @@
    "genre": "",
    "review": "",
    "wiki": "Bugonia",
-   "score": 8.5
+   "score": 8.5,
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Aristee.png/500px-Aristee.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://en.wikipedia.org/wiki/Bugonia"
   },
   {
    "id": 13,
@@ -143,7 +165,9 @@
    "genre": "",
    "review": "",
    "wiki": "No Other Choice",
-   "score": 9.5
+   "score": 9.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/12/No_Other_Choice_film_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/No_Other_Choice"
   },
   {
    "id": 14,
@@ -154,7 +178,9 @@
    "genre": "",
    "review": "",
    "wiki": "Incendies",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a0/Incendies.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Incendies"
   },
   {
    "id": 15,
@@ -165,7 +191,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Vertical Ray of the Sun",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/52/The_Vertical_Ray_of_the_Sun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Vertical_Ray_of_the_Sun"
   },
   {
    "id": 16,
@@ -176,7 +204,9 @@
    "genre": "",
    "review": "",
    "wiki": "Dunkirk (2017 film)",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/15/Dunkirk_Film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Dunkirk_%282017_film%29"
   },
   {
    "id": 17,
@@ -187,7 +217,9 @@
    "genre": "",
    "review": "",
    "wiki": "Hoppers (film)",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/6c/Hoppers_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Hoppers_%28film%29"
   },
   {
    "id": 18,
@@ -198,7 +230,9 @@
    "genre": "",
    "review": "",
    "wiki": "vi:Thỏ ơi",
-   "score": 5.0
+   "score": 5.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/b/b3/Tho_oi_poster.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Th%E1%BB%8F_%C6%A1i%21%21"
   },
   {
    "id": 19,
@@ -209,7 +243,9 @@
    "genre": "",
    "review": "Lòng thù hận có thể đưa một người di xa tới đâu? \nLee Woo Jin là phản diện của bộ phim, nhưng ngược lại, Oh Dae Soo cũng là phản diện khó chịu nhất trong cuộc đời của Lee. Bi kịch bắt nguồn từ việc Oh chứng kiến Lee và chị gái vụng trộm trong lớp học bỏ hoang, Oh đem chuyện này kể với người bạn thân của mình. Bản thân Oh không có một chút ý niệm về việc câu chuyện sẽ biến thành lời đồn ác ý rằng chị gái Lee mang bầu với em trai, sau cùng chính cô cũng tin là như thế, cô chọn chấm dứt cuộc sống quá nhiều đàm tiếu của mình ngay trước mắt em trai. Nụ cười cuối cùng chị gái để lại ám ảnh Lee suốt phần đời còn lại, Lee chọn tiếp tục tồn tại để trả thù, mặc cho một nửa phần hồn đã chìm xuống sông cùng chị gái ngay ngày hôm ấy.   \nHơn 15 năm cho một kịch bản hoàn mỹ để đòi lại công lý cho người chị gái, và nó ám ảnh tới mức trở thành động lực tồn tại duy nhất của hắn. Lee bắt Oh phải trải qua đúng những gì mà hắn và chị gái đã rơi vào - một mối tình loạn luân không ai chọn mắc phải. Khoảnh khắc Oh khám phá ra toàn bộ sự thật cũng là lúc Lee mất hết động lực sống, hắn kết liễu đời mình ngay trước mắt Oh, để lại Oh cùng đống bi kịch trong mối tình loạn luân với con gái mình.",
    "wiki": "Oldboy (2003 film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/67/Oldboykoreanposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Oldboy_%282003_film%29"
   },
   {
    "id": 20,
@@ -220,7 +256,9 @@
    "genre": "",
    "review": "",
    "wiki": "Spring, Summer, Fall, Winter... and Spring",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/40/SpringSummerFall.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Spring%2C_Summer%2C_Fall%2C_Winter..._and_Spring"
   },
   {
    "id": 21,
@@ -231,7 +269,9 @@
    "genre": "",
    "review": "",
    "wiki": "Attack on Titan: The Last Attack",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/MAPPA_studio.jpg/500px-MAPPA_studio.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://vi.wikipedia.org/wiki/MAPPA"
   },
   {
    "id": 22,
@@ -242,7 +282,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Others (2001 film)",
-   "score": 8.5
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4c/TheOthers.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Others_%282001_film%29"
   },
   {
    "id": 23,
@@ -253,7 +295,9 @@
    "genre": "",
    "review": "",
    "wiki": "Song Lang (film)",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/c7/Song_Lang_phim_dien_anh_vn.png?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Song_lang_%28phim%29"
   },
   {
    "id": 24,
@@ -264,7 +308,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Prestige (film)",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/d2/Prestige_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Prestige"
   },
   {
    "id": 25,
@@ -275,7 +321,9 @@
    "genre": "",
    "review": "",
    "wiki": "vi:Đại tiệc trăng máu",
-   "score": 8.5
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/89/Kamera-o-tomeru-na-japanese-movie-poster-md.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/One_Cut_of_the_Dead"
   },
   {
    "id": 26,
@@ -286,7 +334,9 @@
    "genre": "",
    "review": "",
    "wiki": "Decision to Leave",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/82/Decision_to_Leave_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Decision_to_Leave"
   },
   {
    "id": 27,
@@ -297,7 +347,9 @@
    "genre": "",
    "review": "",
    "wiki": "Upstream (2024 film)",
-   "score": 6.5
+   "score": 6.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/d2/Stream_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Stream_%28film%29"
   },
   {
    "id": 28,
@@ -308,7 +360,9 @@
    "genre": "",
    "review": "",
    "wiki": "Mai (2024 film)",
-   "score": 6.0
+   "score": 6.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/36/Mai_2024_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mai_%282024_film%29"
   },
   {
    "id": 29,
@@ -319,7 +373,9 @@
    "genre": "",
    "review": "",
    "wiki": "A Tale of Two Sisters",
-   "score": 8.5
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/21/A_Tale_of_Two_Sisters_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/A_Tale_of_Two_Sisters"
   },
   {
    "id": 30,
@@ -330,7 +386,9 @@
    "genre": "",
    "review": "",
    "wiki": "The House (2022 film)",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/2b/La_casa_%282024_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/La_casa_%282024_film%29"
   },
   {
    "id": 31,
@@ -341,7 +399,9 @@
    "genre": "",
    "review": "",
    "wiki": "Goat (2026 film)",
-   "score": 5.5
+   "score": 5.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/e/e5/GOAT_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Goat_%282026_film%29"
   },
   {
    "id": 32,
@@ -352,7 +412,9 @@
    "genre": "",
    "review": "",
    "wiki": "Red Notice",
-   "score": 5.5
+   "score": 5.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/0c/Red_Notice_-_film_promotional_image.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Red_Notice_%28film%29"
   },
   {
    "id": 33,
@@ -363,7 +425,9 @@
    "genre": "",
    "review": "",
    "wiki": "Past Lives (film)",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/da/Past_Lives_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Past_Lives_%28film%29"
   },
   {
    "id": 34,
@@ -374,7 +438,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Silence of the Lambs (film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/86/The_Silence_of_the_Lambs_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_%28film%29"
   },
   {
    "id": 35,
@@ -385,7 +451,9 @@
    "genre": "",
    "review": "",
    "wiki": "Cu Li Never Cries",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/b/bb/Cu_li_kh%C3%B4ng_bao_gi%E1%BB%9D_kh%C3%B3c_-_Cu_Li_Never_Cries_%28international_poster%29.png?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Cu_li_kh%C3%B4ng_bao_gi%E1%BB%9D_kh%C3%B3c"
   },
   {
    "id": 36,
@@ -396,7 +464,9 @@
    "genre": "",
    "review": "",
    "wiki": "Obsession (2026 film)",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/05/Obsession_theatrical_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Obsession_%282025_film%29"
   },
   {
    "id": 37,
@@ -407,7 +477,9 @@
    "genre": "",
    "review": "",
    "wiki": "Infernal Affairs",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5e/Infernal_Affairs_%282002_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Infernal_Affairs"
   },
   {
    "id": 38,
@@ -418,7 +490,9 @@
    "genre": "",
    "review": "",
    "wiki": "Don't Look Up",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5c/Don%27t_Look_Up_2021_film.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Don%27t_Look_Up"
   },
   {
    "id": 39,
@@ -429,7 +503,9 @@
    "genre": "",
    "review": "",
    "wiki": "Taxi Driver",
-   "score": 8.5
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/33/Taxi_Driver_%281976_film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Taxi_Driver"
   },
   {
    "id": 40,
@@ -440,7 +516,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Pig, the Snake and the Pigeon",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/cd/ThePigTheSnakeThePigeonPoster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Pig%2C_the_Snake_and_the_Pigeon"
   },
   {
    "id": 41,
@@ -451,7 +529,9 @@
    "genre": "",
    "review": "Phim thuần giải trí, không đọng lại nhiều.",
    "wiki": "",
-   "score": 5.5
+   "score": 5.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/c2/NguocDongThoiGianDeYeuAnh.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Ng%C6%B0%E1%BB%A3c_d%C3%B2ng_th%E1%BB%9Di_gian_%C4%91%E1%BB%83_y%C3%AAu_anh_%28b%E1%BA%A3n_truy%E1%BB%81n_h%C3%ACnh%29"
   },
   {
    "id": 42,
@@ -462,7 +542,9 @@
    "genre": "",
    "review": "",
    "wiki": "Princess Mononoke",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8c/Princess_Mononoke_Japanese_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Princess_Mononoke"
   },
   {
    "id": 43,
@@ -473,7 +555,9 @@
    "genre": "",
    "review": "",
    "wiki": "Blood Moon Party",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/7/71/Perfetti-Sconosciuti-Poster-Locandina-2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Perfect_Strangers_%282016_film%29"
   },
   {
    "id": 44,
@@ -484,7 +568,9 @@
    "genre": "",
    "review": "",
    "wiki": "Schindler's List",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/38/Schindler%27s_List_movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Schindler%27s_List"
   },
   {
    "id": 45,
@@ -495,7 +581,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Odyssey (2026 film)",
-   "score": 8.5
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/90/The_Odyssey_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Odyssey_%282026_film%29"
   },
   {
    "id": 46,
@@ -506,7 +594,9 @@
    "genre": "",
    "review": "",
    "wiki": "Don't Cry, Butterfly",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/e/e2/Don%27t_Cry%2C_Butterfly.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Don%27t_Cry%2C_Butterfly"
   },
   {
    "id": 47,
@@ -517,7 +607,9 @@
    "genre": "",
    "review": "",
    "wiki": "Mickey 17",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/2d/Mickey_17_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mickey_17"
   },
   {
    "id": 48,
@@ -528,7 +620,9 @@
    "genre": "",
    "review": "",
    "wiki": "Spider-Man: Brand New Day",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/9a/Spider-Man_Brand_New_Day_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Spider-Man%3A_Brand_New_Day"
   },
   {
    "id": 49,
@@ -539,7 +633,9 @@
    "genre": "",
    "review": "",
    "wiki": "Where the Crawdads Sing (film)",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/23/Where_the_Crawdads_Sing_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Where_the_Crawdads_Sing_%28film%29"
   },
   {
    "id": 50,
@@ -550,7 +646,9 @@
    "genre": "",
    "review": "",
    "wiki": "Norwegian Wood (film)",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/28/Norwegian-wood_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Norwegian_Wood_%28film%29"
   },
   {
    "id": 51,
@@ -561,7 +659,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Sheep Detectives",
-   "score": 8.0
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8f/The_Sheep_Detectives_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Sheep_Detectives"
   },
   {
    "id": 52,
@@ -572,7 +672,9 @@
    "genre": "",
    "review": "",
    "wiki": "Perfect Days",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c9/Perfect_Days_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Perfect_Days"
   },
   {
    "id": 53,
@@ -583,7 +685,9 @@
    "genre": "",
    "review": "",
    "wiki": "La La Land",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/ab/La_La_Land_%28film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/La_La_Land"
   },
   {
    "id": 54,
@@ -594,7 +698,9 @@
    "genre": "",
    "review": "",
    "wiki": "Forrest Gump",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Forrest_Gump"
   },
   {
    "id": 55,
@@ -605,7 +711,9 @@
    "genre": "",
    "review": "",
    "wiki": "No Country for Old Men",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8b/No_Country_for_Old_Men_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/No_Country_for_Old_Men"
   },
   {
    "id": 56,
@@ -616,7 +724,9 @@
    "genre": "",
    "review": "",
    "wiki": "One Battle After Another",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5d/One_Battle_After_Another.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/One_Battle_After_Another"
   },
   {
    "id": 57,
@@ -627,7 +737,9 @@
    "genre": "",
    "review": "",
    "wiki": "Mystic River (film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/93/Mystic_River_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mystic_River_%28film%29"
   },
   {
    "id": 58,
@@ -638,7 +750,9 @@
    "genre": "",
    "review": "",
    "wiki": "Prisoners (2013 film)",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/63/Prisoners2013Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Prisoners_%282013_film%29"
   },
   {
    "id": 59,
@@ -649,7 +763,9 @@
    "genre": "",
    "review": "",
    "wiki": "Call Me by Your Name (film)",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c9/CallMeByYourName2017.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Call_Me_by_Your_Name_%28film%29"
   },
   {
    "id": 60,
@@ -660,7 +776,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Floating Lives",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/ad/The_Floating_Lives_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Floating_Lives"
   },
   {
    "id": 61,
@@ -671,7 +789,9 @@
    "genre": "",
    "review": "",
    "wiki": "The Drama (film)",
-   "score": 7.0
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/54/The_Drama_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Drama_%28film%29"
   },
   {
    "id": 62,
@@ -682,7 +802,9 @@
    "genre": "",
    "review": "Một nửa sự thật không phải sự thật.",
    "wiki": "Monster (2023 Japanese film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Monster_2023_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Monster_%282023_Japanese_film%29"
   },
   {
    "id": 63,
@@ -693,7 +815,9 @@
    "genre": "",
    "review": "",
    "wiki": "",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_Runner_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Runner_%282026_film%29"
   },
   {
    "id": 64,
@@ -704,7 +828,9 @@
    "genre": "",
    "review": "",
    "wiki": "Primal Fear (film)",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/fc/Primal_Fear_%281996_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Primal_Fear_%28film%29"
   },
   {
    "id": 65,
@@ -715,7 +841,9 @@
    "genre": "",
    "review": "Những đứa trẻ trong sương từ góc nhìn của mình chính là phim kinh dị. Những ảo tưởng về việc được tự do lựa chọn của con người nơi đây làm mình thấy rất ngột ngạt. Cái bất lực của đạo diễn cũng là bất lực của người xem, khi phải nhìn Di bị kéo đi như con vật, mặc con bé la hét dãy dụa mà không một ai dừng tay, kể cả bố mẹ ruột Di. Di thoát khỏi móng vuốt của đàng trai, nhưng chưa thoát được nhà tù của hủ tục và những suy nghĩ lạc hậu, cũng như rất nhiều người phụ nữ và bé gái khác nơi đây.",
    "wiki": "Children of the Mist",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/2/27/Nhungduatretrongsuong.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Nh%E1%BB%AFng_%C4%91%E1%BB%A9a_tr%E1%BA%BB_trong_s%C6%B0%C6%A1ng"
   },
   {
    "id": 66,
@@ -726,7 +854,9 @@
    "genre": "",
    "review": "",
    "wiki": "Wuthering Heights (2026 film)",
-   "score": 6.5
+   "score": 6.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/f9/Wuthering_Heights_%282026_film%29_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Wuthering_Heights_%282026_film%29"
   },
   {
    "id": 67,
@@ -737,7 +867,9 @@
    "genre": "",
    "review": "",
    "wiki": "Grave of the Fireflies",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a5/Grave_of_the_Fireflies_Japanese_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies"
   },
   {
    "id": 68,
@@ -748,7 +880,9 @@
    "genre": "",
    "review": "",
    "wiki": "Your Name",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/0b/Your_Name_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Your_Name"
   },
   {
    "id": 69,
@@ -759,7 +893,9 @@
    "genre": "",
    "review": "",
    "wiki": "Django Unchained",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8b/Django_Unchained_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Django_Unchained"
   },
   {
    "id": 70,
@@ -770,7 +906,9 @@
    "genre": "",
    "review": "",
    "wiki": "12 Angry Men (1957 film)",
-   "score": 10.0
+   "score": 10.0,
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/12_Angry_Men_%281957_film_poster%29.jpg/500px-12_Angry_Men_%281957_film_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://en.wikipedia.org/wiki/12_Angry_Men"
   },
   {
    "id": 73,
@@ -781,7 +919,9 @@
    "genre": "",
    "review": "",
    "wiki": "Look Back (film)",
-   "score": 9.5
+   "score": 9.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/42/Look_Back_%282026%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Look_Back_%282026_film%29"
   }
  ]
 }
