@@ -355,5 +355,79 @@
     "text": "Mini lạc vào nhà sách. Lúc tìm thấy thì mini đang ngủ trên chồng truyện, ngon lành như được tác giả viết sẵn.",
     "action": "nằm ngủ ngon lành trên một chồng sách cao trong nhà sách, phía sau là kệ sách nhiều tầng, một cuốn sách mở úp trên bụng",
     "mini": true
+  },
+  {
+    "id": 66,
+    "text": "Dương vào làm ở campus. Mình ngồi ngoài cửa kính đợi, đợi tới khi cái ba lô cũng ngủ gật.",
+    "action": "ngồi trên một chiếc ba lô đặt cạnh cửa kính của một tòa nhà văn phòng hiện đại nhiều kính và cây xanh, nhìn vào trong với vẻ chờ đợi, không có logo hay bảng hiệu"
+  },
+  {
+    "id": 67,
+    "text": "Mình đi làm ở campus được một thời gian rồi mà vẫn đi lạc. Giờ đi lạc có phong cách hơn trước.",
+    "action": "đứng giữa sảnh một tòa nhà văn phòng hiện đại nhiều kính và cây xanh, đeo dây thẻ nhân viên không có chữ, nhìn quanh bối rối, không có logo hay bảng hiệu nào"
+  },
+  {
+    "id": 68,
+    "text": "Mini ghé campus đưa cơm cho mình. Bảo vệ hỏi mini là ai. Mini bảo mini là sếp.",
+    "action": "đứng trước cổng kính của một tòa nhà văn phòng hiện đại, Ngựa ml mini đeo giỏ nhỏ trên lưng đựng hộp cơm và ưỡn ngực tự tin, Ngựa ml đứng cạnh che miệng cười, không có logo hay bảng hiệu",
+    "mini": true
+  },
+  {
+    "id": 69,
+    "text": "Phim trường có đèn, có máy quay, có hai đứa đứng giữa mà không biết mình đang làm gì.",
+    "action": "đứng giữa một phim trường nhỏ với đèn softbox và máy quay trên chân máy, nền phông trơn, cả hai nhìn lên đèn với vẻ ngơ ngác, không có logo hay chữ",
+    "mini": true
+  },
+  {
+    "id": 70,
+    "text": "Mini ngồi vào ghế đạo diễn ở studio. Mini không biết nói action, mini chỉ biết nói ngủ.",
+    "action": "ngồi trên chiếc ghế đạo diễn cao trong studio, cạnh có đèn studio, mắt díp lại gật gù ngủ",
+    "mini": true
+  },
+  {
+    "id": 71,
+    "text": "Hai người xem LCP, hai đứa mình ngồi giữ ghế. Đội thua thì hai đứa mình khóc chung.",
+    "action": "ngồi sát nhau trên ghế sofa trước một màn hình TV lớn chiếu trận đấu game với bản đồ giản lược không chữ, cạnh có hai ly nước đặt sát nhau, một giọt nước mắt nhỏ trên má Ngựa ml mini",
+    "mini": true
+  },
+  {
+    "id": 72,
+    "text": "Dương leo rank lên ba sao rồi xuống năm sao. Mình ngồi cạnh bàn phím làm cổ động viên, vẫn tin.",
+    "action": "ngồi cạnh một bàn phím và chuột máy tính, mắt đầy tin tưởng nhìn lên màn hình có thanh sao đang đi xuống, không có người trong cảnh"
+  },
+  {
+    "id": 73,
+    "text": "Mini đi support rất đỉnh. Mini nhường mạng, nhường lính, nhường luôn cái màn hình.",
+    "action": "ngồi trên ghế gaming quá to so với nó, đeo headset to hơn đầu, ngủ gật trước màn hình đang sáng",
+    "mini": true
+  },
+  {
+    "id": 74,
+    "text": "Pentakill trong mơ: mình bấm bốn chiêu, mini bấm chiêu thứ năm là chiêu ngủ.",
+    "action": "nằm ngủ cạnh nhau trên gối, trên đầu có bong bóng giấc mơ chứa năm ngôi sao nhỏ xếp hàng, cả hai cười mơ màng",
+    "mini": true
+  },
+  {
+    "id": 75,
+    "text": "Bo5 đến ván năm. Mình hồi hộp tới mức ăn hết bỏng ngô, mini hồi hộp tới mức ăn luôn cái hộp.",
+    "action": "ngồi sát nhau trước màn hình TV chiếu trận đấu căng thẳng, Ngựa ml ôm thùng bỏng ngô đã hết sạch, Ngựa ml mini ngậm mép cái hộp giấy bỏng ngô, cả hai mắt dán vào màn hình",
+    "mini": true
+  },
+  {
+    "id": 78,
+    "text": "Hai đứa tập đội hình. Mình đánh đường giữa, mini đánh đường dưới, còn cái bụng thì đánh đường ăn.",
+    "action": "ngồi cạnh nhau trước hai màn hình máy tính, đeo headset, Ngựa ml mini nhỏ ngồi trên chồng gối để với tới bàn, cạnh có một gói snack",
+    "mini": true
+  },
+  {
+    "id": 80,
+    "text": "Dương đeo thẻ staff cả ngày. Mình ngồi trong ba lô giữ nước và sạc dự phòng, cũng mệt như đi làm.",
+    "action": "ngồi cạnh một chiếc ba lô mở có chai nước và cục sạc dự phòng nhô ra, mệt mỏi, quầng thâm dưới mắt, bên cạnh treo một dây thẻ staff không có chữ"
+  },
+  {
+    "id": 81,
+    "text": "Mini xin làm staff. Việc đầu tiên mini nhận là giữ bàn, việc thứ hai là ngủ trên bàn.",
+    "action": "nằm ngủ trên một chiếc bàn gấp ở khu vực sự kiện, đeo dây thẻ staff không chữ, bên cạnh là hộp đạo cụ",
+    "mini": true
   }
 ]
