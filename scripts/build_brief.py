@@ -1,7 +1,7 @@
 """Tạo bản tin hằng ngày.
 
 Ghi các file:
-  docs/brief/today.json   -> CÔNG KHAI (quote, 5 lĩnh vực x 5 tin, lịch LCP, joke), commit lên repo
+  docs/brief/today.json   -> CÔNG KHAI (quote, 5 lĩnh vực x 5 tin, lịch LCP, lịch bóng đá, joke), commit lên repo
   docs/brief/history.json -> lịch sử quote + ảnh mỗi ngày cho trang "Bộ sưu tập"
   docs/img/daily/NGÀY.jpg -> ảnh Ngựa ml do Gemini vẽ riêng cho quote hôm đó
   .private/private.json   -> RIÊNG TƯ (họp, email, task), KHÔNG commit, chỉ đi qua push đã mã hoá
@@ -27,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config_loader  # noqa: E402
 import daily_image  # noqa: E402
 import feeds  # noqa: E402
+import football  # noqa: E402
 import gemini_client  # noqa: E402
 import images  # noqa: E402
 import private_sources  # noqa: E402
@@ -374,12 +375,22 @@ def main():
     if DRY and not schedule:
         schedule = [{"time": "17:00", "league": "LCP", "match": "(Mẫu) Team A vs Team B", "stage": "Tuần 1"}]
 
+    # Lịch bóng đá lấy từ ESPN (miễn phí, không cần key), chạy cả khi DRY_RUN để kiểm tra nguồn
+    try:
+        matches, fb_failed = football.get_matches(cfg, now)
+    except Exception as e:  # noqa: BLE001 - lỗi lịch bóng đá không được làm hỏng bản tin
+        log(f"lịch bóng đá lỗi: {type(e).__name__}: {e}")
+        matches, fb_failed = [], True
+    for m in matches:
+        log(f"  bóng đá: {m['time']} {m['match']} ({m['competition']}) {m['note']}")
+
     public = {
         "date": now.strftime("%Y-%m-%d"),
         "date_label": today_str,
         "generated_at": now.isoformat(timespec="seconds"),
         "quote": quote,
         "schedule": schedule,
+        "football": {"matches": matches, "failed": fb_failed},
         "on_this_day": on_this_day,
         "categories": categories,
         "joke": joke,
@@ -402,7 +413,7 @@ def main():
     (ROOT / ".private/private.json").write_text(json.dumps(private, ensure_ascii=False, indent=2), encoding="utf-8")
     ok = sum(1 for c in categories if not c["failed"])
     log(
-        f"OK: {ok}/{len(categories)} lĩnh vực, {sum(len(c['items']) for c in categories)} tin, {len(schedule)} trận LCP, "
+        f"OK: {ok}/{len(categories)} lĩnh vực, {sum(len(c['items']) for c in categories)} tin, {len(schedule)} trận LCP, {len(matches)} trận bóng đá, "
         f"{len(on_this_day['items'])} mục ngày này năm xưa, ảnh: {'có' if quote.get('image') else 'chưa'}, "
         f"{len(private['meetings'])} họp, {len(private['emails'])} email, {len(private['tasks'])} task"
     )

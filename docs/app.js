@@ -114,6 +114,23 @@ function renderNews(cats) {
   return h("section", { class: "card" }, h("h2", {}, "Tin sáng"), chips, panel);
 }
 
+// Lịch bóng đá: trận từ 8h hôm nay tới 8h sáng mai, trận rạng sáng được báo trước từ hôm nay
+function renderFootball(f) {
+  if (!f) return document.createDocumentFragment(); // bản tin cũ chưa có mục này
+  const ms = f.matches || [];
+  return card("Lịch bóng đá",
+    ms.length
+      ? ms.map((m) => h("div", { class: "item" },
+          h("span", { class: "time" }, m.time),
+          m.note ? h("span", { class: "tag" }, "Báo trước") : null,
+          m.hot ? h("span", { class: "tag" }, "Đại chiến") : null,
+          h("span", { class: "title" }, m.match),
+          h("div", { class: "sub" }, [m.competition, m.note, m.postponed ? "Đã hoãn" : ""].filter(Boolean).join(" · "))))
+      : h("p", { class: "private-empty" }, f.failed
+          ? "Hôm nay chưa lấy được lịch bóng đá."
+          : "Từ giờ tới 8h sáng mai không có trận của Barca, Chelsea, MU hay đại chiến nào."));
+}
+
 function render(d, priv) {
   $("#date").textContent = d.date_label;
   const app = $("#app");
@@ -125,6 +142,7 @@ function render(d, priv) {
         ? d.schedule.map((s) => h("div", { class: "item" }, h("span", { class: "time" }, s.time),
             h("span", { class: "title" }, s.match), s.stage ? h("div", { class: "sub" }, s.stage) : null))
         : h("p", { class: "private-empty" }, "Hôm nay không có trận LCP trong lịch.")),
+    renderFootball(d.football),
     renderOnThisDay(d.on_this_day),
     renderNews(d.categories || []),
     card("Joke of the day", h("p", { class: "joke" }, d.joke))

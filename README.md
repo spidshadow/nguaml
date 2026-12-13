@@ -1,6 +1,6 @@
 # Bản tin Ngựa ml
 
-Bản tin 8h sáng trên điện thoại: 5 tin nổi bật x 5 lĩnh vực (LoL Esports, thể thao, manga/anime, giải trí phim ảnh, thời sự), lịch LCP, họp/email/task, quote Ngựa ml, joke.
+Bản tin 8h sáng trên điện thoại: 5 tin nổi bật x 5 lĩnh vực (LoL Esports, thể thao, manga/anime, giải trí phim ảnh, thời sự), lịch LCP, lịch bóng đá, họp/email/task, quote Ngựa ml, joke.
 
 **Người không code: đọc tài liệu hướng dẫn từng bước trong Claude (Project Bản tin Ngựa ml). File này dành cho tham khảo.**
 Chạy tự động bằng GitHub Actions + Gemini API free, hiển thị bằng PWA, báo bằng web push. Chi phí hướng tới 0đ và không tốn usage Claude.
@@ -82,3 +82,9 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - **Ngày này năm xưa**: `data/on_this_day.csv` có thêm cột `url` (link bài gốc), 80 mục từ Google Sheet "LMHT Master".
 
 - **Đọc thẳng từ Google Sheet**: secret `ON_THIS_DAY_CSV_URL` (tab Ngày này năm xưa) và `PERSONAL_EVENTS_URL` (tab Lịch cá nhân) là link CSV từ Google Sheets > Chia sẻ > Xuất bản lên web (chọn đúng tab, định dạng CSV). Link lỗi thì tự dùng file CSV trong repo. Tab Ngày này năm xưa dùng đúng tiêu đề hiện tại (Ngày-tháng, Năm, Tiêu đề, Link, Độ chắc chắn), mục "Thấp" tự bị bỏ.
+
+## Cập nhật 14/12/2026
+- **Lịch bóng đá**: `scripts/football.py` lấy lịch từ ESPN (miễn phí, không cần key), mọi giải: Premier League, La Liga, Bundesliga, Ligue 1, Champions League, Europa League, Conference League và các cúp quốc nội.
+- Hiện mọi trận của Barca, Chelsea, MU, cộng các trận "đại chiến" khi cả hai đội đều thuộc nhóm Arsenal, Man City, Liverpool, PSG, Bayern, Real Madrid (cùng 3 đội trên).
+- Khung giờ: từ 08:00 hôm nay tới 08:00 sáng mai (giờ VN), nên trận đá rạng sáng được báo trước trong bản tin hôm trước (nhãn "Báo trước").
+- Đổi danh sách đội hoặc giải trong `config.json` mục `football` (`follow`, `big`, `leagues`; tên đội viết như trên ESPN, ví dụ `"manchester united": "MU"`). Chạy thử: `python scripts/football.py 2026-12-20`.
