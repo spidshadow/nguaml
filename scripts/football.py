@@ -81,20 +81,23 @@ def get_matches(cfg, now, session=None):
     tz = now.tzinfo
     start = datetime.combine(now.date(), time(8, 0), tz)
     end = start + timedelta(days=1)
-    # ESPN lọc ngày theo giờ Mỹ, nên lấy rộng ra một ngày mỗi bên rồi tự lọc theo giờ VN
-    d0 = (start.astimezone(timezone.utc) - timedelta(days=1)).strftime("%Y%m%d")
-    d1 = (end.astimezone(timezone.utc) + timedelta(days=1)).strftime("%Y%m%d")
+    # ESPN lọc ngày theo giờ Mỹ, nên hỏi từng ngày rộng ra một ngày mỗi bên rồi tự lọc theo giờ VN
+    first = (start.astimezone(timezone.utc) - timedelta(days=1)).date()
+    days = [(first + timedelta(days=i)).strftime("%Y%m%d") for i in range(4)]
     s = session or requests.Session()
     out, seen, ok_leagues = [], set(), 0
     for code, league_name in leagues.items():
-        try:
-            r = s.get(ESPN.format(league=code), params={"dates": f"{d0}-{d1}", "limit": 300}, timeout=20)
-            r.raise_for_status()
-            events = r.json().get("events", [])
-            ok_leagues += 1
-        except Exception as e:  # noqa: BLE001 - một giải lỗi không làm hỏng cả mục
-            log(f"{code} lỗi: {type(e).__name__}: {e}")
-            continue
+        events, ok = [], False
+        for day in days:
+            try:
+                r = s.get(ESPN.format(league=code), params={"dates": day}, timeout=20)
+                r.raise_for_status()
+                events += r.json().get("events", [])
+                ok = True
+            except Exception as e:  # noqa: BLE001 - một giải lỗi không làm hỏng cả mục
+                log(f"{code} {day} lỗi: {type(e).__name__}: {e}")
+                break
+        ok_leagues += ok
         for ev in events:
             if ev.get("id") in seen:
                 continue
