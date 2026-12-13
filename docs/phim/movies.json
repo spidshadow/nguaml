@@ -380,7 +380,9 @@
    "genre": "",
    "review": "",
    "wiki": "The House (2022 film)",
-   "score": 9.0
+   "score": 9.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/10/The_Coffee_Table_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Coffee_Table"
   },
   {
    "id": 31,
@@ -807,7 +809,9 @@
    "genre": "",
    "review": "",
    "wiki": "",
-   "score": 7.5
+   "score": 7.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_Runner_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Runner_%282026_film%29"
   },
   {
    "id": 64,
