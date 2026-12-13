@@ -135,7 +135,7 @@
       img.addEventListener("error", () => img.replaceWith(ph));
       box.append(img);
     } else box.append(ph);
-    if (extra) box.append(...extra);
+    if (extra) box.append(...extra.filter(Boolean));
     return box;
   }
 
