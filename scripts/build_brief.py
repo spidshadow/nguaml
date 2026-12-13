@@ -289,6 +289,12 @@ def _otd_rows_from_sheet(oc):
     return [dict(zip(head, row + [""] * (len(head) - len(row)))) for row in values[1:]]
 
 
+def _dict_rows(text):
+    """Đọc CSV hoặc TSV (link Publish có thể là output=tsv)."""
+    first = text.split("\n", 1)[0]
+    return list(csv.DictReader(io.StringIO(text), delimiter="\t" if "\t" in first else ","))
+
+
 def _otd_rows_from_published_tab(oc):
     """Link CSV trong secret ON_THIS_DAY_CSV_URL là link "Publish to web" của cả file sheet.
     Đổi gid trong link sang tab cấu hình (mặc định "Nạp app") để đọc đúng tab, link vẫn nằm trong secret."""
@@ -313,7 +319,7 @@ def _otd_rows_from_published_tab(oc):
         text = r.content.decode("utf-8-sig")
         if text.lstrip().startswith("<"):
             raise ValueError("tab này chưa được Publish to web")
-        rows = list(csv.DictReader(io.StringIO(text)))
+        rows = _dict_rows(text)
     except Exception as e:  # noqa: BLE001
         log(f"đọc tab {oc.get('sheet', gid)} qua link dạng {kind} lỗi ({type(e).__name__}: {e}), dùng link gốc")
         return None
@@ -358,7 +364,7 @@ def get_on_this_day(cfg, today):
         raw = _otd_rows_from_published_tab(oc)
     if raw is None:
         text = _read_csv_text("ON_THIS_DAY_CSV_URL", oc.get("csv_url"), ROOT / oc.get("csv", "data/on_this_day.csv"))
-        raw = list(csv.DictReader(io.StringIO(text))) if text else []
+        raw = _dict_rows(text) if text else []
     rows, seen = [], set()
     for row in raw:
         r = {OTD_ALIAS.get(k.strip().lower(), k): (v or "").strip() for k, v in row.items() if k}
