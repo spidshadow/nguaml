@@ -1,0 +1,40 @@
+name: movie-posters
+
+# Gắn poster Wikipedia cho trang review phim. Chạy khi sửa danh sách phim, hoặc bấm tay.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Lấy lại poster cho mọi phim"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["docs/phim/movies.json", "docs/phim/wishlist.json"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: movie-posters
+  cancel-in-progress: false
+
+jobs:
+  posters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lấy poster
+        run: python scripts/movie_posters.py ${{ inputs.force && '--force' || '' }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/phim/movies.json docs/phim/wishlist.json
+          git diff --cached --quiet && { echo "Không có gì mới"; exit 0; }
+          git commit -m "Poster phim cho trang review"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1

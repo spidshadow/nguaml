@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4e6">
+  <title>Review phim · Bản tin Ngựa ml</title>
+  <link rel="icon" type="image/png" href="../icons/icon-192.png?v=4">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    main { max-width: 760px; }
+    header { max-width: 760px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .summary { display: flex; gap: 18px; margin-top: 6px; }
+    .summary b { display: block; font-size: 22px; line-height: 1.1; }
+    .summary small { color: var(--muted); font-size: 12px; }
+    .tools { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .tools input, .tools select, .addform input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
+    .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+    .mv { appearance: none; border: 1px solid var(--line); background: var(--card); color: inherit; text-align: left; padding: 0; border-radius: 16px; overflow: hidden; cursor: pointer; font: inherit; display: flex; flex-direction: column; }
+    .mv:active { opacity: .8; }
+    .poster { position: relative; aspect-ratio: 2/3; width: 100%; background: linear-gradient(135deg, #ffe3ec, #dff3ff); overflow: hidden; }
+    .poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster .ph { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; text-align: center; font-weight: 800; font-size: 17px; line-height: 1.25; color: #3a2e2a; }
+    .score { position: absolute; top: 8px; right: 8px; min-width: 40px; padding: 3px 8px; border-radius: 99px; font-weight: 800; font-size: 14px; text-align: center; color: #fff; background: #8a7a72; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+    .s10 { background: #e0457b; } .s9 { background: #ff8fab; color: #4a1024; } .s8 { background: #f4a261; color: #3d2104; } .s7 { background: #8ecae6; color: #08324a; } .s6 { background: #a8a29e; }
+    .rv { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.92); color: #3a2e2a; }
+    .mv .cap { padding: 8px 10px 10px; }
+    .mv .cap b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.3; }
+    .mv .cap small { color: var(--muted); font-size: 12px; }
+    dialog { border: 0; padding: 0; border-radius: 20px; max-width: 560px; width: calc(100% - 24px); background: var(--card); color: var(--ink); max-height: 90vh; }
+    dialog::backdrop { background: rgba(20, 12, 16, .55); }
+    .dl { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 16px; }
+    .dl .poster { border-radius: 12px; }
+    .dl h3 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+    .dl .meta { color: var(--muted); font-size: 14px; }
+    .bigscore { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1; margin: 8px 0 2px; }
+    .bigscore small { font-size: 15px; color: var(--muted); font-weight: 600; }
+    .review { padding: 0 16px 16px; white-space: pre-line; font-size: 16px; line-height: 1.6; }
+    .review.empty { color: var(--muted); font-size: 14px; }
+    .dfoot { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 16px; gap: 10px; }
+    .about p { white-space: pre-line; font-size: 15px; margin: 10px 0 0; }
+    .about summary { cursor: pointer; font-weight: 700; }
+    .wl { display: grid; gap: 10px; }
+    .wi { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding-top: 10px; border-top: 1px dashed var(--line); }
+    .wi:first-child { border-top: 0; padding-top: 0; }
+    .wi .poster { border-radius: 10px; }
+    .wi .poster .ph { font-size: 11px; padding: 4px; }
+    .wi.seen .t { text-decoration: line-through; color: var(--muted); }
+    .wi .t { font-weight: 700; }
+    .wi .acts { display: flex; gap: 6px; }
+    .mini { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 99px; cursor: pointer; }
+    .mini.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .addform { display: grid; grid-template-columns: 1fr 90px; gap: 8px; }
+    .addform .full { grid-column: 1 / -1; }
+    .hidden { display: none !important; }
+    @media (max-width: 420px) { .dl { grid-template-columns: 96px 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-row">
+      <div class="brand"><img class="logo" src="../icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Review phim</div>
+      <a class="link" href="../">Về bản tin</a>
+    </div>
+    <div class="summary" id="summary"></div>
+  </header>
+  <main>
+    <div class="chips" role="tablist" id="tabs">
+      <button class="chip active" data-tab="seen" role="tab" aria-selected="true">🎬 Đã xem</button>
+      <button class="chip" data-tab="wish" role="tab" aria-selected="false">⭐ Muốn xem</button>
+    </div>
+
+    <section id="tab-seen" class="stack">
+      <details class="card about" id="about"><summary>Tiêu chí chấm điểm</summary><p id="about-text"></p></details>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Tìm tên phim, đạo diễn" aria-label="Tìm phim">
+        <select id="sort" aria-label="Sắp xếp">
+          <option value="recent">Xem gần đây</option>
+          <option value="score">Điểm cao nhất</option>
+          <option value="year">Phim mới nhất</option>
+          <option value="title">Tên A-Z</option>
+        </select>
+      </div>
+      <div class="chips" id="filters">
+        <button class="chip" data-f="review">Có review</button>
+        <button class="chip" data-f="ten">Điểm 10</button>
+        <button class="chip" data-f="vn">Phim Việt</button>
+      </div>
+      <div class="mgrid" id="grid"><p class="muted">Đang tải...</p></div>
+    </section>
+
+    <section id="tab-wish" class="stack hidden">
+      <form class="card addform" id="add">
+        <input id="w-title" placeholder="Tên phim muốn xem" aria-label="Tên phim" required>
+        <input id="w-year" placeholder="Năm" inputmode="numeric" aria-label="Năm phát hành">
+        <input id="w-note" class="full" placeholder="Ghi chú (ai gợi ý, xem ở đâu...)" aria-label="Ghi chú">
+        <button class="btn full" type="submit">Thêm vào wishlist</button>
+        <div class="muted full">Phim bạn thêm ở đây được lưu trên trình duyệt của máy này.</div>
+      </form>
+      <section class="card"><h2 id="wish-title">Muốn xem</h2><div class="wl" id="wish"></div></section>
+    </section>
+  </main>
+
+  <dialog id="dlg"></dialog>
+
+  <script>
+  // Mọi nội dung chèn vào DOM đều qua textContent để tránh XSS.
+  const $ = (s) => document.querySelector(s);
+  function h(tag, attrs = {}, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v);
+    }
+    for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return el;
+  }
+  const safe = (u) => (typeof u === "string" && u.startsWith("https://") ? u : null);
+  const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1)).replace(".", ",");
+  const tier = (s) => (s >= 10 ? "s10" : s >= 9 ? "s9" : s >= 8 ? "s8" : s >= 7 ? "s7" : "s6");
+  const coll = new Intl.Collator("vi", { sensitivity: "base", numeric: true });
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
+
+  function poster(src, title, extra) {
+    const box = h("div", { class: "poster" });
+    const ph = h("div", { class: "ph" }, title);
+    if (safe(src)) {
+      const img = h("img", { src, alt: "Poster " + title, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      img.addEventListener("error", () => img.replaceWith(ph));
+      box.append(img);
+    } else box.append(ph);
+    if (extra) box.append(...extra);
+    return box;
+  }
+
+  // ---------- Đã xem ----------
+  let MOVIES = [];
+  const F = { q: "", sort: localStorage.getItem("phim-sort") || "recent", f: new Set() };
+
+  function list() {
+    const q = norm(F.q);
+    let ms = MOVIES.filter((m) =>
+      (!q || norm(m.title + " " + m.director + " " + m.country).includes(q)) &&
+      (!F.f.has("review") || m.review) &&
+      (!F.f.has("ten") || m.score >= 10) &&
+      (!F.f.has("vn") || /việt nam/i.test(m.country) || ["Trấn Thành", "Leon Lê", "Phạm Ngọc Lân", "Nguyễn Quang Dũng", "Dương Diệu Linh", "Nguyễn Phan Quang Bình", "Hà Lệ Diễm"].includes(m.director)));
+    const by = {
+      recent: (a, b) => b.id - a.id,
+      score: (a, b) => b.score - a.score || b.id - a.id,
+      year: (a, b) => (+b.year || 0) - (+a.year || 0) || b.score - a.score,
+      title: (a, b) => coll.compare(a.title, b.title),
+    }[F.sort];
+    return ms.sort(by);
+  }
+
+  function paintGrid() {
+    const ms = list();
+    $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv", type: "button", onclick: () => open(m) },
+      poster(m.poster, m.title, [h("span", { class: "score " + tier(m.score) }, fmt(m.score)), m.review ? h("span", { class: "rv" }, "Có review") : null]),
+      h("div", { class: "cap" }, h("b", {}, m.title), h("small", {}, [m.year, m.director].filter(Boolean).join(" · ")))))
+      : [h("p", { class: "muted" }, "Không có phim nào khớp.")]));
+  }
+
+  function open(m) {
+    const meta = [m.year, m.country, m.genre].filter(Boolean).join(" · ");
+    const src = safe(m.poster_page);
+    $("#dlg").replaceChildren(
+      h("div", { class: "dl" }, poster(m.poster, m.title),
+        h("div", {}, h("h3", {}, m.title), m.director ? h("div", { class: "meta" }, "Đạo diễn: " + m.director) : null,
+          meta ? h("div", { class: "meta" }, meta) : null,
+          h("div", { class: "bigscore" }, fmt(m.score), h("small", {}, " /10")))),
+      m.review ? h("div", { class: "review" }, m.review) : h("div", { class: "review empty" }, "Chưa viết review cho phim này."),
+      h("div", { class: "dfoot" },
+        src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: Wikipedia") : h("span"),
+        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng")));
+    $("#dlg").showModal();
+  }
+  $("#dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+  $("#q").addEventListener("input", (e) => { F.q = e.target.value; paintGrid(); });
+  $("#sort").value = F.sort;
+  $("#sort").addEventListener("change", (e) => { F.sort = e.target.value; localStorage.setItem("phim-sort", F.sort); paintGrid(); });
+  $("#filters").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-f]"); if (!b) return;
+    const k = b.dataset.f; F.f.has(k) ? F.f.delete(k) : F.f.add(k);
+    b.classList.toggle("active", F.f.has(k)); paintGrid();
+  });
+
+  // ---------- Muốn xem ----------
+  const WKEY = "phim-wishlist-v1";
+  let SEED = [];
+  const loadW = () => { try { return JSON.parse(localStorage.getItem(WKEY)) || { add: [], seen: {}, hide: {} }; } catch (_) { return { add: [], seen: {}, hide: {} }; } };
+  let W = loadW();
+  const saveW = () => localStorage.setItem(WKEY, JSON.stringify(W));
+  const keyOf = (it) => norm(it.title) + "|" + (it.year || "");
+
+  // Poster cho phim thêm trên máy: tìm bài Wikipedia (không cần key), lưu lại để khỏi tìm lần sau.
+  async function lookupPoster(it) {
+    const qs = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", generator: "search",
+      gsrsearch: (it.title + " " + (it.year || "") + " film").trim(), gsrlimit: "4", prop: "pageimages|description", piprop: "thumbnail", pithumbsize: "400" });
+    try {
+      const r = await fetch("https://en.wikipedia.org/w/api.php?" + qs);
+      const pages = ((await r.json()).query || {}).pages || [];
+      pages.sort((a, b) => a.index - b.index);
+      const p = pages.find((x) => x.thumbnail && /film|movie|animated|anime/i.test(x.description || ""));
+      return p ? { poster: p.thumbnail.source, poster_page: "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_")) } : { poster: "" };
+    } catch (_) { return null; }
+  }
+
+  function paintWish() {
+    const items = [
+      ...SEED.filter((s) => !W.hide[keyOf(s)]).map((s) => ({ ...s, seed: true })),
+      ...W.add.map((s) => ({ ...s, seed: false })),
+    ];
+    items.sort((a, b) => (!!W.seen[keyOf(a)] - !!W.seen[keyOf(b)]) || (b.t || 0) - (a.t || 0));
+    const left = items.filter((i) => !W.seen[keyOf(i)]).length;
+    $("#wish-title").textContent = "Muốn xem · còn " + left + " phim";
+    $("#wish").replaceChildren(...(items.length ? items.map((it) => {
+      const k = keyOf(it), seen = !!W.seen[k];
+      return h("div", { class: "wi" + (seen ? " seen" : "") }, poster(it.poster, it.title),
+        h("div", {}, h("div", { class: "t" }, it.title), h("div", { class: "sub" }, [it.year, it.note].filter(Boolean).join(" · "))),
+        h("div", { class: "acts" },
+          h("button", { class: "mini" + (seen ? " on" : ""), type: "button", "aria-pressed": String(seen),
+            onclick: () => { seen ? delete W.seen[k] : (W.seen[k] = Date.now()); saveW(); paintWish(); } }, seen ? "Đã xem" : "Xem rồi"),
+          h("button", { class: "mini", type: "button", "aria-label": "Bỏ khỏi wishlist",
+            onclick: () => { if (it.seed) W.hide[k] = 1; else W.add = W.add.filter((x) => keyOf(x) !== k); delete W.seen[k]; saveW(); paintWish(); } }, "Bỏ")));
+    }) : [h("p", { class: "private-empty" }, "Chưa có phim nào. Thêm phim muốn xem ở ô phía trên.")]));
+    // tìm poster cho phim thêm trên máy chưa có ảnh
+    for (const it of W.add) if (it.poster === undefined) {
+      it.poster = "";
+      lookupPoster(it).then((p) => { if (p) { Object.assign(it, p); saveW(); paintWish(); } else delete it.poster; });
+    }
+  }
+
+  $("#add").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const title = $("#w-title").value.trim().slice(0, 120); if (!title) return;
+    const it = { title, year: $("#w-year").value.trim().slice(0, 4), note: $("#w-note").value.trim().slice(0, 200), t: Date.now() };
+    if (![...SEED, ...W.add].some((x) => keyOf(x) === keyOf(it))) W.add.unshift(it);
+    delete W.hide[keyOf(it)];
+    saveW(); e.target.reset(); paintWish();
+  });
+
+  // ---------- Tabs ----------
+  function tab(name) {
+    for (const b of document.querySelectorAll("#tabs .chip")) { const on = b.dataset.tab === name; b.classList.toggle("active", on); b.setAttribute("aria-selected", String(on)); }
+    $("#tab-seen").classList.toggle("hidden", name !== "seen");
+    $("#tab-wish").classList.toggle("hidden", name !== "wish");
+    if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  }
+  $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); });
+  tab(location.hash === "#wish" ? "wish" : "seen");
+
+  // ---------- Load ----------
+  Promise.all([
+    fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()),
+    fetch("wishlist.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ items: [] })),
+  ]).then(([d, w]) => {
+    MOVIES = (d.movies || []).filter((m) => typeof m.score === "number");
+    SEED = w.items || [];
+    $("#about-text").textContent = d.about || "";
+    if (!d.about) $("#about").classList.add("hidden");
+    const avg = MOVIES.reduce((s, m) => s + m.score, 0) / (MOVIES.length || 1);
+    $("#summary").replaceChildren(
+      h("div", {}, h("b", {}, String(MOVIES.length)), h("small", {}, "phim đã xem")),
+      h("div", {}, h("b", {}, fmt(Math.round(avg * 10) / 10)), h("small", {}, "điểm trung bình")),
+      h("div", {}, h("b", {}, String(MOVIES.filter((m) => m.score >= 10).length)), h("small", {}, "phim điểm 10")));
+    paintGrid(); paintWish();
+  }).catch(() => { $("#grid").replaceChildren(h("p", { class: "muted" }, "Chưa tải được danh sách phim. Thử mở lại khi có mạng.")); paintWish(); });
+  </script>
+</body>
+</html>

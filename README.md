@@ -88,3 +88,9 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - Hiện mọi trận của Barca, Chelsea, MU, cộng các trận "đại chiến" khi cả hai đội đều thuộc nhóm Arsenal, Man City, Liverpool, PSG, Bayern, Real Madrid (cùng 3 đội trên).
 - Khung giờ: từ 08:00 hôm nay tới 08:00 sáng mai (giờ VN), nên trận đá rạng sáng được báo trước trong bản tin hôm trước (nhãn "Báo trước").
 - Đổi danh sách đội hoặc giải trong `config.json` mục `football` (`follow`, `big`, `leagues`; tên đội viết như trên ESPN, ví dụ `"manchester united": "MU"`). Chạy thử: `python scripts/football.py 2026-12-20`.
+
+## Tủ truyện và Review phim (14/12)
+
+- `docs/truyen/`: Tủ truyện manga (chuyển từ artifact trên Claude). Tiến độ đọc lưu trên trình duyệt từng máy. Link đọc Drive/MEGA không nằm trong repo công khai; nếu muốn bật thì thêm file `docs/truyen/links.json`, trang tự đọc.
+- `docs/phim/`: Review phim. Dữ liệu ở `docs/phim/movies.json` (chép từ Google Sheet), wishlist gốc ở `docs/phim/wishlist.json`. Phim thêm trên trang chỉ lưu trên máy đó.
+- Poster lấy từ ảnh bài Wikipedia, không cần key: workflow `movie-posters` tự chạy khi sửa hai file trên (hoặc bấm Run workflow, tick "force" để lấy lại hết). Sửa trường `wiki` của phim nếu poster sai.
