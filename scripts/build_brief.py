@@ -289,6 +289,30 @@ def _otd_rows_from_sheet(oc):
     return [dict(zip(head, row + [""] * (len(head) - len(row)))) for row in values[1:]]
 
 
+def _otd_rows_from_published_tab(oc):
+    """Link CSV trong secret ON_THIS_DAY_CSV_URL là link "Publish to web" của cả file sheet.
+    Đổi gid trong link sang tab cấu hình (mặc định "Nạp app") để đọc đúng tab, link vẫn nằm trong secret."""
+    import re
+
+    url, gid = os.environ.get("ON_THIS_DAY_CSV_URL", "").strip(), str(oc.get("gid", "")).strip()
+    if not gid or not url.startswith("https://docs.google.com/spreadsheets/d/e/") or "gid=" not in url:
+        return None
+    try:
+        import requests
+
+        r = requests.get(re.sub(r"gid=\d+", f"gid={gid}", url), timeout=30)
+        r.raise_for_status()
+        text = r.content.decode("utf-8-sig")
+        if text.lstrip().startswith("<"):
+            raise ValueError("tab này chưa được Publish to web")
+        rows = list(csv.DictReader(io.StringIO(text)))
+    except Exception as e:  # noqa: BLE001
+        log(f"đọc tab {oc.get('sheet', gid)} qua link Publish lỗi ({type(e).__name__}: {e}), dùng link gốc")
+        return None
+    log(f"ngày này năm xưa: đọc {len(rows)} dòng từ tab {oc.get('sheet', gid)}")
+    return rows or None
+
+
 def _otd_date(r):
     """Trả về (ngày, tháng, năm) từ cột Ngày (yyyy-mm-dd hoặc dd/mm/yyyy), Ngày-tháng (mm-dd hoặc dd/mm) và Năm."""
     import re
@@ -301,10 +325,8 @@ def _otd_date(r):
     m = re.fullmatch(r"(\d{1,2})[/-](\d{1,2})(?:[/-](\d{4}))?", s)
     if m:
         return int(m[1]), int(m[2]), int(m[3]) if m[3] else year
-    m = re.fullmatch(r"(\d{1,2})-(\d{1,2})", (r.get("md") or "").strip())  # dạng mm-dd của sheet
-    if m:
-        return int(m[2]), int(m[1]), year
-    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})", (r.get("md") or "").strip())
+    # Chỉ có cột Ngày-tháng: hiểu là dd-mm hoặc dd/mm như tab nháp cũ (tab "Nạp app" luôn có cột Ngày đầy đủ)
+    m = re.fullmatch(r"(\d{1,2})[/-](\d{1,2})", (r.get("md") or "").strip())
     if m:
         return int(m[1]), int(m[2]), year
     return None
@@ -322,6 +344,8 @@ def get_on_this_day(cfg, today):
     oc = cfg.get("on_this_day", {})
     out = {"date_label": today.strftime("%d/%m"), "items": []}
     raw = _otd_rows_from_sheet(oc)
+    if raw is None:
+        raw = _otd_rows_from_published_tab(oc)
     if raw is None:
         text = _read_csv_text("ON_THIS_DAY_CSV_URL", oc.get("csv_url"), ROOT / oc.get("csv", "data/on_this_day.csv"))
         raw = list(csv.DictReader(io.StringIO(text))) if text else []

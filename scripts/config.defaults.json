@@ -59,8 +59,9 @@
     "lcp_csv_url": ""
   },
   "on_this_day": {
-    "spreadsheet_id": "1OPab2nozZ4WhO46jEA30ldiammgaSaD4NJLx3zG-wVk",
+    "spreadsheet_id": "",
     "sheet": "Nạp app",
+    "gid": "1547965795",
     "csv": "data/on_this_day.csv",
     "max_items": 5
   },
