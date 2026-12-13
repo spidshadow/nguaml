@@ -268,5 +268,92 @@
     "text": "Tối rồi, hai đứa nằm cạnh nhau đếm sao. Mini đếm tới 3 là ngủ, mình đếm tới 2.",
     "action": "cả hai nằm cạnh nhau ngắm trời đêm đầy sao, mắt díp lại, Ngựa ml mini ngủ gật trước",
     "mini": true
+  },
+  {
+    "id": 51,
+    "text": "Lẩu bò Nhà Gỗ sôi rồi. Mình nhúng bò, mini nhúng luôn cái đuôi.",
+    "action": "ngồi hai bên nồi lẩu bò nghi ngút khói, trên bàn có đĩa thịt bò và rau, Ngựa ml mắt sáng rỡ nhìn đĩa bò, Ngựa ml mini ngồi trên ghế cao, cái đuôi lỡ thò sát nồi lẩu và mặt hoảng hốt",
+    "mini": true
+  },
+  {
+    "id": 52,
+    "text": "Mì trộn trứng muối hôm nay trộn chưa đều. Mình ăn phần ngon trước, phần chưa đều nhường mini.",
+    "action": "ngồi trước tô mì trộn trứng muối vàng óng, mì dính nhẹ quanh mõm, mặt mãn nguyện nhắm mắt"
+  },
+  {
+    "id": 53,
+    "text": "Mini chỉ ăn một muỗng cơm rang dưa bò thôi. Mà cái đĩa to bằng cả mini.",
+    "action": "ngồi trước một đĩa cơm rang dưa bò khổng lồ lớn hơn cả người nó, hai mắt trợn tròn nhìn đĩa cơm",
+    "mini": true
+  },
+  {
+    "id": 54,
+    "text": "Bún bò nóng quá. Mình thổi hoài, mini thổi theo, cuối cùng bún nguội còn hai đứa no hơi.",
+    "action": "ngồi cạnh nhau trước hai tô bún bò bốc khói, cả hai cùng chu mõm thổi, khói bay lên thành hình trái tim nhỏ",
+    "mini": true
+  },
+  {
+    "id": 55,
+    "text": "Quán cơm tấm Hậu có luật: ai ăn hết sườn trước thì được chọn quán lần sau. Mình thua mini ba lần liền.",
+    "action": "ngồi trước hai đĩa cơm tấm sườn, đĩa của Ngựa ml mini sạch bóng và nó ưỡn bụng tròn tự hào, đĩa của Ngựa ml còn nguyên miếng sườn và mặt ỉu xìu",
+    "mini": true
+  },
+  {
+    "id": 56,
+    "text": "Gà hấp hành thơm quá. Mình nói để dành cho mab, rồi để dành vào bụng.",
+    "action": "ngồi trước đĩa gà hấp hành trang trí hành lá, mắt liếc sang bên như đang lén lút, cái bụng căng tròn"
+  },
+  {
+    "id": 57,
+    "text": "Haidilao có nồi hai ngăn. Mình ngăn cay, mini ngăn không cay, mà đũa hai đứa cứ sang nhầm ngăn.",
+    "action": "ngồi hai bên nồi lẩu hai ngăn, một ngăn nước đỏ cay một ngăn nước trắng, Ngựa ml mặt đỏ bừng vì cay còn Ngựa ml mini ngơ ngác nhìn ngăn bên kia",
+    "mini": true
+  },
+  {
+    "id": 58,
+    "text": "Mini đứng ở quầy nước chấm mười phút. Pha ra một chén, đặt tên là bí kíp gia truyền.",
+    "action": "đứng trên chiếc ghế đẩu cạnh quầy gia vị với nhiều lọ sốt và chén nhỏ, mặt nghiêm túc như nhà khoa học, trước mặt là một chén nước chấm",
+    "mini": true
+  },
+  {
+    "id": 59,
+    "text": "Canh mộc nhĩ húp xong thấy khỏe ra. Khỏe để húp thêm bát nữa.",
+    "action": "ngồi cạnh nhau trước một nồi canh mộc nhĩ nhỏ, mỗi đứa một bát, cả hai cười hạnh phúc nhắm mắt",
+    "mini": true
+  },
+  {
+    "id": 60,
+    "text": "Đĩa cold cut vừa lên bàn là biến mất. Hai đứa nhìn nhau, nhìn cái đĩa trống, rồi cùng im lặng.",
+    "action": "ngồi hai bên một chiếc đĩa trống chỉ còn vài mẩu vụn, cả hai nhìn nhau với biểu cảm tội lỗi, một lát thịt nguội còn dính ở mép Ngựa ml mini",
+    "mini": true
+  },
+  {
+    "id": 61,
+    "text": "Công viên chiều nay đẹp. Mình trải khăn, mini trải luôn cái ngủ.",
+    "action": "trên tấm khăn picnic ca rô giữa bãi cỏ, có một cái cây nhỏ phía sau, Ngựa ml ngồi ngắm trời còn Ngựa ml mini nằm ngủ say bên cạnh",
+    "mini": true
+  },
+  {
+    "id": 62,
+    "text": "Hai người đi bộ một vòng công viên. Mình ở lại giữ ghế và canh chai nước, nhiệm vụ nặng không kém.",
+    "action": "ngồi nghiêm chỉnh trên một băng ghế đá trong công viên cạnh một chai nước, mặt nghiêm túc như đang trực, vài chiếc lá rơi"
+  },
+  {
+    "id": 63,
+    "text": "Mục tiêu năm nay là 100 phim. Hôm nay mua bỏng ngô, mua nước, còn phim thì chưa chọn.",
+    "action": "đứng trước quầy bỏng ngô ở rạp phim, mỗi đứa ôm một thùng bỏng ngô khổng lồ bằng hai chân trước, phía sau có màn hình quảng cáo phim không chữ",
+    "mini": true
+  },
+  {
+    "id": 64,
+    "text": "Rạp tối om. Mini ngủ ở phút thứ mười, mình ngủ ở phút thứ mười một, phim kết thúc lúc tụi mình tỉnh.",
+    "action": "ngồi cạnh nhau trên hai ghế rạp phim màu đỏ, nghiêng đầu vào nhau ngủ gật, thùng bỏng ngô đổ nhẹ bên cạnh, ánh sáng màn hình chiếu lên mặt",
+    "mini": true
+  },
+  {
+    "id": 65,
+    "text": "Mini lạc vào nhà sách. Lúc tìm thấy thì mini đang ngủ trên chồng truyện, ngon lành như được tác giả viết sẵn.",
+    "action": "nằm ngủ ngon lành trên một chồng sách cao trong nhà sách, phía sau là kệ sách nhiều tầng, một cuốn sách mở úp trên bụng",
+    "mini": true
   }
 ]
