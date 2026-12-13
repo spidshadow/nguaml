@@ -94,3 +94,4 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - `docs/truyen/`: Tủ truyện manga (chuyển từ artifact trên Claude). Tiến độ đọc lưu trên trình duyệt từng máy. Link đọc Drive/MEGA không nằm trong repo công khai; nếu muốn bật thì thêm file `docs/truyen/links.json`, trang tự đọc.
 - `docs/phim/`: Review phim. Dữ liệu ở `docs/phim/movies.json` (chép từ Google Sheet), wishlist gốc ở `docs/phim/wishlist.json`. Phim thêm trên trang chỉ lưu trên máy đó.
 - Poster lấy từ ảnh bài Wikipedia, không cần key: workflow `movie-posters` tự chạy khi sửa hai file trên (hoặc bấm Run workflow, tick "force" để lấy lại hết). Sửa trường `wiki` của phim nếu poster sai.
+- `docs/goc-nho/`: Góc nhỏ (phim, portfolio, yapping), có nút mở ở trang chính. Hướng dẫn thêm nội dung ở `docs/goc-nho/README.md`. Chưa có TMDB key thì poster lấy từ Wikipedia. Đừng commit TMDB key nếu không muốn nó công khai.
