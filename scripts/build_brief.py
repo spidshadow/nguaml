@@ -318,6 +318,8 @@ def _otd_rows_from_published_tab(oc):
         log(f"đọc tab {oc.get('sheet', gid)} qua link dạng {kind} lỗi ({type(e).__name__}: {e}), dùng link gốc")
         return None
     log(f"ngày này năm xưa: đọc {len(rows)} dòng từ tab {oc.get('sheet', gid)}")
+    if rows and DRY:  # chạy thử thì in cấu trúc tab để dễ dò lỗi
+        log(f"  cột: {list(rows[0].keys())[:6]} | dòng đầu: {list(rows[0].values())[:4]}")
     return rows or None
 
 
