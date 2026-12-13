@@ -52,7 +52,7 @@ def google_calendar(tok, day_start, day_end, limit):
     for ev in r.json().get("items", []):
         start = ev.get("start", {})
         if "dateTime" in start:
-            t = datetime.fromisoformat(start["dateTime"]).strftime("%H:%M")
+            t = datetime.fromisoformat(start["dateTime"]).astimezone(day_start.tzinfo).strftime("%H:%M")
         else:
             t = "Cả ngày"
         out.append({"time": t, "title": ev.get("summary", "(không tiêu đề)"), "source": "Google Calendar"})

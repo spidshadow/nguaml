@@ -8,7 +8,7 @@ Chạy tự động bằng GitHub Actions + Gemini API free, hiển thị bằng
 ## Luồng hoạt động
 
 ```
-07:40 (cron) -> build_brief.py
+05:00/06:00 (cron, chạy dự phòng 2 lần) -> chờ tới 07:30 -> build_brief.py
    |- Gemini + Google Search -> tin tức + lịch đấu   --> docs/brief/today.json (công khai, commit)
    |- Gemini -> joke (hoặc lấy từ data/jokes.json)
    |- chọn quote từ data/quotes.json (không lặp)
@@ -56,7 +56,7 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 ## Giới hạn cần biết
 
 - **Độ chính xác lịch đấu**: lịch và tin do Gemini tìm qua Google Search, có thể sai hoặc thiếu. Với lịch LCP nên đối chiếu thêm trang chính thức; có thể nâng cấp sang nguồn API lịch thi đấu riêng ở giai đoạn sau.
-- **Giờ chạy**: GitHub Actions có thể trễ vài chục phút so với cron. Nếu cần đúng 8:00, đặt cron sớm hơn.
+- **Giờ chạy**: GitHub Actions thường trễ 1-2 tiếng so với cron, nên workflow khởi động lúc 05:00 (dự phòng 06:00), chờ tới 07:30 mới làm bản tin và chờ đúng 08:00 mới gửi push. File `data/last_push.txt` ghi ngày đã gửi để lần chạy dự phòng không gửi trùng. Bấm Run workflow tay thì chạy và gửi ngay.
 - **iPhone**: push chỉ hoạt động khi app đã được thêm vào Màn hình chính.
 - **Subscription hết hạn**: nếu push báo 404/410, bật lại thông báo trong app và cập nhật secret `PUSH_SUBSCRIPTIONS`.
 - Repo public nên quote, tin, joke là công khai.
