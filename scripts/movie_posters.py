@@ -10,7 +10,8 @@ import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 UA = "nguaml-poster-script/1.0 (personal movie list; GitHub Actions)"
 FILES = ["docs/phim/movies.json", "docs/phim/wishlist.json"]
 FORCE = "--force" in sys.argv
-FILM = re.compile(r"\b(film|movie|phim)\b", re.I)
+FILM = re.compile(r"\b(film|movie)\b", re.I)
+YEAR = 0  # năm của phim đang tìm
 
 
 def api(lang, **params):
@@ -78,6 +79,9 @@ def search_image(lang, query, need_film=True):
         # chỉ nhận bài về một bộ phim ("2003 film"), không nhận bài về đạo diễn, diễn viên, hãng phim
         if need_film and not FILM.search(got[2] or ""):
             continue
+        # năm trong mô tả phải khớp năm của phim (lệch 1 năm vẫn nhận), tránh nhận nhầm bài về hãng phim, bản làm lại...
+        if YEAR and not any(str(y) in (got[2] or "") for y in (YEAR - 1, YEAR, YEAR + 1)):
+            continue
         return got
     return None
 
@@ -85,7 +89,7 @@ def search_image(lang, query, need_film=True):
 def find(item):
     w = (item.get("wiki") or "").strip()
     if w:
-        lang, title = ("vi", w[3:]) if w.startswith("vi:") else ("en", w)
+        lang, title = (w[:2], w[3:]) if re.match(r"^(vi|zh|ja):", w) else ("en", w)
         got = page_image(lang, title)
         if got:
             return got
@@ -101,22 +105,24 @@ def main():
         docs.append((path, data, [it for it in items if FORCE or not it.get("poster")]))
     todo = [it for _, _, items in docs for it in items]
     # 1) gom theo trường "wiki": vài lần gọi cho cả danh sách
-    by_lang = {"en": [], "vi": []}
+    by_lang = {"en": [], "vi": [], "zh": [], "ja": []}
     for it in todo:
         w = (it.get("wiki") or "").strip()
         if w:
-            lang, title = ("vi", w[3:]) if w.startswith("vi:") else ("en", w)
+            lang, title = (w[:2], w[3:]) if re.match(r"^(vi|zh|ja):", w) else ("en", w)
             by_lang[lang].append(title)
     got = {lang: batch_images(lang, sorted(set(t))) for lang, t in by_lang.items() if t}
     for it in todo:
         w = (it.get("wiki") or "").strip()
         hit = None
         if w:
-            lang, title = ("vi", w[3:]) if w.startswith("vi:") else ("en", w)
+            lang, title = (w[:2], w[3:]) if re.match(r"^(vi|zh|ja):", w) else ("en", w)
             hit = got.get(lang, {}).get(title)
         if not hit:  # 2) phim chưa có bài/ảnh: tìm theo tên
+            global YEAR
+            YEAR = int(it["year"]) if str(it.get("year", "")).isdigit() else 0
             q = f'{it["title"]} {it.get("year", "")}'.strip()
-            hit = search_image("en", q + " film") or search_image("vi", q + " phim")
+            hit = search_image("en", q + " film") if YEAR else None
         if hit:
             it["poster"], it["poster_page"] = hit[0], hit[1]
             print("ok ", it["title"], "->", hit[1])

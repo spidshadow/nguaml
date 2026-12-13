@@ -113,9 +113,7 @@
    "genre": "",
    "review": "",
    "wiki": "",
-   "score": 7.0,
-   "poster": "https://upload.wikimedia.org/wikipedia/vi/3/32/Lust_caution.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://vi.wikipedia.org/wiki/S%E1%BA%AFc%2C_Gi%E1%BB%9Bi_%28phim%29"
+   "score": 7.0
   },
   {
    "id": 10,
@@ -269,9 +267,7 @@
    "genre": "",
    "review": "",
    "wiki": "Attack on Titan: The Last Attack",
-   "score": 10.0,
-   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/MAPPA_studio.jpg/500px-MAPPA_studio.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-   "poster_page": "https://vi.wikipedia.org/wiki/MAPPA"
+   "score": 10.0
   },
   {
    "id": 22,
@@ -321,9 +317,7 @@
    "genre": "",
    "review": "",
    "wiki": "vi:Đại tiệc trăng máu",
-   "score": 8.5,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/8/89/Kamera-o-tomeru-na-japanese-movie-poster-md.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/One_Cut_of_the_Dead"
+   "score": 8.5
   },
   {
    "id": 26,
@@ -346,10 +340,10 @@
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "Upstream (2024 film)",
+   "wiki": "zh:逆行人生",
    "score": 6.5,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/d/d2/Stream_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/Stream_%28film%29"
+   "poster": "https://upload.wikimedia.org/wikipedia/zh/e/eb/Upstream_2024_film_poster.webp",
+   "poster_page": "https://zh.wikipedia.org/wiki/%E9%80%86%E8%A1%8C%E4%BA%BA%E7%94%9F"
   },
   {
    "id": 28,
@@ -386,9 +380,7 @@
    "genre": "",
    "review": "",
    "wiki": "The House (2022 film)",
-   "score": 9.0,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/2/2b/La_casa_%282024_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/La_casa_%282024_film%29"
+   "score": 9.0
   },
   {
    "id": 31,
@@ -554,10 +546,10 @@
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "Blood Moon Party",
+   "wiki": "vi:Tiệc trăng máu",
    "score": 8.0,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/7/71/Perfetti-Sconosciuti-Poster-Locandina-2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/Perfect_Strangers_%282016_film%29"
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/cc/Tiec_trang_mau_poster.jpg",
+   "poster_page": "https://vi.wikipedia.org/wiki/Ti%E1%BB%87c_tr%C4%83ng_m%C3%A1u"
   },
   {
    "id": 44,
@@ -815,9 +807,7 @@
    "genre": "",
    "review": "",
    "wiki": "",
-   "score": 7.5,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_Runner_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/The_Runner_%282026_film%29"
+   "score": 7.5
   },
   {
    "id": 64,
