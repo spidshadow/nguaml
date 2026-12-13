@@ -5,11 +5,12 @@ Mỗi phim có trường "wiki" (tên bài, "vi:" để lấy bài tiếng Việ
 "wiki" hoặc bài không có ảnh thì tìm theo tên + năm. Phim đã có poster thì giữ nguyên,
 trừ khi chạy với --force.
 """
-import json, sys, time, urllib.parse, urllib.request
+import json, re, sys, time, urllib.parse, urllib.request
 
 UA = "nguaml-poster-script/1.0 (personal movie list; GitHub Actions)"
 FILES = ["docs/phim/movies.json", "docs/phim/wishlist.json"]
 FORCE = "--force" in sys.argv
+FILM = re.compile(r"\b(film|movie|phim)\b", re.I)
 
 
 def api(lang, **params):
@@ -27,7 +28,7 @@ def api(lang, **params):
 
 
 def page_image(lang, title):
-    d = api(lang, action="query", titles=title, prop="pageimages|description", piprop="thumbnail", pithumbsize="500")
+    d = api(lang, action="query", titles=title, prop="pageimages|description", piprop="thumbnail", pithumbsize="500", pilicense="any")
     for p in d.get("query", {}).get("pages", []):
         if p.get("missing"):
             continue
@@ -43,8 +44,8 @@ def search_image(lang, query, need_film=True):
         got = page_image(lang, hit["title"])
         if not got:
             continue
-        desc = (got[2] or "").lower()
-        if need_film and not any(w in desc for w in ("film", "movie", "phim", "animated", "anime")):
+        # chỉ nhận bài về một bộ phim ("2003 film"), không nhận bài về đạo diễn, diễn viên, hãng phim
+        if need_film and not FILM.search(got[2] or ""):
             continue
         return got
     return None

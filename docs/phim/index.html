@@ -200,12 +200,12 @@
   // Poster cho phim thêm trên máy: tìm bài Wikipedia (không cần key), lưu lại để khỏi tìm lần sau.
   async function lookupPoster(it) {
     const qs = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", generator: "search",
-      gsrsearch: (it.title + " " + (it.year || "") + " film").trim(), gsrlimit: "4", prop: "pageimages|description", piprop: "thumbnail", pithumbsize: "400" });
+      gsrsearch: (it.title + " " + (it.year || "") + " film").trim(), gsrlimit: "4", prop: "pageimages|description", piprop: "thumbnail", pithumbsize: "400", pilicense: "any" });
     try {
       const r = await fetch("https://en.wikipedia.org/w/api.php?" + qs);
       const pages = ((await r.json()).query || {}).pages || [];
       pages.sort((a, b) => a.index - b.index);
-      const p = pages.find((x) => x.thumbnail && /film|movie|animated|anime/i.test(x.description || ""));
+      const p = pages.find((x) => x.thumbnail && /\b(film|movie|phim)\b/i.test(x.description || ""));
       return p ? { poster: p.thumbnail.source, poster_page: "https://en.wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_")) } : { poster: "" };
     } catch (_) { return null; }
   }
