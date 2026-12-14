@@ -516,5 +516,104 @@
     "text": "Mini bị nhét vô chăn xem Game of Thrones cùng hai người, chỉ chừa hai con mắt. Cảnh nguy hiểm thì chừa một con.",
     "action": "ngồi trùm chăn kín người chỉ lộ đôi mắt tròn to nhìn lên màn hình TV phía trước, một mắt đã nhắm lại vì sợ",
     "mini": true
+  },
+  {
+    "id": 62,
+    "text": "Hai người đi bộ một vòng công viên. Mình ở lại giữ ghế và canh chai nước, nhiệm vụ nặng không kém.",
+    "action": "ngồi nghiêm chỉnh trên một băng ghế đá trong công viên cạnh một chai nước, mặt nghiêm túc như đang trực, vài chiếc lá rơi"
+  },
+  {
+    "id": 71,
+    "text": "Hai người xem LCP, hai đứa mình ngồi giữ ghế. Đội thua thì hai đứa mình khóc chung.",
+    "action": "ngồi sát nhau trên ghế sofa trước một màn hình TV lớn chiếu trận đấu game với bản đồ giản lược không chữ, cạnh có hai ly nước đặt sát nhau, một giọt nước mắt nhỏ trên má Ngựa ml mini",
+    "mini": true
+  },
+  {
+    "id": 82,
+    "text": "Hậu trường event có dây điện, thùng đồ, hai đứa và một cái deadline. Ba thứ đầu còn dễ thở hơn thứ cuối.",
+    "action": "đứng giữa khu hậu trường lộn xộn với dây điện và thùng đồ, cả hai đeo dây thẻ staff không chữ, mặt hốt hoảng nhìn đồng hồ treo tường",
+    "mini": true
+  },
+  {
+    "id": 83,
+    "text": "Chụp content ở sân khấu: mình đặt điện thoại lên chân máy, mini giữ tư thế. Ảnh đẹp nhất là lúc mini ngủ gục.",
+    "action": "đứng trên sân khấu nhỏ với đèn rọi, trước mặt là điện thoại gắn trên chân máy, Ngựa ml đứng dõng dạc còn Ngựa ml mini đang gục đầu ngủ",
+    "mini": true
+  },
+  {
+    "id": 85,
+    "text": "Capybara ngồi giữa hai đứa như trọng tài. Nó không nói gì, chỉ chảy nước mũi, tụi mình cũng không dám cãi.",
+    "action": "ngồi hai bên một chú capybara to, capybara ngồi giữa với vẻ mặt điềm tĩnh buồn ngủ và một giọt nước mũi trong suốt lòng thòng ở mũi, hai đứa liếc nhìn nhau rồi nhìn capybara",
+    "mini": true
+  },
+  {
+    "id": 87,
+    "text": "Mini ngồi lên lưng capybara, cả hai di chuyển với tốc độ 0,1 km mỗi giờ. Không ai vội cả.",
+    "action": "ngồi trên lưng một chú capybara đang chậm rãi đi, capybara mắt lim dim đang chảy nước mũi, Ngựa ml mini cũng lim dim, cả hai mang vẻ thư thái",
+    "mini": true
+  },
+  {
+    "id": 88,
+    "text": "Mèo Tún chiếm hết cái gối. Hai đứa đứng nhìn, không đứa nào dám đòi lại.",
+    "action": "đứng cạnh một chiếc giường nhỏ, trên gối là con mèo Tún nằm dài chiếm hết chỗ, hai đứa đứng nhìn bất lực",
+    "mini": true
+  },
+  {
+    "id": 93,
+    "text": "Mục tiêu năm nay là 100 phim. Hai người xem, hai đứa mình ngủ trước ở phút thứ mười.",
+    "action": "đắp chung một góc chăn trên sofa trước TV đang chiếu phim, bát bỏng ngô ở bên, cả hai đã ngủ gật, trên TV một cảnh phim nhỏ không chữ, không có người trong cảnh",
+    "mini": true
+  },
+  {
+    "id": 98,
+    "text": "Chủ nhật, mình lên kế hoạch: sáng ngủ, trưa ăn, chiều ngủ, tối ngủ để chuẩn bị cho thứ Hai.",
+    "action": "nằm dài trên thảm cạnh một tấm bảng kế hoạch chỉ vẽ các biểu tượng: mặt trăng, bát cơm, mặt trăng, mặt trăng, Ngựa ml mini nằm ngủ trên bụng Ngựa ml",
+    "mini": true
+  },
+  {
+    "id": 99,
+    "text": "Trời mưa to. Hai đứa đội chung một cái ô, ô che được hai cái đầu, còn bốn chân thì tự lo.",
+    "action": "đứng sát nhau dưới một chiếc ô tròn nhỏ đội trên đầu cả hai, mưa rơi, bốn chân ướt nhẹp và có vài vũng nước, nụ cười vẫn rạng rỡ",
+    "mini": true
+  },
+  {
+    "id": 103,
+    "text": "Hai người chơm chơm nhau. Hai đứa mình úp mặt vào gối, nhưng đứa nào cũng hé một con mắt.",
+    "action": "úp nửa mặt vào chiếc gối ôm, mỗi đứa hé một mắt nhìn ra phía sau, trên bức tường sau lưng có hai hình bóng mờ đang chơm chơm nhau, chỉ là bóng đen mềm không chi tiết khuôn mặt, xung quanh có trái tim nhỏ",
+    "mini": true
+  },
+  {
+    "id": 104,
+    "text": "Hai người chơm chơm xong đi lấy nước, bỏ mình với hai cái ly ống hút xếp hình trái tim.",
+    "action": "ngồi trước một cái bàn nhỏ có hai cốc nước, hai ống hút cắm hai bên chụm vào nhau thành hình trái tim, mắt nhìn ra phía cửa với vẻ ngơ ngác, không có người trong cảnh"
+  },
+  {
+    "id": 105,
+    "text": "Dương và mab xem Game of Thrones. Hai đứa mình ngồi giữa làm lá chắn, cảnh nào đáng sợ là bị ôm tới nghẹt thở.",
+    "action": "ngồi sát nhau trên tay vịn sofa trước màn hình TV đang chiếu một cảnh phim giả tưởng cổ trang có chiếc ngai cao làm từ nhiều thanh kiếm, hai đứa mặt hoảng hốt, cạnh có chiếc chăn và thùng bỏng ngô, không có người trong cảnh, không có chữ hay logo",
+    "mini": true
+  },
+  {
+    "id": 107,
+    "text": "Dương và mab chơi ARAM hỗn loạn. Hai đứa mình ngồi trên bàn làm trọng tài, bên nào la to hơn là bên đó thắng.",
+    "action": "ngồi trên mặt bàn giữa hai màn hình máy tính hiện hiệu ứng nổ sao và phép thuật đầy màu sắc không chữ, hai đứa quay đầu qua lại như xem bóng bàn, không có người trong cảnh",
+    "mini": true
+  },
+  {
+    "id": 108,
+    "text": "Hai người thua ARAM hỗn loạn mà cười không ngừng. Hai đứa mình cười lây rồi lăn xuống thảm.",
+    "action": "lăn ra thảm cười ngặt nghẽo cạnh hai chiếc ghế gaming trống, phía sau là màn hình máy tính hiện một vụ nổ nhiều màu không chữ, không có người trong cảnh",
+    "mini": true
+  },
+  {
+    "id": 109,
+    "text": "Dương rửa chén, bọt bay lên tới trần. Mình ngồi cạnh bồn rửa làm cổ động viên của bọt.",
+    "action": "ngồi trên mặt bếp cạnh một bồn rửa chén ngập bọt xà phòng, bọt nổi cao như đỉnh núi nhỏ và có vài bong bóng bay lên, chén đĩa xếp trong chậu, trên đầu có một cục bọt, mặt hớn hở, không có người trong cảnh"
+  },
+  {
+    "id": 110,
+    "text": "mab giặt đồ rồi phơi đồ. Mini được giao giữ rổ, giữ được ba cái thì ngủ.",
+    "action": "nằm ngủ ngon lành trên một cái rổ quần áo nhỏ dưới dây phơi có treo vài chiếc áo thun và tất nhỏ, một chiếc tất rơi xuống đậu trên đầu, bên cạnh có một chiếc máy giặt cửa tròn không có chữ, không có người trong cảnh",
+    "mini": true
   }
 ]
