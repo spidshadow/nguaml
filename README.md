@@ -89,9 +89,9 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - Khung giờ: từ 08:00 hôm nay tới 08:00 sáng mai (giờ VN), nên trận đá rạng sáng được báo trước trong bản tin hôm trước (nhãn "Báo trước").
 - Đổi danh sách đội hoặc giải trong `config.json` mục `football` (`follow`, `big`, `leagues`; tên đội viết như trên ESPN, ví dụ `"manchester united": "MU"`). Chạy thử: `python scripts/football.py 2026-12-20`.
 
-## Tủ truyện và Review phim (14/12)
+## Tủ truyện và Điện ảnh phiêu lưu ký (14/12)
 
 - `docs/truyen/`: Tủ truyện manga (chuyển từ artifact trên Claude). Tiến độ đọc lưu trên trình duyệt từng máy. Link đọc Drive/MEGA không nằm trong repo công khai; nếu muốn bật thì thêm file `docs/truyen/links.json`, trang tự đọc.
-- `docs/phim/`: Review phim. Dữ liệu ở `docs/phim/movies.json` (chép từ Google Sheet), wishlist gốc ở `docs/phim/wishlist.json`. Phim thêm trên trang chỉ lưu trên máy đó.
+- `docs/phim/`: Điện ảnh phiêu lưu ký (review phim, nút Thêm phim đã xem tự tìm poster). Dữ liệu ở `docs/phim/movies.json` (chép từ Google Sheet), wishlist gốc ở `docs/phim/wishlist.json`. Phim thêm trên trang chỉ lưu trên máy đó.
 - Poster lấy từ ảnh bài Wikipedia, không cần key: workflow `movie-posters` tự chạy khi sửa hai file trên (hoặc bấm Run workflow, tick "force" để lấy lại hết). Sửa trường `wiki` của phim nếu poster sai.
 - **Ngày này năm xưa**: đọc tab "Nạp app" (gid trong `on_this_day.gid`) của Google Sheet LMHT Master. App lấy link "Publish to web" trong secret `ON_THIS_DAY_CSV_URL`, đổi gid sang tab "Nạp app" nên link không lộ trong repo. Nếu sau này có token Google (`GOOGLE_REFRESH_TOKEN` quyền `spreadsheets.readonly`), điền `on_this_day.spreadsheet_id` để đọc thẳng qua API. Lỗi thì dùng link gốc rồi tới `data/on_this_day.csv`. Lấy tối đa 5 mục trùng ngày/tháng, bỏ mục "Độ chắc chắn" thấp, ưu tiên cột "Ưu tiên" = 1 và mục về Việt Nam. Ngày không có mục thì ẩn thẻ.

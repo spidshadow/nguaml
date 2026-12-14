@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fff4e6">
-  <title>Review phim · Bản tin Ngựa ml</title>
+  <title>Điện ảnh phiêu lưu ký · Bản tin Ngựa ml</title>
   <link rel="icon" type="image/png" href="../icons/app-phim-180.png?v=1">
   <link rel="apple-touch-icon" href="../icons/app-phim-180.png?v=1">
   <link rel="stylesheet" href="../style.css">
@@ -56,6 +56,15 @@
     .mini.on { background: var(--accent); border-color: var(--accent); color: #fff; }
     .addform { display: grid; grid-template-columns: 1fr 90px; gap: 8px; }
     .addform .full { grid-column: 1 / -1; }
+    .mine { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #fff; color: #3a2e2a; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+    .add-btn { justify-self: start; }
+    .mform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
+    .mform h3 { grid-column: 1 / -1; margin: 0; }
+    .mform label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+    .mform .full { grid-column: 1 / -1; }
+    .mform input, .mform textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; }
+    .mform textarea { min-height: 110px; resize: vertical; }
+    .mform .acts { display: flex; justify-content: flex-end; gap: 8px; }
     .hidden { display: none !important; }
     @media (max-width: 420px) { .dl { grid-template-columns: 96px 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } }
   </style>
@@ -63,7 +72,7 @@
 <body>
   <header>
     <div class="top-row">
-      <div class="brand"><img class="logo" src="../icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Review phim</div>
+      <div class="brand"><img class="logo" src="../icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Điện ảnh phiêu lưu ký</div>
       <a class="link" href="../">Về bản tin</a>
     </div>
     <div class="summary" id="summary"></div>
@@ -85,6 +94,7 @@
           <option value="title">Tên A-Z</option>
         </select>
       </div>
+      <button class="btn add-btn" type="button" id="add-movie">＋ Thêm phim đã xem</button>
       <div class="chips" id="filters">
         <button class="chip" data-f="review">Có review</button>
         <button class="chip" data-f="ten">Điểm 10</button>
@@ -159,10 +169,19 @@
     return ms.sort(by);
   }
 
+  function paintSummary() {
+    const avg = MOVIES.reduce((s, m) => s + m.score, 0) / (MOVIES.length || 1);
+    $("#summary").replaceChildren(
+      h("div", {}, h("b", {}, String(MOVIES.length)), h("small", {}, "phim đã xem")),
+      h("div", {}, h("b", {}, fmt(Math.round(avg * 10) / 10)), h("small", {}, "điểm trung bình")),
+      h("div", {}, h("b", {}, String(MOVIES.filter((m) => m.score >= 10).length)), h("small", {}, "phim điểm 10")));
+  }
+
   function paintGrid() {
+    paintSummary();
     const ms = list();
     $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv" + (m.review ? " has-rv" : ""), type: "button", onclick: () => open(m) },
-      poster(m.poster, m.title, [h("span", { class: "score " + tier(m.score) }, fmt(m.score)), m.review ? h("span", { class: "rv" }, "Có review") : null]),
+      poster(m.poster, m.title, [h("span", { class: "score " + tier(m.score) }, fmt(m.score)), m.review ? h("span", { class: "rv" }, "Có review") : null, m.local ? h("span", { class: "mine" }, "Mới thêm") : null]),
       h("div", { class: "cap" }, h("b", {}, m.title), h("small", {}, [m.year, m.director].filter(Boolean).join(" · ")))))
       : [h("p", { class: "muted" }, "Không có phim nào khớp.")]));
   }
@@ -178,7 +197,11 @@
       m.review ? h("div", { class: "review" }, m.review) : h("div", { class: "review empty" }, "Chưa viết review cho phim này."),
       h("div", { class: "dfoot" },
         src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
-        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng")));
+        h("div", { class: "acts" },
+          m.local ? h("button", { class: "mini", type: "button", onclick: () => editForm(m) }, "Sửa") : null,
+          m.local ? h("button", { class: "mini", type: "button", onclick: () => { if (confirmDel(m)) { delMine(m); $("#dlg").close(); } } }, "Xoá") : null,
+          h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng"))),
+      m.local ? h("div", { class: "review empty" }, "Phim này đang lưu trên trình duyệt của máy này.") : null);
     $("#dlg").showModal();
   }
   $("#dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
@@ -191,6 +214,79 @@
     const k = b.dataset.f; F.f.has(k) ? F.f.delete(k) : F.f.add(k);
     b.classList.toggle("active", F.f.has(k)); paintGrid();
   });
+
+  // ---------- Thêm phim đã xem (lưu trên máy này) ----------
+  const MKEY = "phim-added-v1";
+  let BASE = [];
+  const loadMine = () => { try { return JSON.parse(localStorage.getItem(MKEY)) || []; } catch (_) { return []; } };
+  let MINE = loadMine();
+  const saveMine = () => localStorage.setItem(MKEY, JSON.stringify(MINE));
+  const merge = () => { MOVIES = [...BASE, ...MINE.map((m) => ({ ...m, local: true }))]; };
+  const confirmDel = (m) => window.confirm("Xoá \"" + m.title + "\" khỏi danh sách?");
+  function delMine(m) { MINE = MINE.filter((x) => x.id !== m.id); saveMine(); merge(); paintGrid(); }
+
+  // Tìm poster không cần key: Wikipedia tiếng Anh, rồi tiếng Việt, rồi Kitsu (anime).
+  async function wikiPoster(lang, title, year) {
+    const word = lang === "vi" ? "phim" : "film";
+    const qs = new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", generator: "search",
+      gsrsearch: (title + " " + (year || "") + " " + word).trim(), gsrlimit: "5", prop: "pageimages|description", piprop: "thumbnail", pithumbsize: "500", pilicense: "any" });
+    const r = await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + qs);
+    const pages = (((await r.json()).query || {}).pages || []).sort((a, b) => a.index - b.index)
+      .filter((x) => x.thumbnail && /\b(film|movie|phim|anime)\b/i.test(x.description || ""));
+    const p = (year && pages.find((x) => (x.description || "").includes(String(year)))) || pages[0];
+    return p ? { poster: p.thumbnail.source, poster_page: "https://" + lang + ".wikipedia.org/wiki/" + encodeURIComponent(p.title.replace(/ /g, "_")) } : null;
+  }
+  async function kitsuPoster(title) {
+    const r = await fetch("https://kitsu.app/api/edge/anime?" + new URLSearchParams({ "filter[text]": title, "page[limit]": "3", "fields[anime]": "canonicalTitle,titles,posterImage" }));
+    const want = norm(title).replace(/[^a-z0-9]/g, "");
+    const a = ((await r.json()).data || []).find((x) => [x.attributes.canonicalTitle, ...Object.values(x.attributes.titles || {})]
+      .some((t) => { const n = norm(t).replace(/[^a-z0-9]/g, ""); return n && (n.includes(want) || want.includes(n)); }));
+    const img = a && a.attributes.posterImage;
+    return img ? { poster: img.large || img.original, poster_page: "https://kitsu.app/anime/" + a.id } : null;
+  }
+  async function findPoster(title, year) {
+    for (const f of [() => wikiPoster("en", title, year), () => wikiPoster("vi", title, year), () => kitsuPoster(title)]) {
+      try { const p = await f(); if (p && safe(p.poster)) return p; } catch (_) {}
+    }
+    return null;
+  }
+
+  function editForm(old) {
+    const v = old || {};
+    const inp = (id, label, attrs, cls) => h("label", { class: cls }, label, h("input", { id, value: v[id.slice(2)] ?? "", ...attrs }));
+    const form = h("form", { class: "mform" },
+      h("h3", {}, old ? "Sửa phim" : "Thêm phim đã xem"),
+      inp("m-title", "Tên phim *", { required: "", maxlength: "120", autocomplete: "off" }, "full"),
+      inp("m-score", "Điểm (0-10) *", { required: "", type: "number", min: "0", max: "10", step: "0.5", inputmode: "decimal" }),
+      inp("m-year", "Năm", { inputmode: "numeric", maxlength: "4", pattern: "[0-9]{4}" }),
+      inp("m-director", "Đạo diễn", { maxlength: "120" }, "full"),
+      h("label", { class: "full" }, "Review", h("textarea", { id: "m-review", maxlength: "5000" })),
+      h("div", { class: "muted full" }, "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim thêm ở đây lưu trên trình duyệt của máy này."),
+      h("div", { class: "acts full" },
+        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Huỷ"),
+        h("button", { class: "btn", type: "submit" }, old ? "Lưu" : "Thêm phim")));
+    form.querySelector("#m-review").value = v.review || "";
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const g = (id) => form.querySelector(id).value.trim();
+      const score = Math.min(10, Math.max(0, Math.round(parseFloat(g("#m-score").replace(",", ".")) * 2) / 2));
+      if (!g("#m-title") || Number.isNaN(score)) return;
+      const it = { id: old ? old.id : 1e12 + Date.now(), title: g("#m-title").slice(0, 120), score, year: g("#m-year").slice(0, 4),
+        director: g("#m-director").slice(0, 120), country: "", genre: "", review: g("#m-review").slice(0, 5000), t: old ? old.t : Date.now() };
+      const same = old && old.title === it.title && String(old.year || "") === it.year;
+      if (same && old.poster) { it.poster = old.poster; it.poster_page = old.poster_page; }
+      MINE = [...MINE.filter((x) => x.id !== it.id), it]; saveMine(); merge(); paintGrid();
+      $("#dlg").close();
+      if (!it.poster) findPoster(it.title, it.year).then((p) => {
+        const cur = MINE.find((x) => x.id === it.id); if (!cur || !p) return;
+        Object.assign(cur, p); saveMine(); merge(); paintGrid();
+      });
+    });
+    $("#dlg").replaceChildren(form);
+    if (!$("#dlg").open) $("#dlg").showModal();
+    form.querySelector("#m-title").focus();
+  }
+  $("#add-movie").addEventListener("click", () => editForm(null));
 
   // ---------- Muốn xem ----------
   const WKEY = "phim-wishlist-v1";
@@ -262,15 +358,11 @@
     fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()),
     fetch("wishlist.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ items: [] })),
   ]).then(([d, w]) => {
-    MOVIES = (d.movies || []).filter((m) => typeof m.score === "number");
+    BASE = (d.movies || []).filter((m) => typeof m.score === "number");
+    merge();
     SEED = w.items || [];
     $("#about-text").textContent = d.about || "";
     if (!d.about) $("#about").classList.add("hidden");
-    const avg = MOVIES.reduce((s, m) => s + m.score, 0) / (MOVIES.length || 1);
-    $("#summary").replaceChildren(
-      h("div", {}, h("b", {}, String(MOVIES.length)), h("small", {}, "phim đã xem")),
-      h("div", {}, h("b", {}, fmt(Math.round(avg * 10) / 10)), h("small", {}, "điểm trung bình")),
-      h("div", {}, h("b", {}, String(MOVIES.filter((m) => m.score >= 10).length)), h("small", {}, "phim điểm 10")));
     paintGrid(); paintWish();
   }).catch(() => { $("#grid").replaceChildren(h("p", { class: "muted" }, "Chưa tải được danh sách phim. Thử mở lại khi có mạng.")); paintWish(); });
   </script>
