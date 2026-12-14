@@ -30,14 +30,17 @@
   },
   {
    "id": 3,
-   "title": "Tôi nho nhỏ",
+   "title": "Big World",
    "year": "2024",
-   "director": "",
+   "director": "Yang Lina",
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "Big World (2024 film)",
-   "score": 8.0
+   "wiki": "zh:小小的我 (电影)",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/zh/a/ad/Big_World_poster.jpg",
+   "poster_page": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E5%B0%8F%E7%9A%84%E6%88%91_(%E7%94%B5%E5%BD%B1)",
+   "poster_manual": true
   },
   {
    "id": 4,
@@ -106,14 +109,17 @@
   },
   {
    "id": 9,
-   "title": "Người tình đại đế",
+   "title": "The Other Boleyn Girl",
    "year": "2008",
-   "director": "",
+   "director": "Justin Chadwick",
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "",
-   "score": 7.0
+   "wiki": "The Other Boleyn Girl (2008 film)",
+   "score": 7.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/7/75/Other_boleyn_girl_post.jpg",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Other_Boleyn_Girl_(2008_film)",
+   "poster_manual": true
   },
   {
    "id": 10,
@@ -267,7 +273,8 @@
    "genre": "",
    "review": "",
    "wiki": "Attack on Titan: The Last Attack",
-   "score": 10.0
+   "score": 10.0,
+   "poster_manual": true
   },
   {
    "id": 22,
@@ -310,14 +317,17 @@
   },
   {
    "id": 25,
-   "title": "Đại tiệc trăng máu",
-   "year": "2026",
-   "director": "",
+   "title": "Tiệc trăng máu",
+   "year": "2020",
+   "director": "Nguyễn Quang Dũng",
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "vi:Đại tiệc trăng máu",
-   "score": 8.5
+   "wiki": "vi:Tiệc trăng máu",
+   "score": 8.5,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/cc/Tiec_trang_mau_poster.jpg",
+   "poster_page": "https://vi.wikipedia.org/wiki/Ti%E1%BB%87c_tr%C4%83ng_m%C3%A1u",
+   "poster_manual": true
   },
   {
    "id": 26,
@@ -379,10 +389,11 @@
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "The House (2022 film)",
+   "wiki": "The House (TV special)",
    "score": 9.0,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/1/10/The_Coffee_Table_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/The_Coffee_Table"
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/3a/The_House_%282022_film%29.jpeg",
+   "poster_page": "https://en.wikipedia.org/wiki/The_House_(TV_special)",
+   "poster_manual": true
   },
   {
    "id": 31,
@@ -802,16 +813,17 @@
   },
   {
    "id": 63,
-   "title": "Prime Time",
+   "title": "Primetime",
    "year": "2026",
    "director": "Lance Oppenheim",
    "country": "Mỹ",
    "genre": "",
    "review": "",
-   "wiki": "",
+   "wiki": "Primetime (film)",
    "score": 7.5,
-   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5e/The_Runner_%282026_film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/The_Runner_%282026_film%29"
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/f2/Primetime_poster.jpeg",
+   "poster_page": "https://en.wikipedia.org/wiki/Primetime_(film)",
+   "poster_manual": true
   },
   {
    "id": 64,

@@ -102,7 +102,7 @@ def main():
     for path in FILES:
         data = json.load(open(path, encoding="utf-8"))
         items = data.get("movies") or data.get("items") or []
-        docs.append((path, data, [it for it in items if FORCE or not it.get("poster")]))
+        docs.append((path, data, [it for it in items if not it.get("poster_manual") and (FORCE or not it.get("poster"))]))
     todo = [it for _, _, items in docs for it in items]
     # 1) gom theo trường "wiki": vài lần gọi cho cả danh sách
     by_lang = {"en": [], "vi": [], "zh": [], "ja": []}
@@ -118,7 +118,7 @@ def main():
         if w:
             lang, title = (w[:2], w[3:]) if re.match(r"^(vi|zh|ja):", w) else ("en", w)
             hit = got.get(lang, {}).get(title)
-        if not hit:  # 2) phim chưa có bài/ảnh: tìm theo tên
+        if not hit and not w:  # 2) phim chưa có bài: tìm theo tên (có "wiki" rồi thì không đoán)
             global YEAR
             YEAR = int(it["year"]) if str(it.get("year", "")).isdigit() else 0
             q = f'{it["title"]} {it.get("year", "")}'.strip()
