@@ -165,20 +165,39 @@ async function enablePush() {
     if (!key) throw new Error("Chưa có VAPID_PUBLIC_KEY. Vào Cài đặt để tạo khoá.");
     if ((await Notification.requestPermission()) !== "granted") throw new Error("Bạn chưa cho phép thông báo.");
     const reg = await navigator.serviceWorker.ready;
-    const sub = (await reg.pushManager.getSubscription()) ||
-      (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlToUint8(key) }));
+    // Luôn tạo đăng ký mới: đăng ký cũ có thể đã hết hạn phía dịch vụ push (lỗi 410).
+    const old = await reg.pushManager.getSubscription();
+    if (old) await old.unsubscribe().catch(() => {});
+    const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64urlToUint8(key) });
     localStorage.setItem("push_sub", JSON.stringify(sub));
-    btn.textContent = "Đã bật. Xem mã đăng ký ở Cài đặt";
-    btn.disabled = true;
+    btn.textContent = "Đã bật. Chép mã mới ở Cài đặt vào GitHub";
   } catch (e) {
     alert(e.message);
   }
 }
 
+// Chỉ báo "Đã bật" khi trình duyệt còn giữ đúng đăng ký đã lưu; đăng ký hết hạn thì cho bật lại.
+async function checkPush() {
+  const btn = $("#btn-push");
+  try {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    const saved = localStorage.getItem("push_sub");
+    if (sub && saved && JSON.parse(saved).endpoint === sub.endpoint && Notification.permission === "granted") {
+      btn.textContent = "Đã bật. Không nhận được thì bấm để tạo mã mới";
+    } else {
+      if (saved) localStorage.removeItem("push_sub");
+      btn.textContent = saved ? "Bật lại thông báo 8h sáng" : "Bật thông báo 8h sáng";
+      btn.disabled = false;
+    }
+  } catch (e) { console.warn(e); }
+}
+
 async function init() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.warn);
   $("#btn-push").addEventListener("click", enablePush);
-  if (localStorage.getItem("push_sub")) { $("#btn-push").textContent = "Đã bật. Xem mã đăng ký ở Cài đặt"; $("#btn-push").disabled = true; }
+  checkPush();
   try {
     const r = await fetch("brief/today.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
