@@ -1,5 +1,6 @@
 {
   "used_quote_ids": [
+    1,
     2,
     3,
     4,
@@ -35,7 +36,6 @@
     49
   ],
   "recent_jokes": [
-    "Thằng bạn rank Đồng bảo: 'Tao chỉ không muốn leo thôi.' Ừ, thang máy cũng không muốn chở mày.",
     "Lập trình viên đi chợ. Vợ dặn: 'Mua 1 ổ bánh mì, nếu có trứng thì mua 6 quả.' Anh ta về với 6 ổ bánh mì. Vì có trứng.",
     "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
     "Pin điện thoại 100% buổi sáng, 5% lúc họp quan trọng. Đó là định luật bảo toàn xui xẻo.",
@@ -64,7 +64,8 @@
     "Làm content giống hệt chạy bo PUBG, bình yên cày cuốc cả buổi, chỉ đến vòng cuối mới nhận ra mình quên... loot đồ sống ảo.",
     "Làm content sáng tạo khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... cài app chống nắng.",
     "Làm content khác gì đánh rank đâu, cắm mắt sáng tạo cả buổi xong bị thuật toán ban phát cho... cục tạ.",
-    "Làm content khác gì chơi game nhập vai đâu, cày cuốc cả ngày để rồi nhận ra nhân vật chính chưa nạp... năng lượng cơm tấm."
+    "Làm content khác gì chơi game nhập vai đâu, cày cuốc cả ngày để rồi nhận ra nhân vật chính chưa nạp... năng lượng cơm tấm.",
+    "Làm content khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... chọn tướng."
   ],
   "history": [
     {
@@ -100,6 +101,13 @@
       "id": 32,
       "text": "Hai đứa mình họp team: một đứa ngủ gật, một đứa ngủ gật hơn.",
       "image": "img/quote-32.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-14",
+      "id": 1,
+      "text": "Hôm nay mình quyết tâm dậy sớm. Dậy rồi đó, nhưng mà là dậy trong mơ.",
+      "image": "img/quote-01.png",
       "desc": null
     }
   ]
