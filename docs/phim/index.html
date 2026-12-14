@@ -58,6 +58,9 @@
     .addform .full { grid-column: 1 / -1; }
     .mine { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 99px; background: #fff; color: #3a2e2a; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
     .add-btn { justify-self: start; }
+    .addrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+    .sync { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; cursor: pointer; }
+    .sync-msg { font-size: 13px; }
     .mform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; }
     .mform h3 { grid-column: 1 / -1; margin: 0; }
     .mform label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
@@ -94,7 +97,11 @@
           <option value="title">Tên A-Z</option>
         </select>
       </div>
-      <button class="btn add-btn" type="button" id="add-movie">＋ Thêm phim đã xem</button>
+      <div class="addrow">
+        <button class="btn add-btn" type="button" id="add-movie">＋ Thêm phim đã xem</button>
+        <button class="sync" type="button" id="sync-btn">Lưu cho mọi máy</button>
+        <span class="muted sync-msg" id="sync-msg" role="status"></span>
+      </div>
       <div class="chips" id="filters">
         <button class="chip" data-f="review">Có review</button>
         <button class="chip" data-f="ten">Điểm 10</button>
@@ -198,8 +205,8 @@
       h("div", { class: "dfoot" },
         src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
         h("div", { class: "acts" },
-          m.local ? h("button", { class: "mini", type: "button", onclick: () => editForm(m) }, "Sửa") : null,
-          m.local ? h("button", { class: "mini", type: "button", onclick: () => { if (confirmDel(m)) { delMine(m); $("#dlg").close(); } } }, "Xoá") : null,
+          canEdit(m) ? h("button", { class: "mini", type: "button", onclick: () => editForm(m) }, "Sửa") : null,
+          canEdit(m) ? h("button", { class: "mini", type: "button", onclick: () => { if (confirmDel(m)) { $("#dlg").close(); delMovie(m); } } }, "Xoá") : null,
           h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng"))),
       m.local ? h("div", { class: "review empty" }, "Phim này đang lưu trên trình duyệt của máy này.") : null);
     $("#dlg").showModal();
@@ -215,15 +222,57 @@
     b.classList.toggle("active", F.f.has(k)); paintGrid();
   });
 
-  // ---------- Thêm phim đã xem (lưu trên máy này) ----------
-  const MKEY = "phim-added-v1";
+  // ---------- Thêm phim đã xem ----------
+  // Máy có khoá GitHub: ghi thẳng vào docs/phim/movies.json trong repo, máy nào mở cũng thấy.
+  // Máy chưa có khoá: lưu trên trình duyệt của máy này.
+  const MKEY = "phim-added-v1", TKEY = "phim-gh-token";
+  const GH = "https://api.github.com/repos/spidshadow/nguaml", FILE = "docs/phim/movies.json";
   let BASE = [];
   const loadMine = () => { try { return JSON.parse(localStorage.getItem(MKEY)) || []; } catch (_) { return []; } };
   let MINE = loadMine();
   const saveMine = () => localStorage.setItem(MKEY, JSON.stringify(MINE));
   const merge = () => { MOVIES = [...BASE, ...MINE.map((m) => ({ ...m, local: true }))]; };
+  const useDoc = (d) => { BASE = (d.movies || []).filter((m) => typeof m.score === "number"); };
+  const token = () => localStorage.getItem(TKEY) || "";
+  const canEdit = (m) => m.local || (m.app && !!token());
   const confirmDel = (m) => window.confirm("Xoá \"" + m.title + "\" khỏi danh sách?");
+
+  const gh = (path, opt = {}, tk = token()) => fetch(GH + path, { ...opt, cache: "no-store",
+    headers: { Authorization: "Bearer " + tk, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opt.headers || {}) } });
+  const b64dec = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+  const b64enc = (s) => { const b = new TextEncoder().encode(s); let x = ""; for (let i = 0; i < b.length; i += 0x8000) x += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(x); };
+  async function ghRead() {
+    const r = await gh("/contents/" + FILE + "?ref=main");
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    return { sha: j.sha, doc: JSON.parse(b64dec(j.content)) };
+  }
+  // change(doc) sửa doc tại chỗ và trả về lời ghi chú cho commit. Đụng độ (409) thì đọc lại và thử lại.
+  async function ghWrite(change) {
+    for (let i = 0; i < 3; i++) {
+      const { sha, doc } = await ghRead();
+      const message = change(doc);
+      const r = await gh("/contents/" + FILE, { method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, sha, branch: "main", content: b64enc(JSON.stringify(doc, null, 1) + "\n") }) });
+      if (r.ok) return doc;
+      if (r.status !== 409) throw new Error(String(r.status));
+    }
+    throw new Error("409");
+  }
+  const ghErr = (e) => ({ "401": "Khoá không đúng hoặc đã hết hạn.", "403": "Khoá chưa có quyền ghi (Contents: Read and write) vào repo nguaml.",
+    "404": "Khoá chưa được cấp quyền vào repo nguaml.", "409": "Trang vừa được sửa cùng lúc, thử lại sau ít giây." }[e.message] || "Không kết nối được GitHub, thử lại sau.");
+
+  function flash(msg) { $("#sync-msg").textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => ($("#sync-msg").textContent = ""), 8000); }
+  function paintSync() { $("#sync-btn").textContent = token() ? "Lưu cho mọi máy: đang bật" : "Lưu cho mọi máy: chưa bật"; }
+
   function delMine(m) { MINE = MINE.filter((x) => x.id !== m.id); saveMine(); merge(); paintGrid(); }
+  async function delMovie(m) {
+    if (m.local) return delMine(m);
+    try {
+      useDoc(await ghWrite((d) => { d.movies = (d.movies || []).filter((x) => !(x.app && x.id === m.id)); return "Điện ảnh phiêu lưu ký: xoá " + m.title; }));
+      merge(); paintGrid(); flash("Đã xoá \"" + m.title + "\" khỏi trang chung.");
+    } catch (e) { flash("Chưa xoá được. " + ghErr(e)); }
+  }
 
   // Tìm poster không cần key: Wikipedia tiếng Anh, rồi tiếng Việt, rồi Kitsu (anime).
   async function wikiPoster(lang, title, year) {
@@ -253,7 +302,11 @@
 
   function editForm(old) {
     const v = old || {};
+    const cloud = !!token();
     const inp = (id, label, attrs, cls) => h("label", { class: cls }, label, h("input", { id, value: v[id.slice(2)] ?? "", ...attrs }));
+    const note = h("div", { class: "muted full" }, cloud ? "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim sẽ lưu lên trang chung, máy khác thấy sau khoảng 1 phút."
+      : "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim thêm ở đây lưu trên trình duyệt của máy này.");
+    const submit = h("button", { class: "btn", type: "submit" }, old ? "Lưu" : "Thêm phim");
     const form = h("form", { class: "mform" },
       h("h3", {}, old ? "Sửa phim" : "Thêm phim đã xem"),
       inp("m-title", "Tên phim *", { required: "", maxlength: "120", autocomplete: "off" }, "full"),
@@ -261,32 +314,97 @@
       inp("m-year", "Năm", { inputmode: "numeric", maxlength: "4", pattern: "[0-9]{4}" }),
       inp("m-director", "Đạo diễn", { maxlength: "120" }, "full"),
       h("label", { class: "full" }, "Review", h("textarea", { id: "m-review", maxlength: "5000" })),
-      h("div", { class: "muted full" }, "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim thêm ở đây lưu trên trình duyệt của máy này."),
+      note,
       h("div", { class: "acts full" },
-        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Huỷ"),
-        h("button", { class: "btn", type: "submit" }, old ? "Lưu" : "Thêm phim")));
+        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Huỷ"), submit));
     form.querySelector("#m-review").value = v.review || "";
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const g = (id) => form.querySelector(id).value.trim();
       const score = Math.min(10, Math.max(0, Math.round(parseFloat(g("#m-score").replace(",", ".")) * 2) / 2));
       if (!g("#m-title") || Number.isNaN(score)) return;
-      const it = { id: old ? old.id : 1e12 + Date.now(), title: g("#m-title").slice(0, 120), score, year: g("#m-year").slice(0, 4),
-        director: g("#m-director").slice(0, 120), country: "", genre: "", review: g("#m-review").slice(0, 5000), t: old ? old.t : Date.now() };
+      const it = { title: g("#m-title").slice(0, 120), year: g("#m-year").slice(0, 4), director: g("#m-director").slice(0, 120),
+        country: (old && old.country) || "", genre: (old && old.genre) || "", review: g("#m-review").slice(0, 5000), score };
       const same = old && old.title === it.title && String(old.year || "") === it.year;
       if (same && old.poster) { it.poster = old.poster; it.poster_page = old.poster_page; }
-      MINE = [...MINE.filter((x) => x.id !== it.id), it]; saveMine(); merge(); paintGrid();
-      $("#dlg").close();
-      if (!it.poster) findPoster(it.title, it.year).then((p) => {
-        const cur = MINE.find((x) => x.id === it.id); if (!cur || !p) return;
-        Object.assign(cur, p); saveMine(); merge(); paintGrid();
-      });
+
+      if (!cloud) {
+        it.id = old ? old.id : 1e12 + Date.now(); it.t = old ? old.t : Date.now();
+        MINE = [...MINE.filter((x) => x.id !== it.id), it]; saveMine(); merge(); paintGrid();
+        $("#dlg").close();
+        if (!it.poster) findPoster(it.title, it.year).then((p) => {
+          const cur = MINE.find((x) => x.id === it.id); if (!cur || !p) return;
+          Object.assign(cur, p); saveMine(); merge(); paintGrid();
+        });
+        return;
+      }
+
+      submit.disabled = true; submit.textContent = "Đang lưu...";
+      if (!it.poster) { const p = await findPoster(it.title, it.year); if (p) Object.assign(it, p); }
+      try {
+        const doc = await ghWrite((d) => {
+          const ms = d.movies || (d.movies = []);
+          const i = old && old.app ? ms.findIndex((x) => x.app && x.id === old.id) : -1;
+          if (i >= 0) { ms[i] = { ...ms[i], ...it }; return "Điện ảnh phiêu lưu ký: sửa " + it.title; }
+          ms.push({ id: Math.max(0, ...ms.map((x) => +x.id || 0)) + 1, ...it, app: true });
+          return "Điện ảnh phiêu lưu ký: thêm " + it.title;
+        });
+        if (old && old.local) { MINE = MINE.filter((x) => x.id !== old.id); saveMine(); }
+        useDoc(doc); merge(); paintGrid(); $("#dlg").close();
+        flash("Đã lưu \"" + it.title + "\" lên trang chung.");
+      } catch (err) {
+        submit.disabled = false; submit.textContent = old ? "Lưu" : "Thêm phim";
+        note.textContent = "Chưa lưu được lên trang chung. " + ghErr(err);
+      }
     });
     $("#dlg").replaceChildren(form);
     if (!$("#dlg").open) $("#dlg").showModal();
     form.querySelector("#m-title").focus();
   }
   $("#add-movie").addEventListener("click", () => editForm(null));
+
+  // Cài khoá GitHub cho máy này. Khoá chỉ nằm trong trình duyệt và chỉ gửi tới api.github.com.
+  function syncForm() {
+    const has = !!token();
+    const field = h("input", { id: "gh-token", type: "password", autocomplete: "off", spellcheck: "false", placeholder: "github_pat_..." });
+    const note = h("div", { class: "muted full" }, has
+      ? "Máy này đã có khoá. Phim bạn thêm, sửa hoặc xoá sẽ lưu thẳng lên trang, máy nào mở cũng thấy."
+      : "Dán khoá GitHub của bạn vào đây một lần. Khoá chỉ lưu trên trình duyệt máy này và chỉ dùng để ghi danh sách phim.");
+    const pushLocal = async (btn) => {
+      btn.disabled = true;
+      try {
+        const items = MINE.map(({ id, t, ...m }) => m);
+        useDoc(await ghWrite((d) => { const ms = d.movies || (d.movies = []); let n = Math.max(0, ...ms.map((x) => +x.id || 0));
+          for (const m of items) ms.push({ id: ++n, ...m, app: true }); return "Điện ảnh phiêu lưu ký: thêm " + items.length + " phim từ máy"; }));
+        MINE = []; saveMine(); merge(); paintGrid(); $("#dlg").close(); flash("Đã đưa " + items.length + " phim lên trang chung.");
+      } catch (e) { btn.disabled = false; note.textContent = ghErr(e); }
+    };
+    const form = h("form", { class: "mform" },
+      h("h3", {}, "Lưu cho mọi máy"), note,
+      has ? null : h("label", { class: "full" }, "Khoá GitHub", field),
+      h("div", { class: "acts full" },
+        has ? h("button", { class: "mini", type: "button", onclick: () => { localStorage.removeItem(TKEY); paintSync(); merge(); paintGrid(); $("#dlg").close(); } }, "Gỡ khoá khỏi máy này") : null,
+        has && MINE.length ? h("button", { class: "mini", type: "button", onclick: (e) => pushLocal(e.currentTarget) }, "Đưa " + MINE.length + " phim trên máy lên") : null,
+        h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng"),
+        has ? null : h("button", { class: "btn", type: "submit" }, "Lưu khoá")));
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const tk = field.value.trim();
+      if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(tk)) { note.textContent = "Khoá phải bắt đầu bằng github_pat_ hoặc ghp_."; return; }
+      note.textContent = "Đang kiểm tra khoá...";
+      try {
+        const r = await gh("", {}, tk);
+        if (!r.ok) throw new Error(String(r.status));
+        localStorage.setItem(TKEY, tk); paintSync();
+        try { useDoc((await ghRead()).doc); } catch (_) {}
+        merge(); paintGrid(); syncForm(); flash("Đã bật lưu cho mọi máy.");
+      } catch (err) { note.textContent = ghErr(err); }
+    });
+    $("#dlg").replaceChildren(form);
+    if (!$("#dlg").open) $("#dlg").showModal();
+  }
+  $("#sync-btn").addEventListener("click", syncForm);
+  paintSync();
 
   // ---------- Muốn xem ----------
   const WKEY = "phim-wishlist-v1";
@@ -355,10 +473,11 @@
 
   // ---------- Load ----------
   Promise.all([
-    fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()),
+    (token() ? ghRead().then((x) => x.doc) : Promise.reject(new Error("no token")))
+      .catch(() => fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json())),
     fetch("wishlist.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ items: [] })),
   ]).then(([d, w]) => {
-    BASE = (d.movies || []).filter((m) => typeof m.score === "number");
+    useDoc(d);
     merge();
     SEED = w.items || [];
     $("#about-text").textContent = d.about || "";
