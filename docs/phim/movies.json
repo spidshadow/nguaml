@@ -274,7 +274,9 @@
    "review": "",
    "wiki": "Attack on Titan: The Last Attack",
    "score": 10.0,
-   "poster_manual": true
+   "poster_manual": true,
+   "poster": "https://media.kitsu.app/anime/49129/poster_image/large-ef4e163fb7b6d793fcfb309419716686.jpeg",
+   "poster_page": "https://kitsu.app/anime/49129"
   },
   {
    "id": 22,
@@ -317,16 +319,16 @@
   },
   {
    "id": 25,
-   "title": "Tiệc trăng máu",
-   "year": "2020",
-   "director": "Nguyễn Quang Dũng",
+   "title": "Đại tiệc trăng máu 8",
+   "year": "2026",
+   "director": "Phan Gia Nhật Linh",
    "country": "",
    "genre": "",
    "review": "",
-   "wiki": "vi:Tiệc trăng máu",
+   "wiki": "vi:Đại tiệc trăng máu 8",
    "score": 8.5,
-   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/cc/Tiec_trang_mau_poster.jpg",
-   "poster_page": "https://vi.wikipedia.org/wiki/Ti%E1%BB%87c_tr%C4%83ng_m%C3%A1u",
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/2/29/Dttm8.jpg",
+   "poster_page": "https://vi.wikipedia.org/wiki/%C4%90%E1%BA%A1i_ti%E1%BB%87c_tr%C4%83ng_m%C3%A1u_8",
    "poster_manual": true
   },
   {

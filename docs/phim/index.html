@@ -149,7 +149,7 @@
       (!q || norm(m.title + " " + m.director + " " + m.country).includes(q)) &&
       (!F.f.has("review") || m.review) &&
       (!F.f.has("ten") || m.score >= 10) &&
-      (!F.f.has("vn") || /việt nam/i.test(m.country) || ["Trấn Thành", "Leon Lê", "Phạm Ngọc Lân", "Nguyễn Quang Dũng", "Dương Diệu Linh", "Nguyễn Phan Quang Bình", "Hà Lệ Diễm"].includes(m.director)));
+      (!F.f.has("vn") || /việt nam/i.test(m.country) || ["Trấn Thành", "Leon Lê", "Phạm Ngọc Lân", "Nguyễn Quang Dũng", "Dương Diệu Linh", "Nguyễn Phan Quang Bình", "Hà Lệ Diễm", "Phan Gia Nhật Linh"].includes(m.director)));
     const by = {
       recent: (a, b) => b.id - a.id,
       score: (a, b) => b.score - a.score || b.id - a.id,
@@ -177,7 +177,7 @@
           h("div", { class: "bigscore" }, fmt(m.score), h("small", {}, " /10")))),
       m.review ? h("div", { class: "review" }, m.review) : h("div", { class: "review empty" }, "Chưa viết review cho phim này."),
       h("div", { class: "dfoot" },
-        src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: Wikipedia") : h("span"),
+        src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
         h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng")));
     $("#dlg").showModal();
   }
