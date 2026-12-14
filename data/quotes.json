@@ -429,5 +429,46 @@
     "text": "Mini xin làm staff. Việc đầu tiên mini nhận là giữ bàn, việc thứ hai là ngủ trên bàn.",
     "action": "nằm ngủ trên một chiếc bàn gấp ở khu vực sự kiện, đeo dây thẻ staff không chữ, bên cạnh là hộp đạo cụ",
     "mini": true
+  },
+  {
+    "id": 76,
+    "text": "Mini ôm cúp lớn hơn cả mini. Nhìn từ xa chỉ thấy cúp đi, còn mini đi phía sau.",
+    "action": "ôm một chiếc cúp vô địch vàng rất lớn bằng hai chân trước, chiếc cúp che gần hết thân nó, mặt tự hào ló ra bên cạnh cúp, bắn pháo giấy nhỏ xung quanh",
+    "mini": true
+  },
+  {
+    "id": 77,
+    "text": "Mình thắng ván một, thua ván hai, ván ba chưa chơi đã tắt máy đi ngủ. Rank đứng yên, giấc ngủ lên hạng.",
+    "action": "ngủ ngon lành trên ghế gaming, headset trượt xuống cổ, màn hình phía sau hiện biểu tượng hạng bậc sáng màu, bong bóng nước mũi"
+  },
+  {
+    "id": 79,
+    "text": "Họp SM ở quán cà phê: hai người nói chuyện, hai đứa mình giữ ví. Cuối buổi ví nhẹ đi, laptop nóng lên.",
+    "action": "ngồi trên một bàn quán cà phê cạnh chiếc laptop mở, hai ly cà phê đá và cuốn sổ kế hoạch, Ngựa ml mini canh một cái ví mỏng, Ngựa ml nhìn laptop với vẻ nể phục, không có người trong cảnh",
+    "mini": true
+  },
+  {
+    "id": 82,
+    "text": "Hậu trường event có dây điện, thùng đồ, hai đứa và một cái deadline. Ba thứ đầu còn dễ thở hơn thứ cuối.",
+    "action": "đứng giữa khu hậu trường lộn xộn với dây điện và thùng đồ, cả hai đeo dây thẻ staff không chữ, mặt hốt hoảng nhìn đồng hồ treo tường",
+    "mini": true
+  },
+  {
+    "id": 83,
+    "text": "Chụp content ở sân khấu: mình đặt điện thoại lên chân máy, mini giữ tư thế. Ảnh đẹp nhất là lúc mini ngủ gục.",
+    "action": "đứng trên sân khấu nhỏ với đèn rọi, trước mặt là điện thoại gắn trên chân máy, Ngựa ml đứng dõng dạc còn Ngựa ml mini đang gục đầu ngủ",
+    "mini": true
+  },
+  {
+    "id": 84,
+    "text": "Event kết thúc, đèn tắt dần. Hai đứa nằm giữa sân khấu và nói đúng một câu: về thôi.",
+    "action": "nằm dang tay chân giữa sân khấu trống, đèn tắt dần chỉ còn một vệt sáng, cả hai thở dài mắt nhìn trần",
+    "mini": true
+  },
+  {
+    "id": 89,
+    "text": "Mini và mèo Tún cùng ngủ trưa. Không biết ai nhường ai, chỉ biết cả hai đều ngáy.",
+    "action": "nằm ngủ cuộn tròn cạnh con mèo Tún trên một tấm đệm nhỏ, cả hai cùng thổi bong bóng nước mũi",
+    "mini": true
   }
 ]
