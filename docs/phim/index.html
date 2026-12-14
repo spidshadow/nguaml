@@ -369,7 +369,7 @@
     const field = h("input", { id: "gh-token", type: "password", autocomplete: "off", spellcheck: "false", placeholder: "github_pat_..." });
     const note = h("div", { class: "muted full" }, has
       ? "Máy này đã có khoá. Phim bạn thêm, sửa hoặc xoá sẽ lưu thẳng lên trang, máy nào mở cũng thấy."
-      : "Dán khoá GitHub của bạn vào đây một lần. Khoá chỉ lưu trên trình duyệt máy này và chỉ dùng để ghi danh sách phim.");
+      : "Dán khoá GitHub của bạn vào đây một lần. Khoá chỉ lưu trên trình duyệt máy này, dùng để ghi danh sách phim và đồng bộ tiến độ Tủ truyện.");
     const pushLocal = async (btn) => {
       btn.disabled = true;
       try {
