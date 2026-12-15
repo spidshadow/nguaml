@@ -33,10 +33,10 @@
     42,
     44,
     47,
-    49
+    49,
+    69
   ],
   "recent_jokes": [
-    "Lập trình viên đi chợ. Vợ dặn: 'Mua 1 ổ bánh mì, nếu có trứng thì mua 6 quả.' Anh ta về với 6 ổ bánh mì. Vì có trứng.",
     "Tại sao jungler luôn đi muộn? Vì họ đang bận gank... cái giường.",
     "Pin điện thoại 100% buổi sáng, 5% lúc họp quan trọng. Đó là định luật bảo toàn xui xẻo.",
     "Support nói: 'Mình không carry đâu.' Rồi cả team ôm nhau khóc vì thua tiếp.",
@@ -65,7 +65,8 @@
     "Làm content sáng tạo khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... cài app chống nắng.",
     "Làm content khác gì đánh rank đâu, cắm mắt sáng tạo cả buổi xong bị thuật toán ban phát cho... cục tạ.",
     "Làm content khác gì chơi game nhập vai đâu, cày cuốc cả ngày để rồi nhận ra nhân vật chính chưa nạp... năng lượng cơm tấm.",
-    "Làm content khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... chọn tướng."
+    "Làm content khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... chọn tướng.",
+    "Làm content khác gì chơi game chiến thuật đâu, setup máy quay hoành tráng xong mới phát hiện ra... mình quên bấm nút ghi hình."
   ],
   "history": [
     {
@@ -108,6 +109,13 @@
       "id": 1,
       "text": "Hôm nay mình quyết tâm dậy sớm. Dậy rồi đó, nhưng mà là dậy trong mơ.",
       "image": "img/quote-01.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-15",
+      "id": 69,
+      "text": "Phim trường có đèn, có máy quay, có hai đứa đứng giữa mà không biết mình đang làm gì.",
+      "image": "img/quote-69.png",
       "desc": null
     }
   ]
