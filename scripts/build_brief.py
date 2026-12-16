@@ -482,6 +482,10 @@ def main():
             "tasks": [{"title": "(Mẫu) Lên checklist preheat", "due": now.strftime("%d/%m"), "source": "Google Sheet"}],
             "errors": [],
         }
+        try:  # chạy thử vẫn kiểm tra link lịch Google (chỉ ghi số sự kiện ra log, không ghi tên)
+            private_sources.ics_events(now)
+        except Exception as e:  # noqa: BLE001
+            log(f"Lịch Google (chạy thử): {type(e).__name__}")
     else:
         private = private_sources.collect(cfg.get("private", {}), now)
     (ROOT / ".private").mkdir(exist_ok=True)

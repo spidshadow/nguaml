@@ -3,3 +3,5 @@ pywebpush>=2.0
 defusedxml>=0.7
 Pillow>=10.0
 googlenewsdecoder>=0.2
+icalendar>=6.0
+recurring-ical-events>=3.3

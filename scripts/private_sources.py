@@ -3,6 +3,7 @@
 Mỗi nguồn chạy độc lập, lỗi một nguồn không làm hỏng cả bản tin.
 Chỉ dùng quyền ĐỌC (readonly). Secret cần có (tuỳ nguồn bạn bật):
   Google : GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN
+  Lịch Google (cách dễ nhất): GCAL_ICS_PERSONAL, GCAL_ICS_WORK = 'Địa chỉ bí mật ở định dạng iCal'
   Outlook: MS_CLIENT_ID, MS_REFRESH_TOKEN, (MS_TENANT mặc định 'common', MS_CLIENT_SECRET nếu app là confidential)
 """
 import os
@@ -236,6 +237,68 @@ def personal_events(now, days_ahead=2):
     return out
 
 
+# ---------- Google Calendar qua "Địa chỉ bí mật ở định dạng iCal" (không cần OAuth) ----------
+ICS_SECRETS = (("GCAL_ICS_PERSONAL", "Lịch cá nhân"), ("GCAL_ICS_WORK", "Lịch công việc"))
+
+
+def ics_events(now, days_ahead=1):
+    """Đọc lịch từ link .ics bí mật (secret GCAL_ICS_PERSONAL, GCAL_ICS_WORK; mỗi secret có thể nhiều link,
+    mỗi dòng một link). Trả về sự kiện hôm nay và ngày mai (giờ VN), đã gộp trùng giữa các lịch.
+    Trả về (events, errors). Không in tên sự kiện ra log vì log Actions của repo công khai ai cũng xem được."""
+    import icalendar
+    import recurring_ical_events
+
+    tz = now.tzinfo
+    start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    end = start + timedelta(days=days_ahead + 1)
+    out, errors, seen = [], [], set()
+    for env, label in ICS_SECRETS:
+        urls = [u.strip() for u in os.environ.get(env, "").split() if u.strip()]
+        for i, url in enumerate(urls, 1):
+            name = f"{env}#{i}"
+            if not url.startswith("https://") or "/ical/" not in url:
+                _log(f"{name}: không phải link iCal của Google Calendar, bỏ qua")
+                errors.append(name)
+                continue
+            try:
+                r = requests.get(url, timeout=TIMEOUT)
+                r.raise_for_status()
+                if not r.content.lstrip().startswith(b"BEGIN:VCALENDAR"):
+                    raise ValueError("link không trả về lịch (có thể admin chặn hoặc link đã bị đặt lại)")
+                cal = icalendar.Calendar.from_ical(r.content)
+                n = 0
+                for ev in recurring_ical_events.of(cal).between(start, end):
+                    if str(ev.get("STATUS", "")).upper() == "CANCELLED":
+                        continue
+                    title = str(ev.get("SUMMARY", "") or "(không tiêu đề)").strip()
+                    dt = ev.decoded("DTSTART")
+                    if isinstance(dt, datetime):
+                        if dt.tzinfo is None:
+                            dt = dt.replace(tzinfo=tz)
+                        dt = dt.astimezone(tz)
+                        d, hhmm = dt.date(), dt.strftime("%H:%M")
+                    else:  # sự kiện cả ngày; nhiều ngày thì hiện ở ngày đầu nằm trong khung
+                        d, hhmm = max(dt, start.date()), "Cả ngày"
+                    delta = (d - start.date()).days
+                    if delta < 0 or delta > days_ahead:
+                        continue
+                    key = (d, hhmm, title.lower())
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    sort = hhmm if delta == 0 else "~" + d.isoformat() + hhmm
+                    shown = hhmm if delta == 0 else f"Mai {hhmm}"
+                    place = str(ev.get("LOCATION", "") or "").strip()
+                    out.append({"time": shown, "title": title, "source": label, "place": place[:120],
+                                "url": "", "sort": sort})
+                    n += 1
+                _log(f"{name}: đọc được lịch, {n} sự kiện hôm nay và mai")
+            except Exception as e:  # noqa: BLE001
+                _log(f"{name}: lỗi {type(e).__name__}: {str(e)[:120]}")
+                errors.append(name)
+    return out, errors
+
+
 # ---------- Tổng hợp ----------
 def collect(cfg, now):
     """cfg = config['private'], now = datetime có timezone. Trả về dict meetings/emails/tasks."""
@@ -278,6 +341,14 @@ def collect(cfg, now):
     if mtok:
         run("outlook_calendar", lambda: outlook_calendar(mtok, day_start, day_end, limit), "meetings")
         run("outlook_mail", lambda: outlook_mail(mtok, limit), "emails")
+
+    try:
+        evs, errs = ics_events(now)
+        result["meetings"].extend(evs)
+        result["errors"].extend(errs)
+    except Exception as e:  # noqa: BLE001
+        _log(f"ics_events: lỗi {type(e).__name__}: {e}")
+        result["errors"].append("ics_events")
 
     try:
         result["meetings"].extend(personal_events(now))
