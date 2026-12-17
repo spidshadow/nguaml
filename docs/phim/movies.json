@@ -919,6 +919,34 @@
    "poster_page": "https://en.wikipedia.org/wiki/12_Angry_Men"
   },
   {
+   "id": 71,
+   "title": "Arrival",
+   "year": "2016",
+   "director": "",
+   "country": "",
+   "genre": "",
+   "review": "",
+   "wiki": "Arrival (film)",
+   "score": 8.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Arrival_%28film%29",
+   "poster_manual": true
+  },
+  {
+   "id": 72,
+   "title": "Bi đừng sợ",
+   "year": "2010",
+   "director": "",
+   "country": "",
+   "genre": "",
+   "review": "",
+   "wiki": "Bi, Don't Be Afraid!",
+   "score": 6.0,
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/d/dd/Bi_%C4%91%E1%BB%ABng_s%E1%BB%A3_poster.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Bi%2C_%C4%91%E1%BB%ABng_s%E1%BB%A3%21",
+   "poster_manual": true
+  },
+  {
    "id": 73,
    "title": "Look Back",
    "year": "2026",

@@ -1,22 +1,6 @@
 {
  "items": [
   {
-   "title": "Arrival",
-   "year": "",
-   "wiki": "Arrival (film)",
-   "note": "Có trong sheet, chưa chấm điểm",
-   "poster": "https://upload.wikimedia.org/wikipedia/en/d/df/Arrival%2C_Movie_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://en.wikipedia.org/wiki/Arrival_%28film%29"
-  },
-  {
-   "title": "Bi đừng sợ",
-   "year": "",
-   "wiki": "Bi, Don't Be Afraid!",
-   "note": "Có trong sheet, chưa chấm điểm",
-   "poster": "https://upload.wikimedia.org/wikipedia/vi/d/dd/Bi_%C4%91%E1%BB%ABng_s%E1%BB%A3_poster.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-   "poster_page": "https://vi.wikipedia.org/wiki/Bi%2C_%C4%91%E1%BB%ABng_s%E1%BB%A3%21"
-  },
-  {
    "title": "It's Such a Beautiful Day",
    "year": "2012",
    "wiki": "It's Such a Beautiful Day (film)",

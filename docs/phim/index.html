@@ -67,7 +67,9 @@
     .mform .full { grid-column: 1 / -1; }
     .mform input, .mform textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; }
     .mform textarea { min-height: 110px; resize: vertical; }
-    .mform .acts { display: flex; justify-content: flex-end; gap: 8px; }
+    .mform .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .mform .steps { margin: 0; padding-left: 20px; font-size: 14px; display: grid; gap: 6px; }
+    .mform textarea[readonly] { min-height: 80px; font-family: ui-monospace, monospace; font-size: 12px; }
     .hidden { display: none !important; }
     @media (max-width: 420px) { .dl { grid-template-columns: 96px 1fr; } .mgrid { grid-template-columns: repeat(2, 1fr); } }
   </style>
@@ -206,7 +208,7 @@
         src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
         h("div", { class: "acts" },
           canEdit(m) ? h("button", { class: "mini", type: "button", onclick: () => editForm(m) }, "Sửa") : null,
-          canEdit(m) ? h("button", { class: "mini", type: "button", onclick: () => { if (confirmDel(m)) { $("#dlg").close(); delMovie(m); } } }, "Xoá") : null,
+          canDel(m) ? h("button", { class: "mini", type: "button", onclick: () => { if (confirmDel(m)) { $("#dlg").close(); delMovie(m); } } }, "Xoá") : null,
           h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng"))),
       m.local ? h("div", { class: "review empty" }, "Phim này đang lưu trên trình duyệt của máy này.") : null);
     $("#dlg").showModal();
@@ -234,7 +236,8 @@
   const merge = () => { MOVIES = [...BASE, ...MINE.map((m) => ({ ...m, local: true }))]; };
   const useDoc = (d) => { BASE = (d.movies || []).filter((m) => typeof m.score === "number"); };
   const token = () => localStorage.getItem(TKEY) || "";
-  const canEdit = (m) => m.local || (m.app && !!token());
+  const canEdit = (m) => m.local || (m.sheet && !!sheetId()) || (m.app && !m.sheet && !!token());
+  const canDel = (m) => m.local || (m.app && !m.sheet && !!token());
   const confirmDel = (m) => window.confirm("Xoá \"" + m.title + "\" khỏi danh sách?");
 
   const gh = (path, opt = {}, tk = token()) => fetch(GH + path, { ...opt, cache: "no-store",
@@ -263,7 +266,113 @@
     "404": "Khoá chưa được cấp quyền vào repo nguaml.", "409": "Trang vừa được sửa cùng lúc, thử lại sau ít giây." }[e.message] || "Không kết nối được GitHub, thử lại sau.");
 
   function flash(msg) { $("#sync-msg").textContent = msg; clearTimeout(flash.t); flash.t = setTimeout(() => ($("#sync-msg").textContent = ""), 8000); }
-  function paintSync() { $("#sync-btn").textContent = token() ? "Lưu cho mọi máy: đang bật" : "Lưu cho mọi máy: chưa bật"; }
+
+  // ---------- Đồng bộ với Google Sheet của bạn (qua Apps Script nằm trong chính sheet) ----------
+  // Có nối sheet: danh sách phim đọc từ sheet, thêm hoặc sửa ở đây ghi thẳng vào sheet.
+  const SKEY = "phim-sheet", PKEY = "phim-poster-cache-v1";
+  { const m = /^#sheet=([\w-]{20,160})$/.exec(location.hash); if (m) { localStorage.setItem(SKEY, m[1]); history.replaceState(null, "", location.pathname + location.search + "#seen"); } }
+  const sheetId = () => localStorage.getItem(SKEY) || "";
+  const sheetUrl = (id) => "https://script.google.com/macros/s/" + id + "/exec";
+  let REF = new Map();
+  const PC = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (_) { return {}; } })();
+  const pkey = (t, y) => norm(t) + "|" + (y || "");
+  const savePC = () => { try { localStorage.setItem(PKEY, JSON.stringify(PC)); } catch (_) {} };
+  async function sheetCall(body, id = sheetId()) {
+    const r = await fetch(body ? sheetUrl(id) : sheetUrl(id) + "?t=" + Date.now(), body ? { method: "POST", body: JSON.stringify(body) } : { cache: "no-store" });
+    const j = await r.json();
+    if (!j || !j.ok || !Array.isArray(j.rows)) throw new Error("sheet");
+    return j.rows;
+  }
+  function fromSheet(rows) {
+    const want = [];
+    BASE = rows.filter((r) => typeof r.score === "number" && r.title).map((r) => {
+      const b = REF.get(r.stt) || {};
+      const title = b.title || String(r.title).trim();
+      const m = { ...b, id: r.stt, title, year: String(r.year || b.year || ""), score: Math.min(10, Math.max(0, r.score)),
+        director: r.director && !/chưa xác định/i.test(r.director) ? r.director : (b.director || ""),
+        country: r.country || b.country || "", genre: r.genre || b.genre || "", review: r.review || "", sheet: true };
+      if (!m.poster) { const c = PC[pkey(title, m.year)]; if (c) Object.assign(m, c); else want.push(m); }
+      return m;
+    });
+    for (const m of want.slice(0, 8)) findPoster(m.title, m.year).then((p) => {
+      PC[pkey(m.title, m.year)] = p || { poster: "" }; savePC();
+      if (p) { Object.assign(m, p); paintGrid(); }
+    });
+  }
+  // Phim từng thêm trên máy này (lúc chưa nối sheet): đưa lên sheet rồi bỏ khỏi máy.
+  async function pushMine() {
+    if (!sheetId() || !MINE.length) return;
+    let rows = null, n = 0;
+    try {
+      for (const m of [...MINE]) {
+        rows = await sheetCall({ add: { title: m.title, year: m.year, score: m.score, director: m.director, review: m.review } });
+        if (m.poster) { PC[pkey(m.title, m.year)] = { poster: m.poster, poster_page: m.poster_page }; savePC(); }
+        MINE = MINE.filter((x) => x.id !== m.id); saveMine(); n++;
+      }
+    } catch (_) { flash("Chưa đưa được phim trên máy lên sheet, sẽ thử lại sau."); }
+    if (rows) { fromSheet(rows); merge(); paintGrid(); flash("Đã đưa " + n + " phim trên máy lên sheet."); }
+  }
+  let pulled = 0;
+  async function sheetPull(quiet) {
+    if (!sheetId()) return false;
+    pulled = Date.now();
+    try { fromSheet(await sheetCall(null)); merge(); paintGrid(); await pushMine(); return true; }
+    catch (_) { if (!quiet) flash("Chưa đọc được sheet, đang hiện bản đã lưu."); return false; }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - pulled > 60000) sheetPull(true); });
+
+  function sheetForm() {
+    const id = sheetId(), st = h("div", { class: "muted full" });
+    const close = h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Đóng");
+    let form;
+    if (id) {
+      const link = h("input", { readonly: "", value: location.origin + location.pathname + "#sheet=" + id });
+      form = h("div", { class: "mform" }, h("h3", {}, "Đồng bộ với sheet"),
+        h("div", { class: "muted full" }, "Đang bật. Danh sách phim đọc từ sheet, phim thêm hoặc sửa ở đây ghi vào sheet. Trên máy khác, mở link dưới đây một lần là dùng chung."),
+        h("label", { class: "full" }, "Link cho máy khác", link), st,
+        h("div", { class: "acts full" },
+          h("button", { class: "mini", type: "button", onclick: () => { link.select(); try { navigator.clipboard.writeText(link.value); } catch (_) {} st.textContent = "Đã chép link."; } }, "Chép link"),
+          h("button", { class: "mini", type: "button", onclick: async () => { st.textContent = "Đang đồng bộ..."; st.textContent = (await sheetPull(true)) ? "Đã đồng bộ với sheet." : "Chưa đọc được sheet, thử lại sau."; } }, "Đồng bộ ngay"),
+          h("button", { class: "mini", type: "button", onclick: () => { localStorage.removeItem(SKEY); location.reload(); } }, "Ngắt trên máy này"),
+          close));
+    } else {
+      const url = h("input", { placeholder: "https://script.google.com/macros/s/.../exec", autocomplete: "off", spellcheck: "false" });
+      const code = h("textarea", { readonly: "", class: "full", hidden: "" });
+      const copy = h("button", { class: "mini", type: "button" }, "Chép mã");
+      copy.addEventListener("click", async () => {
+        try { if (!code.value) code.value = await (await fetch("sheet.gs?t=" + Date.now(), { cache: "no-store" })).text(); }
+        catch (_) { st.textContent = "Chưa tải được mã, thử lại sau."; return; }
+        code.hidden = false; code.select();
+        try { await navigator.clipboard.writeText(code.value); copy.textContent = "Đã chép mã"; } catch (_) { copy.textContent = "Mã ở ô dưới, chép tay giúp mình"; }
+      });
+      form = h("form", { class: "mform" }, h("h3", {}, "Đồng bộ với sheet phim"),
+        h("ol", { class: "full steps" },
+          h("li", {}, "Bấm Chép mã ngay dưới đây."),
+          h("li", {}, "Mở sheet phim của bạn, chọn Tiện ích mở rộng > Apps Script, xoá chữ có sẵn, dán mã vào rồi bấm biểu tượng Lưu."),
+          h("li", {}, "Bấm Triển khai > Tùy chọn triển khai mới, chọn loại Ứng dụng web. Thực thi với tư cách: Tôi. Ai có quyền truy cập: Bất kỳ ai. Bấm Triển khai và cho phép quyền truy cập sheet."),
+          h("li", {}, "Chép URL ứng dụng web, dán vào ô dưới rồi bấm Kết nối.")),
+        h("div", { class: "full" }, copy), code,
+        h("label", { class: "full" }, "URL ứng dụng web", url), st,
+        h("div", { class: "acts full" },
+          h("button", { class: "mini", type: "button", onclick: () => syncForm() }, "Dùng khoá GitHub"),
+          close, h("button", { class: "btn", type: "submit" }, "Kết nối")));
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const m = /\/macros\/s\/([\w-]{20,160})\/(?:exec|dev)/.exec(url.value) || /^([\w-]{40,160})$/.exec(url.value.trim());
+        if (!m) { st.textContent = "Link chưa đúng. Link đúng có dạng https://script.google.com/macros/s/.../exec"; return; }
+        st.textContent = "Đang kết nối...";
+        let rows;
+        try { rows = await sheetCall(null, m[1]); }
+        catch (_) { st.textContent = "Chưa kết nối được. Kiểm tra lại bước 3 (Ai có quyền truy cập: Bất kỳ ai) và link vừa dán."; return; }
+        localStorage.setItem(SKEY, m[1]); fromSheet(rows); merge(); paintGrid(); paintSync();
+        await pushMine(); sheetForm(); flash("Đã nối với sheet: " + BASE.length + " phim.");
+      });
+    }
+    $("#dlg").replaceChildren(form);
+    if (!$("#dlg").open) $("#dlg").showModal();
+  }
+
+  function paintSync() { $("#sync-btn").textContent = sheetId() ? "Đồng bộ sheet: đang bật" : token() ? "Lưu cho mọi máy: đang bật (khoá GitHub)" : "Đồng bộ với sheet: chưa bật"; }
 
   function delMine(m) { MINE = MINE.filter((x) => x.id !== m.id); saveMine(); merge(); paintGrid(); }
   async function delMovie(m) {
@@ -300,16 +409,17 @@
     return null;
   }
 
-  function editForm(old) {
-    const v = old || {};
-    const cloud = !!token();
+  function editForm(old, pre, done) {
+    const v = old || pre || {};
+    const viaSheet = !!sheetId(), cloud = !viaSheet && !!token();
     const inp = (id, label, attrs, cls) => h("label", { class: cls }, label, h("input", { id, value: v[id.slice(2)] ?? "", ...attrs }));
-    const note = h("div", { class: "muted full" }, cloud ? "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim sẽ lưu lên trang chung, máy khác thấy sau khoảng 1 phút."
+    const note = h("div", { class: "muted full" }, viaSheet ? "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim sẽ ghi vào sheet phim của bạn."
+      : cloud ? "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim sẽ lưu lên trang chung, máy khác thấy sau khoảng 1 phút."
       : "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim thêm ở đây lưu trên trình duyệt của máy này.");
     const submit = h("button", { class: "btn", type: "submit" }, old ? "Lưu" : "Thêm phim");
     const form = h("form", { class: "mform" },
       h("h3", {}, old ? "Sửa phim" : "Thêm phim đã xem"),
-      inp("m-title", "Tên phim *", { required: "", maxlength: "120", autocomplete: "off" }, "full"),
+      inp("m-title", "Tên phim *", { required: "", maxlength: "120", autocomplete: "off", ...(viaSheet && old && old.sheet ? { readonly: "", title: "Đổi tên phim trực tiếp trên sheet" } : {}) }, "full"),
       inp("m-score", "Điểm (0-10) *", { required: "", type: "number", min: "0", max: "10", step: "0.5", inputmode: "decimal" }),
       inp("m-year", "Năm", { inputmode: "numeric", maxlength: "4", pattern: "[0-9]{4}" }),
       inp("m-director", "Đạo diễn", { maxlength: "120" }, "full"),
@@ -327,11 +437,28 @@
         country: (old && old.country) || "", genre: (old && old.genre) || "", review: g("#m-review").slice(0, 5000), score };
       const same = old && old.title === it.title && String(old.year || "") === it.year;
       if (same && old.poster) { it.poster = old.poster; it.poster_page = old.poster_page; }
+      if (!old && pre && pre.poster && norm(pre.title) === norm(it.title)) { it.poster = pre.poster; it.poster_page = pre.poster_page; }
+
+      if (viaSheet) {
+        submit.disabled = true; submit.textContent = "Đang lưu...";
+        try {
+          const f = { year: it.year, score, director: it.director, review: it.review };
+          const rows = await sheetCall(old && old.sheet ? { update: { stt: old.id, ...f } } : { add: { title: it.title, ...f } });
+          if (it.poster && !(old && old.sheet)) { PC[pkey(it.title, it.year)] = { poster: it.poster, poster_page: it.poster_page }; savePC(); }
+          if (old && old.local) { MINE = MINE.filter((x) => x.id !== old.id); saveMine(); }
+          fromSheet(rows); merge(); paintGrid(); $("#dlg").close();
+          flash("Đã lưu \"" + it.title + "\" vào sheet."); if (done) done();
+        } catch (err) {
+          submit.disabled = false; submit.textContent = old ? "Lưu" : "Thêm phim";
+          note.textContent = "Chưa lưu được vào sheet. Kiểm tra mạng rồi thử lại.";
+        }
+        return;
+      }
 
       if (!cloud) {
         it.id = old ? old.id : 1e12 + Date.now(); it.t = old ? old.t : Date.now();
         MINE = [...MINE.filter((x) => x.id !== it.id), it]; saveMine(); merge(); paintGrid();
-        $("#dlg").close();
+        $("#dlg").close(); if (done) done();
         if (!it.poster) findPoster(it.title, it.year).then((p) => {
           const cur = MINE.find((x) => x.id === it.id); if (!cur || !p) return;
           Object.assign(cur, p); saveMine(); merge(); paintGrid();
@@ -351,7 +478,7 @@
         });
         if (old && old.local) { MINE = MINE.filter((x) => x.id !== old.id); saveMine(); }
         useDoc(doc); merge(); paintGrid(); $("#dlg").close();
-        flash("Đã lưu \"" + it.title + "\" lên trang chung.");
+        flash("Đã lưu \"" + it.title + "\" lên trang chung."); if (done) done();
       } catch (err) {
         submit.disabled = false; submit.textContent = old ? "Lưu" : "Thêm phim";
         note.textContent = "Chưa lưu được lên trang chung. " + ghErr(err);
@@ -403,7 +530,7 @@
     $("#dlg").replaceChildren(form);
     if (!$("#dlg").open) $("#dlg").showModal();
   }
-  $("#sync-btn").addEventListener("click", syncForm);
+  $("#sync-btn").addEventListener("click", sheetForm);
   paintSync();
 
   // ---------- Muốn xem ----------
@@ -440,8 +567,11 @@
       return h("div", { class: "wi" + (seen ? " seen" : "") }, poster(it.poster, it.title),
         h("div", {}, h("div", { class: "t" }, it.title), h("div", { class: "sub" }, [it.year, it.note].filter(Boolean).join(" · "))),
         h("div", { class: "acts" },
-          h("button", { class: "mini" + (seen ? " on" : ""), type: "button", "aria-pressed": String(seen),
-            onclick: () => { seen ? delete W.seen[k] : (W.seen[k] = Date.now()); saveW(); paintWish(); } }, seen ? "Đã xem" : "Xem rồi"),
+          h("button", { class: "mini", type: "button", title: "Chấm điểm và chuyển sang Đã xem",
+            onclick: () => editForm(null, { title: it.title, year: it.year, poster: it.poster, poster_page: it.poster_page }, () => {
+              if (it.seed) W.hide[k] = 1; else W.add = W.add.filter((x) => keyOf(x) !== k);
+              delete W.seen[k]; saveW(); paintWish(); tab("seen");
+            }) }, seen ? "Chấm điểm" : "Xem rồi"),
           h("button", { class: "mini", type: "button", "aria-label": "Bỏ khỏi wishlist",
             onclick: () => { if (it.seed) W.hide[k] = 1; else W.add = W.add.filter((x) => keyOf(x) !== k); delete W.seen[k]; saveW(); paintWish(); } }, "Bỏ")));
     }) : [h("p", { class: "private-empty" }, "Chưa có phim nào. Thêm phim muốn xem ở ô phía trên.")]));
@@ -473,16 +603,18 @@
 
   // ---------- Load ----------
   Promise.all([
-    (token() ? ghRead().then((x) => x.doc) : Promise.reject(new Error("no token")))
+    (!sheetId() && token() ? ghRead().then((x) => x.doc) : Promise.reject(new Error("no token")))
       .catch(() => fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json())),
     fetch("wishlist.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ items: [] })),
   ]).then(([d, w]) => {
     useDoc(d);
+    REF = new Map(BASE.map((m) => [m.id, m]));
     merge();
     SEED = w.items || [];
     $("#about-text").textContent = d.about || "";
     if (!d.about) $("#about").classList.add("hidden");
     paintGrid(); paintWish();
+    sheetPull();
   }).catch(() => { $("#grid").replaceChildren(h("p", { class: "muted" }, "Chưa tải được danh sách phim. Thử mở lại khi có mạng.")); paintWish(); });
   </script>
 </body>
