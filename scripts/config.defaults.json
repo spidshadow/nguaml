@@ -63,7 +63,7 @@
     "sheet": "Nạp app",
     "gid": "1547965795",
     "csv": "data/on_this_day.csv",
-    "max_items": 5
+    "max_items": 3
   },
   "image": {
     "enabled": true,

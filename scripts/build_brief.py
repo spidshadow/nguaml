@@ -1,7 +1,7 @@
 """Tạo bản tin hằng ngày.
 
 Ghi các file:
-  docs/brief/today.json   -> CÔNG KHAI (quote, 5 lĩnh vực x 5 tin, lịch LCP, lịch bóng đá, joke), commit lên repo
+  docs/brief/today.json   -> CÔNG KHAI (quote, 5 lĩnh vực x 5 tin, lịch thi đấu LCP + bóng đá), commit lên repo
   docs/brief/history.json -> lịch sử quote + ảnh mỗi ngày cho trang "Bộ sưu tập"
   docs/img/daily/NGÀY.jpg -> ảnh Ngựa ml do Gemini vẽ riêng cho quote hôm đó
   .private/private.json   -> RIÊNG TƯ (họp, email, task), KHÔNG commit, chỉ đi qua push đã mã hoá
@@ -443,8 +443,7 @@ def main():
         except Exception as e:  # noqa: BLE001 - thiếu ảnh không được làm hỏng bản tin
             log(f"lấy ảnh minh họa lỗi: {type(e).__name__}: {e}")
 
-    joke = get_joke(cfg, state.get("recent_jokes", []), rng)
-    state["recent_jokes"] = (state.get("recent_jokes", []) + [joke])[-30:]
+    # Joke of the day đã bỏ theo yêu cầu (17/12), không gọi Gemini cho joke nữa
 
     schedule = get_lcp_schedule(cfg, now.date())
     if DRY and not schedule:
@@ -468,7 +467,6 @@ def main():
         "football": {"matches": matches, "failed": fb_failed},
         "on_this_day": on_this_day,
         "categories": categories,
-        "joke": joke,
     }
     (ROOT / "docs/brief").mkdir(parents=True, exist_ok=True)
     (ROOT / "docs/brief/today.json").write_text(json.dumps(public, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -37,7 +37,8 @@ main { max-width: 560px; margin: 0 auto; padding: 8px 14px 24px; display: grid; 
 .time { font-variant-numeric: tabular-nums; font-weight: 700; margin-right: 8px; }
 .item .title { font-weight: 600; }
 .item .sub { color: var(--muted); font-size: 14px; }
-.joke { font-size: 17px; }
+.sub-head { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .7; margin: 14px 0 4px; }
+.card h2 + .sub-head { margin-top: 0; }
 .muted { color: var(--muted); font-size: 13px; }
 .private-empty { color: var(--muted); font-size: 14px; }
 .sources a { color: var(--muted); font-size: 12px; margin-right: 10px; }
