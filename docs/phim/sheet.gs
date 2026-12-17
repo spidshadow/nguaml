@@ -16,6 +16,8 @@ function rows_() {
   }).filter(function (x) { return x.title; });
 }
 function clean_(v) { return String(v == null ? '' : v).slice(0, 5000).replace(/^[=+\-@]/, "'$&"); }
+// Ghi điểm dạng số (cột điểm đang để định dạng ngày nên 9 hiện thành 8.1)
+function num_(c, sc) { c.setNumberFormat(sc % 1 ? '0.0' : '0').setValue(sc); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 function doGet() { return out_({ ok: true, rows: rows_() }); }
 function doPost(e) {
@@ -31,12 +33,13 @@ function doPost(e) {
       var stt = 0, row = FIRST;
       rs.forEach(function (x) { stt = Math.max(stt, x.stt); row = Math.max(row, x.row + 1); });
       s.getRange(row, 1, 1, 5).setValues([[stt + 1, clean_(a.title), clean_(a.year), sc, clean_(a.director)]]);
+      num_(s.getRange(row, 4), sc);
       if (a.review) s.getRange(row, 9).setValue(clean_(a.review));
     } else if (b.update && b.update.stt) {
       var u = b.update, x = rs.filter(function (r) { return r.stt === Number(u.stt); })[0];
       sc = Number(u.score);
       if (x && !isNaN(sc) && sc >= 0 && sc <= 10) {
-        s.getRange(x.row, 4).setValue(sc);
+        num_(s.getRange(x.row, 4), sc);
         if (u.year) s.getRange(x.row, 3).setValue(clean_(u.year));
         if (u.director) s.getRange(x.row, 5).setValue(clean_(u.director));
         s.getRange(x.row, 9).setValue(clean_(u.review));
