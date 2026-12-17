@@ -271,6 +271,9 @@ def ics_events(now, days_ahead=1):
                     if str(ev.get("STATUS", "")).upper() == "CANCELLED":
                         continue
                     title = str(ev.get("SUMMARY", "") or "(không tiêu đề)").strip()
+                    src = label
+                    if title.upper().startswith("[VNG]"):  # lịch Outlook VNG được chép sang lịch cá nhân mỗi sáng
+                        title, src = title[5:].strip() or "(không tiêu đề)", "Lịch công việc"
                     dt = ev.decoded("DTSTART")
                     if isinstance(dt, datetime):
                         if dt.tzinfo is None:
@@ -289,7 +292,7 @@ def ics_events(now, days_ahead=1):
                     sort = hhmm if delta == 0 else "~" + d.isoformat() + hhmm
                     shown = hhmm if delta == 0 else f"Mai {hhmm}"
                     place = str(ev.get("LOCATION", "") or "").strip()
-                    out.append({"time": shown, "title": title, "source": label, "place": place[:120],
+                    out.append({"time": shown, "title": title, "source": src, "place": place[:120],
                                 "url": "", "sort": sort})
                     n += 1
                 _log(f"{name}: đọc được lịch, {n} sự kiện hôm nay và mai")
