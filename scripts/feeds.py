@@ -38,9 +38,20 @@ def _local(tag):
     return tag.rsplit("}", 1)[-1]
 
 
+def _get(url):
+    """Google News hay trả 503/429 cho máy chủ GitHub, thử lại 2 lần rồi mới bỏ."""
+    import time
+    for wait in (5, 15, None):
+        r = requests.get(url, timeout=20, headers={"User-Agent": "ban-tin-ngua/1.0"})
+        if r.status_code in (429, 500, 502, 503, 504) and wait:
+            time.sleep(wait)
+            continue
+        r.raise_for_status()
+        return r
+
+
 def fetch_one(url, cutoff):
-    r = requests.get(url, timeout=20, headers={"User-Agent": "ban-tin-ngua/1.0"})
-    r.raise_for_status()
+    r = _get(url)
     root = ET.fromstring(r.content)
     host = urlparse(url).netloc.replace("www.", "")
     out = []

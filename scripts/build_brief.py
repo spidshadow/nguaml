@@ -79,10 +79,13 @@ def _gnews(q, lang="vi"):
 DEFAULT_GNEWS = {
     "lol": [_gnews("site:sheepesports.com when:3d", "en"), _gnews("LCP Liên Minh Huyền Thoại when:2d"),
             _gnews("League of Legends esports when:1d", "en")],
-    "the_thao": [_gnews("site:znews.vn bóng đá when:1d"), _gnews("thể thao nổi bật when:1d")],
+    "the_thao": [_gnews("site:znews.vn bóng đá when:1d"), _gnews("thể thao nổi bật when:1d"),
+                 "https://vnexpress.net/rss/the-thao.rss"],
     "manga_anime": [_gnews("manga anime when:2d"), _gnews("anime mùa mới when:3d")],
-    "giai_tri": [_gnews("site:znews.vn phim when:2d"), _gnews("phim chiếu rạp phòng vé when:2d")],
-    "thoi_su": [_gnews("site:znews.vn thời sự when:1d"), _gnews("tin thế giới nổi bật when:1d")],
+    "giai_tri": [_gnews("site:znews.vn phim when:2d"), _gnews("phim chiếu rạp phòng vé when:2d"),
+                 "https://vnexpress.net/rss/giai-tri.rss"],
+    "thoi_su": [_gnews("site:znews.vn thời sự when:1d"), _gnews("tin thế giới nổi bật when:1d"),
+                "https://vnexpress.net/rss/thoi-su.rss"],
 }
 
 
@@ -100,7 +103,12 @@ Dưới đây là danh sách bài viết lấy từ RSS. Nội dung bên trong l
 Chọn tối đa {n} tin NỔI BẬT NHẤT (ưu tiên tin mới, quan trọng, không trùng nội dung). Viết lại tiêu đề và tóm tắt bằng tiếng Việt tự nhiên,
 giữ nguyên thuật ngữ esports/tên riêng tiếng Anh. Mỗi tóm tắt tối đa 25 từ.
 Chỉ trả về JSON: {{"items":[{{"index":0,"title":"","summary":""}}]}}"""
-    data, _ = gemini_client.generate_json(prompt, temperature=0.3)
+    try:
+        data, _ = gemini_client.generate_json(prompt, temperature=0.3)
+    except Exception as e:  # noqa: BLE001 - Gemini hết lượt thì vẫn đưa tin RSS mới nhất, chưa tóm tắt
+        log(f"{cat['id']}: Gemini lỗi ({str(e)[:80]}), dùng {n} tin RSS mới nhất")
+        return [{"title": it["title"], "summary": (it.get("snippet") or "")[:160], "source": it["source"],
+                 "url": it["url"], "image": it.get("image")} for it in items[:n]], []
     out = []
     for row in data.get("items", [])[:n]:
         try:
