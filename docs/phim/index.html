@@ -41,6 +41,8 @@
     .bigscore small { font-size: 15px; color: var(--muted); font-weight: 600; }
     .review { padding: 0 16px 16px; white-space: pre-line; font-size: 16px; line-height: 1.6; }
     .review.empty { color: var(--muted); font-size: 14px; }
+    .desc { padding: 0 16px 12px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+    .desc.found { padding: 0; }
     .dfoot { display: flex; justify-content: space-between; align-items: center; padding: 0 16px 16px; gap: 10px; }
     .about p { white-space: pre-line; font-size: 15px; margin: 10px 0 0; }
     .about summary { cursor: pointer; font-weight: 700; }
@@ -195,6 +197,17 @@
       : [h("p", { class: "muted" }, "Không có phim nào khớp.")]));
   }
 
+  function descBox(m) {
+    const box = h("div", { class: "desc" }, m.desc || "");
+    const k = pkey(m.title, m.year);
+    if (!m.desc && DC[k]) { Object.assign(m, DC[k]); box.textContent = m.desc || ""; }
+    if (!m.desc && !DC[k]) findInfo(m.title, m.year).then((i) => {
+      DC[k] = i && i.desc ? { desc: i.desc, info_page: i.info_page } : { desc: "" }; saveDC();
+      if (i && i.desc) { m.desc = i.desc; box.textContent = i.desc; }
+    });
+    return box;
+  }
+
   function open(m) {
     const meta = [m.year, m.country, m.genre].filter(Boolean).join(" · ");
     const src = safe(m.poster_page);
@@ -203,6 +216,7 @@
         h("div", {}, h("h3", {}, m.title), m.director ? h("div", { class: "meta" }, "Đạo diễn: " + m.director) : null,
           meta ? h("div", { class: "meta" }, meta) : null,
           h("div", { class: "bigscore" }, fmt(m.score), h("small", {}, " /10")))),
+      descBox(m),
       m.review ? h("div", { class: "review" }, m.review) : h("div", { class: "review empty" }, "Chưa viết review cho phim này."),
       h("div", { class: "dfoot" },
         src ? h("a", { class: "link", href: src, target: "_blank", rel: "noopener noreferrer" }, "Poster: " + (/kitsu\.app/.test(src) ? "Kitsu" : "Wikipedia")) : h("span"),
@@ -277,6 +291,9 @@
   const PC = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (_) { return {}; } })();
   const pkey = (t, y) => norm(t) + "|" + (y || "");
   const savePC = () => { try { localStorage.setItem(PKEY, JSON.stringify(PC)); } catch (_) {} };
+  const DKEY = "phim-desc-v1";
+  const DC = (() => { try { return JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (_) { return {}; } })();
+  const saveDC = () => { try { localStorage.setItem(DKEY, JSON.stringify(DC)); } catch (_) {} };
   async function sheetCall(body, id = sheetId()) {
     const r = await fetch(body ? sheetUrl(id) : sheetUrl(id) + "?t=" + Date.now(), body ? { method: "POST", body: JSON.stringify(body) } : { cache: "no-store" });
     const j = await r.json();
@@ -292,6 +309,7 @@
         director: r.director && !/chưa xác định/i.test(r.director) ? r.director : (b.director || ""),
         country: r.country || b.country || "", genre: r.genre || b.genre || "", review: r.review || "", sheet: true };
       if (!m.poster) { const c = PC[pkey(title, m.year)]; if (c) Object.assign(m, c); else want.push(m); }
+      if (!m.desc && DC[pkey(title, m.year)]) Object.assign(m, DC[pkey(title, m.year)]);
       return m;
     });
     for (const m of want.slice(0, 8)) findPoster(m.title, m.year).then((p) => {
@@ -409,6 +427,45 @@
     return null;
   }
 
+  // Tự điền năm, đạo diễn, mô tả: Wikipedia + Wikidata (không cần key), rồi Kitsu cho anime.
+  const wq = async (lang, params) => (await fetch("https://" + lang + ".wikipedia.org/w/api.php?" + new URLSearchParams({ action: "query", format: "json", formatversion: "2", origin: "*", ...params }))).json();
+  const wd = async (params) => (await fetch("https://www.wikidata.org/w/api.php?" + new URLSearchParams({ action: "wbgetentities", format: "json", origin: "*", ...params }))).json();
+  async function wikiInfo(lang, title, year) {
+    const word = lang === "vi" ? "phim" : "film";
+    const pages = ((await wq(lang, { generator: "search", gsrsearch: (title + " " + (year || "") + " " + word).trim(), gsrlimit: "5",
+      prop: "pageprops|description", ppprop: "wikibase_item" })).query || {}).pages || [];
+    const films = pages.sort((a, b) => a.index - b.index).filter((x) => x.pageprops && x.pageprops.wikibase_item && /\b(film|movie|phim|anime)\b/i.test(x.description || ""));
+    const p = (year && films.find((x) => (x.description || "").includes(String(year)))) || films[0];
+    if (!p) return null;
+    const q = p.pageprops.wikibase_item;
+    const e = ((await wd({ ids: q, props: "claims|sitelinks", sitefilter: "viwiki|enwiki" })).entities || {})[q] || {};
+    const cl = e.claims || {};
+    const years = (cl.P577 || []).map((c) => ((((c.mainsnak || {}).datavalue || {}).value || {}).time || "").slice(1, 5)).filter((y) => /^\d{4}$/.test(y)).sort();
+    const dids = (cl.P57 || []).map((c) => ((((c.mainsnak || {}).datavalue || {}).value || {}).id)).filter(Boolean).slice(0, 3);
+    let director = "";
+    if (dids.length) {
+      const L = (await wd({ ids: dids.join("|"), props: "labels", languages: "vi|en" })).entities || {};
+      director = dids.map((id) => { const l = (L[id] || {}).labels || {}; return (l.vi || l.en || {}).value; }).filter(Boolean).join(", ");
+    }
+    const sl = e.sitelinks || {}, src = sl.viwiki ? ["vi", sl.viwiki.title] : sl.enwiki ? ["en", sl.enwiki.title] : [lang, p.title];
+    const ex = ((await wq(src[0], { prop: "extracts", exintro: "1", explaintext: "1", exsentences: "3", titles: src[1] })).query || {}).pages || [];
+    const desc = ((ex[0] || {}).extract || "").replace(/\s*\([^()]*\)/, "").trim().slice(0, 600);
+    return { year: years[0] || "", director, desc, info_page: "https://" + src[0] + ".wikipedia.org/wiki/" + encodeURIComponent(src[1].replace(/ /g, "_")) };
+  }
+  async function kitsuInfo(title) {
+    const r = await fetch("https://kitsu.app/api/edge/anime?" + new URLSearchParams({ "filter[text]": title, "page[limit]": "3", "fields[anime]": "canonicalTitle,titles,synopsis,startDate" }));
+    const want = norm(title).replace(/[^a-z0-9]/g, "");
+    const a = ((await r.json()).data || []).find((x) => [x.attributes.canonicalTitle, ...Object.values(x.attributes.titles || {})]
+      .some((t) => { const n = norm(t).replace(/[^a-z0-9]/g, ""); return n && (n.includes(want) || want.includes(n)); }));
+    return a ? { year: (a.attributes.startDate || "").slice(0, 4), director: "", desc: (a.attributes.synopsis || "").split("\n")[0].slice(0, 600), info_page: "https://kitsu.app/anime/" + a.id } : null;
+  }
+  async function findInfo(title, year) {
+    for (const f of [() => wikiInfo("en", title, year), () => wikiInfo("vi", title, year), () => kitsuInfo(title)]) {
+      try { const i = await f(); if (i && (i.desc || i.director)) return i; } catch (_) {}
+    }
+    return null;
+  }
+
   function editForm(old, pre, done) {
     const v = old || pre || {};
     const viaSheet = !!sheetId(), cloud = !viaSheet && !!token();
@@ -428,13 +485,35 @@
       h("div", { class: "acts full" },
         h("button", { class: "btn secondary", type: "button", onclick: () => $("#dlg").close() }, "Huỷ"), submit));
     form.querySelector("#m-review").value = v.review || "";
+    // Gõ tên phim xong: tự tìm năm, đạo diễn, mô tả (chỉ điền ô còn trống).
+    const found = h("div", { class: "desc found full" });
+    note.before(found);
+    let info = old && old.desc ? { desc: old.desc } : null, asked = "";
+    const lookup = async () => {
+      const t = form.querySelector("#m-title").value.trim(), y = form.querySelector("#m-year").value.trim();
+      if (!t || t + "|" + y === asked) return info;
+      asked = t + "|" + y; found.textContent = "Đang tìm năm, đạo diễn, mô tả...";
+      const i = await findInfo(t, y);
+      if (asked !== t + "|" + y) return info;
+      info = i;
+      if (!i) { found.textContent = "Không tìm thấy thông tin phim này, bạn tự điền nhé."; return null; }
+      if (i.year && !form.querySelector("#m-year").value.trim()) form.querySelector("#m-year").value = i.year;
+      if (i.director && !form.querySelector("#m-director").value.trim()) form.querySelector("#m-director").value = i.director;
+      found.textContent = i.desc || "Đã điền năm và đạo diễn.";
+      return i;
+    };
+    if (!old) form.querySelector("#m-title").addEventListener("change", lookup);
+    if (!old && v.title) setTimeout(lookup, 0);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const g = (id) => form.querySelector(id).value.trim();
       const score = Math.min(10, Math.max(0, Math.round(parseFloat(g("#m-score").replace(",", ".")) * 2) / 2));
       if (!g("#m-title") || Number.isNaN(score)) return;
+      if (!old && (!g("#m-year") || !g("#m-director"))) { submit.disabled = true; await lookup(); submit.disabled = false; }
       const it = { title: g("#m-title").slice(0, 120), year: g("#m-year").slice(0, 4), director: g("#m-director").slice(0, 120),
         country: (old && old.country) || "", genre: (old && old.genre) || "", review: g("#m-review").slice(0, 5000), score };
+      const d = (info && info.desc) || (old && old.desc) || "";
+      if (d) { it.desc = d; DC[pkey(it.title, it.year)] = { desc: d, info_page: (info && info.info_page) || (old && old.info_page) || "" }; saveDC(); }
       const same = old && old.title === it.title && String(old.year || "") === it.year;
       if (same && old.poster) { it.poster = old.poster; it.poster_page = old.poster_page; }
       if (!old && pre && pre.poster && norm(pre.title) === norm(it.title)) { it.poster = pre.poster; it.poster_page = pre.poster_page; }
