@@ -435,7 +435,9 @@
     const pages = ((await wq(lang, { generator: "search", gsrsearch: (title + " " + (year || "") + " " + word).trim(), gsrlimit: "5",
       prop: "pageprops|description", ppprop: "wikibase_item" })).query || {}).pages || [];
     const films = pages.sort((a, b) => a.index - b.index).filter((x) => x.pageprops && x.pageprops.wikibase_item && /\b(film|movie|phim|anime)\b/i.test(x.description || ""));
-    const p = (year && films.find((x) => (x.description || "").includes(String(year)))) || films[0];
+    const same = (x) => norm(x.title.replace(/\s*\([^()]*\)$/, "")) === norm(title);
+    const p = films.find((x) => same(x) && (!year || (x.description || "").includes(String(year)))) || films.find(same)
+      || (year && films.find((x) => (x.description || "").includes(String(year)))) || films[0];
     if (!p) return null;
     const q = p.pageprops.wikibase_item;
     const e = ((await wd({ ids: q, props: "claims|sitelinks", sitefilter: "viwiki|enwiki" })).entities || {})[q] || {};
