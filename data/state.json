@@ -36,6 +36,7 @@
     47,
     49,
     69,
+    87,
     100
   ],
   "recent_jokes": [
@@ -129,9 +130,9 @@
     },
     {
       "date": "2026-12-17",
-      "id": 46,
-      "text": "Mình nhờ mini nhắc uống nước. Mini nhắc xong rồi quên uống luôn.",
-      "image": "img/quote-46.png",
+      "id": 87,
+      "text": "Mini ngồi lên lưng capybara, cả hai di chuyển với tốc độ 0,1 km mỗi giờ. Không ai vội cả.",
+      "image": "img/quote-87.png",
       "desc": null
     }
   ]

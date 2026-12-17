@@ -1,13 +1,13 @@
 {
   "date": "2026-12-17",
   "date_label": "Thứ Năm, 17/12/2026",
-  "generated_at": "2026-12-17T07:30:12+07:00",
+  "generated_at": "2026-12-17T17:33:39+07:00",
   "quote": {
-    "id": 46,
-    "text": "Mình nhờ mini nhắc uống nước. Mini nhắc xong rồi quên uống luôn.",
-    "action": "Ngựa ml mini cầm loa nhỏ nhắc nhở, Ngựa ml ôm ly nước to, cả hai cùng ngáp",
+    "id": 87,
+    "text": "Mini ngồi lên lưng capybara, cả hai di chuyển với tốc độ 0,1 km mỗi giờ. Không ai vội cả.",
+    "action": "ngồi trên lưng một chú capybara đang chậm rãi đi, capybara mắt lim dim đang chảy nước mũi, Ngựa ml mini cũng lim dim, cả hai mang vẻ thư thái",
     "mini": true,
-    "image": "img/quote-46.png",
+    "image": "img/quote-87.png",
     "image_prompt": null,
     "image_desc": null
   },
@@ -46,38 +46,217 @@
     {
       "id": "lol",
       "name": "LoL Esports",
-      "items": [],
+      "items": [
+        {
+          "title": "Faker nhận giải thưởng lớn tại Esports Awards 2026",
+          "summary": "Tuyển thủ Faker của T1 chính thức giành giải thưởng Grand Prize tại lễ trao giải Esports Awards 2026.",
+          "source": "The Korea Daily",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5PLThhSUsyX0p3WV9HeUU3cEFmai02Ym5vVllPMlBoYnNDbDRGQmJJbkt5TDFjOFZMSHZ3LXNnX1RGWDFiZ2poNHFWd0ZaQkM3WWRITFlLOTM2RWpiTmRENUh6cmhPeHlGZEJIc2pEMHc3QQ?oc=5",
+          "image": "https://en.koreadaily.com/wp-content/uploads/2026/12/202612171906779065_6b23b4518c087.jpg"
+        },
+        {
+          "title": "Chovy lần đầu đoạt danh hiệu LCK Player of the Year",
+          "summary": "Chovy xuất sắc nhận danh hiệu Người chơi xuất sắc nhất năm của LCK, giúp Gen.G thống trị các giải thưởng vị trí.",
+          "source": "Esports.net",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQQmYybkZlU0FKLXNxRzhYUU1jZjdYbzV1ZUVGdHEwVEE3eHBNeFVlTVJjS0ItZzNzSm56WTB0SnRtZS11TFlLSmFSVXY1ZEFfM3pIWFltRnNWcVJLY0d5azRmTDlyZXlPZ0ZJVFAzREhWck9UY1VuUE5GMGQzMFptOWFHOEtaZkhWcUN0WjBHMW94S1F1dERzT3EyMktBZHZBUnFpVUpPN3I4dzJaUjROUjNfZDlnMUZlOWEyN0E0OA?oc=5",
+          "image": "https://www.esports.net/wp-content/uploads/2026/12/esports-2.jpg"
+        },
+        {
+          "title": "Tổng kết 2026: Đội tuyển LMHT nào mạnh nhất?",
+          "summary": "Nhìn lại bức tranh LMHT năm 2026 để phân định sức mạnh giữa hai gã khổng lồ BLG và Gen.G.",
+          "source": "CellphoneS",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBXdGFuWENldFhod25zMkYwWUtsN0w4TE9DemlXYXJSR2dFaGY3aGhlQlpzWUpTVGRJc1ZncHRnMi1zRjBGMDlqYmNyTVowOVc2SlZZQ0Q3eXdtRTdrRU01b3lKMUtTbXRzb3JQZmY1Yk5XVnZtY2g0?oc=5",
+          "image": "https://cdn-media.sforum.vn/storage/app/media/phuonganh/phuonganh/recap-2026-doi-tuyen-lmht-manh-nhat.jpg"
+        },
+        {
+          "title": "MLBB vượt qua League of Legends về lượng người xem đỉnh điểm",
+          "summary": "Mobile Legends: Bang Bang chính thức soán ngôi LMHT để trở thành bộ môn esports có lượng người xem trực tuyến cao nhất 2026.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd1RMZkpnWTB3SXlMZFhTWkhkU2Y3SzhNck9VMkxzaWY2bkdDNm9jUjJ1VmhjTGxlVFZZMnFWRUlFWFNIeUxPTkV6ZkhMUmNvcFRjZEs4ekJHazdSMDVZd2kwZjhyUjRTTjR4UXlpbDdCeGw4UWZXbmk4bmphMURPam1fbDNGc0dtWWpfU0p3VUlCNTAyUE91cEJVWmZkblpVR1A3WlptSTdDMXdnZ2N1TWN0cmJTLU5RUG9GcFNoQQ?oc=5",
+          "image": null
+        },
+        {
+          "title": "BrokenBlade khẳng định không muốn rời G2 Esports",
+          "summary": "Tuyển thủ BrokenBlade chia sẻ anh chưa từng có ý định rời khỏi đội hình G2 Esports trong thời gian qua.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQMmd0alRoemJQX1pqSnQxUF91SUc4d3RFN2tFMjhEV3locDIxLWxfRF91VWU2R1I5MXZRQkJPTndHN2txOVhvekdPQXg5NVNzUmxOdFdtZEJPTU1lRjNQUlJPaEZWanBId1luc2pyVFYwQllwUEF6V2I4SVJoenk0bFlVczdVVWo2MzJGVDBkYmV3aHdYQms1TlhZOTRGNXV1NWx1Wll2TC1zRUk?oc=5",
+          "image": null
+        }
+      ],
       "sources": [],
-      "failed": true
+      "failed": false
     },
     {
       "id": "the_thao",
       "name": "Thể thao",
-      "items": [],
+      "items": [
+        {
+          "title": "Lamine Yamal lập kỷ lục định giá cầu thủ thế giới",
+          "summary": "Transfermarkt định giá Lamine Yamal mức kỷ lục 250 triệu euro, vượt qua cả Messi và Neymar.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/yamal-lap-ky-luc-dinh-gia-cau-thu-the-gioi-5156994.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/17/ap26200826436093-1797464265-9385-1797464641.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=3v7uNgbhbHRO39Rh-dWofg"
+        },
+        {
+          "title": "Tiền đạo Nguyễn Văn Toàn đính hôn",
+          "summary": "Tiền đạo Nguyễn Văn Toàn làm lễ ăn hỏi với bạn gái Hoàng Khánh Linh tại Long An.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/tien-dao-nguyen-van-toan-dinh-hon-5157101.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/17/wm1-1797475136070c1707f43fd9e634bdc6d8bf723b21-1797476652.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=4E0FKuqIULQ76OO8j2bWlg"
+        },
+        {
+          "title": "Arsenal chịu nhiều chấn thương nhất mùa vô địch",
+          "summary": "Arsenal dính 102 ca chấn thương trong mùa giải đăng quang Ngoại hạng Anh 2025-2026.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/arsenal-dinh-chan-thuong-nhieu-nhat-trong-mua-vo-dich-ngoai-hang-anh-5157010.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/17/a-nh-ma-n-hi-nh-lu-c-179746662-3247-9248-1797467803.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=Bp_d2Fijb1I7CX5WHjNm2g"
+        },
+        {
+          "title": "Ronaldo áp sát cột mốc 1.000 bàn thắng",
+          "summary": "Cristiano Ronaldo lập cú đúp giúp Al Nassr thắng, nâng thành tích sự nghiệp lên 991 bàn.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/ronaldo-dem-nguoc-toi-cot-moc-1-000-ban-5156988.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/17/ro-jpeg-1797460551-6401-1797460736.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=0I0AQpSUcQDn5AOSo8NbaA"
+        },
+        {
+          "title": "Scott McTominay nhận thẻ đỏ vì đánh nhau",
+          "summary": "Tiền vệ Scott McTominay chảy máu miệng và nhận thẻ đỏ đầu tiên trong sự nghiệp tại Cup Italy.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/mctominay-do-mau-vi-danh-nhau-tren-san-5157075.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/17/mctominay-1797474889-5304-1797474994.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=azZhz6qvc_5kZFdXPpiyyA"
+        }
+      ],
       "sources": [],
-      "failed": true
+      "failed": false
     },
     {
       "id": "manga_anime",
       "name": "Manga / Anime",
-      "items": [],
+      "items": [
+        {
+          "title": "Phim anime gốc của đạo diễn One Punch Man ra rạp năm 2027",
+          "summary": "Đạo diễn One Punch Man tung ảnh nhá hàng phim anime gốc đầu tay, dự kiến ra rạp vào năm 2027.",
+          "source": "VOH",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRU0wYmxJVlQwclZ6TXZGeG53Qkg4ckU1MGUyNnNENzF0UlJHZlNnRS1zMFpacGgtclJ5b2JXWWgydXp3SGs3azRXUVBJRE8xUGNJQXl3MjhRdjdVWDFFNUJLMmZXQjNxcTJjeGxBX1Y1aThSQkFKRTVrQy14dVEtM0xGOFY2MXZWQ3dMaWhSNnphakU?oc=5",
+          "image": "https://image.voh.com.vn/voh/image/2026/12/17/1797469934-5749eb863bd8ff26a96d4c5530f22194-1024x576-090944.png?w=600"
+        },
+        {
+          "title": "Manga Ultimate Exorcist Kiyoshi được chuyển thể thành anime",
+          "summary": "Manga hành động hài Ultimate Exorcist Kiyoshi lên lịch ra mắt teaser trailer tại Jump Festa 2027.",
+          "source": "Lag.vn",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcUYyYnItNXlCLVpEazJXd3NjTHN2cFVlUmdBSjFmQzgzNUl5VkpoUVJIemZBM0NBUjJiNngxWTlNdkVhSV9GLWRSSmV3QThXWUdVOGNleEFKc1ZZbUQ2WWhXRTZlLUE5c1czYXJHeWJIQTZNLThwcURRcW94bi1Td3hwOFRacXZMcWlYSEswZWFrcUt4eThMMEt4eXFnTDBIcm9VUTd0YUZLRk1WMHg3MFpRY9IBsgFBVV95cUxNMThHUEVfcE9HcWlsSm80TUZTd1h4NEZrb2JnTXFDcDlHUExlT3lTOU5lT3VKZlI1ekpkNmZZMG14Z2JRNUJoYjVXLU1BU1dxRm5kWmd6ajk0Z2JyRGhIaXFWSEE2OTlrRmdpT3ZIYVFOa2NvbERPT0FhV01OcTlSOGsteWpzc1JQbE5wUjZieXlEeVU2bUhMQ3FobUNsWlBiMFlubk5KTWFtVVc4ZHB1X3B3?oc=5",
+          "image": "https://static.lag.vn/upload/news/26/12/16/filters_quality_95_format_webp___25__AQZB.jpg?w=800&encoder=wic&subsampling=444"
+        },
+        {
+          "title": "Manga Spring Storm and Monster được chuyển thể thành anime",
+          "summary": "Manga Spring Storm and Monster công bố lên màn ảnh nhỏ vào năm 2027.",
+          "source": "Lag.vn",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQNXhnVG8xVWU2ZUt5VmdBOENGWHVITDFhUUt6SXVfMFNXSE9xYzZHbktCYmthREUyN2RobkhyeDlIbEdwYnpQX3BQUGViSkJKWUNacC1qanRkUUd1Q0ZGYVNEVDdhaXhvTk5TdG5CdmQ1eHZMOFZtQUdlbEh2TE9xTzNJODFFRnZXczdFbVNiWUlENERfZXRMctIBlwFBVV95cUxOMFNmXzF6MGp5dzhTbGNTUldHUTFpWm1fV21xend3Z0FJYU9iMDVfaDdRZzN1djU3bVNfT01NMnN5SXVEa2FLdFB2a1JQdU9qSnR6ZEdLdU5SZVRNVkZjUjRuYU84djhCRGhMNElCTlVmWTJ2VmE3bTd0MDkzMER3dkVteWtRSWROTUxkc1ZMMlFZRFhVLTFF?oc=5",
+          "image": "https://static.lag.vn/upload/news/26/12/16/filters_quality_95_format_webp___24__WDUA.jpg?w=800&encoder=wic&subsampling=444"
+        },
+        {
+          "title": "Toei Animation hé lộ dự án anime Digimon mới bối cảnh học đường",
+          "summary": "Toei tung teaser mã nhị phân hé lộ dự án Digimon mới lấy bối cảnh học đường.",
+          "source": "Lag.vn",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOOTNEcFB2MnNRY2Y3VnpwUjJUMmgyZncweEQxQV9nUVBKcmF6TmdVX0otMk5JcENiNlQ0ZzY3Y2xsWExsR2RmcS1NMk0wM0VoSmhvamxCX0RwOUV5dDlCQUtiRDNsUVNnTUtRR0hHS0paVzdmOUMtX0tFMjFLX0cycC1BQTBTMHE4ODM3N1VkbXFtb1lTOElGM2VxR3p5Z1Z6clVMZWZ2d1NhU3JCeDdQcC1ySVlkdUtzMlpR0gG6AUFVX3lxTE0yc1ZMZUE1b0NLN3BjbElPcmNVTFlTdkxvdnFpaHJRNVE5cE9fZkN5NDlDMkw0ZkYyMkNSTkJIQU9qNXJWR25aQmNjZGtEZ3V6ZmRucHlTZ3lsVVB0NXNiYmZvWFhaQVdoRFgxVG9nZjVjSTQ4UVRnNnhRYURNb1JNN3E1UkQwVkxOTDlVdlVTd0tKV3ZqVkhRdjlHQjd3d3I5cmJDWkVwV1hVOXF6RV9EZHpmamJnb1lQdw?oc=5",
+          "image": "https://static.lag.vn/upload/news/26/12/16/images__71__ENXC.jpg?w=800&encoder=wic&subsampling=444"
+        },
+        {
+          "title": "The Walking Dead sắp có phiên bản anime lấy bối cảnh Tokyo",
+          "summary": "Thương hiệu nổi tiếng The Walking Dead chuẩn bị ra mắt series anime lấy bối cảnh tại Tokyo.",
+          "source": "VOH",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcDlPZnJYVWp2R1dwQVBpT1oySjBZSnoxYjA4Wmt2Wnl6a0dJRjJGbDE4X0otREZ5N1Vibm9HeTR2OTlJWko4ek5wTkdLamxCSm1NNlRFVnh4MTZpdWlDOW44VW9JTmRaYVYxNm0yeFIybm5nUjI1TXd2NWo2U2dUbW5LVUtMSHNOSko5MEtPc2l4LVdwc2Nj?oc=5",
+          "image": "https://image.voh.com.vn/voh/image/2026/12/15/voh-1-152051.jpg?w=600"
+        }
+      ],
       "sources": [],
-      "failed": true
+      "failed": false
     },
     {
       "id": "giai_tri",
       "name": "Giải trí (phim ảnh)",
-      "items": [],
+      "items": [
+        {
+          "title": "Avengers: Doomsday nhận điểm phê bình thấp lịch sử Marvel",
+          "summary": "Phim Avengers: Doomsday nhận điểm số thấp nhất lịch sử Marvel từ giới phê bình dù dự báo doanh thu cao.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/avengers-doomsday-nhan-diem-kem-nhat-lich-su-marvel-5157079.html",
+          "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/17/avengers-doomsday-robert-downe-4788-4675-1797475299.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=JgZ6b_z-qLG5s5w-ySCkhQ"
+        },
+        {
+          "title": "Avengers: Doomsday đối mặt làn sóng tẩy chay và hoàn vé",
+          "summary": "Bom tấn Avengers: Doomsday bất ngờ bị tẩy chay tập thể trước giờ chiếu, lượng tìm kiếm hoàn vé tăng vọt.",
+          "source": "Kenh14.vn",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZFprdVk1a0wwR1ktNkIxQjdrd01LZUJNX2VDdnNvUkhkVUItb3hrZjE0LUtfNmdYYmVwclNPWE04OFdZOEN0YXB3UFJZVVhBcTVTbllRSG93VXQ3dEZrcTJjUHZ0SXI2VDdCSjhVOHdrd3h3ck1VVi1UeXNsMmwtVTJyVGlma1pWMmQtMVlaQ21vR2FUNjNTTzFtc213YUR5VlpRYTBjN0JjNEdjSWt1dTJiSzFZZEhENmNjZ3lLMXNSS21YZFFR?oc=5",
+          "image": "https://kenh14cdn.com/thumb_w/1200/203336854389633024/2026/12/17/mv5byjyzztczntityze5ni00owu0ltg5ymitmge4zdu3mdu1ndmwxkeyxkfqcgcv1fmjpgux1360-1797500365075-17975003654911392397682-0-0-712-1360-crop-17975006175551580556982.jpg"
+        },
+        {
+          "title": "Avengers: Doomsday áp đảo phòng vé ngày đầu ra mắt",
+          "summary": "Phim Avengers: Doomsday thu hút 670.000 khán giả trong ngày đầu tiên, áp đảo hoàn toàn các đối thủ.",
+          "source": "스타뉴스",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5mUXdzQjU3alhiSkVaWFBWeVEyaTloRXI4LVZPQ282UzdzV1VzLWh1VlpBaFlWVHRfM0RpVE5VeC1paFVTSDR0UGQybjd6SlUySG4xeFVsYW41aTZoZ3d6TFZ2aXlCbGFyd2VGTWo0VUlUeUFSQVpDbA?oc=5",
+          "image": "https://www.starnewskorea.com/og-card/vi/2026121710002422241/2-20261217110429.jpg"
+        },
+        {
+          "title": "Brad Bird đưa phim hoạt hình Ray Gunn lên Netflix",
+          "summary": "Đạo diễn Brad Bird hoàn thành hành trình 30 năm đưa dự án phim hoạt hình trinh thám Ray Gunn lên Netflix.",
+          "source": "VOH",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQd250ckJRbTZYNHhNLW51eUhfbTl3Zlo3aUZMek8zSWl0OTQ1WVBJdXUzWVlpRUNodE9VQUwweUdITDFsbnJhWElic21QUndLeW81X29EN21FRnMxM3FLTWhfcjIzT1M2c1JvVE9GXzBZbC1WRHAyWUlMWC12LU1tS0ZDNXBZcGNBZVNxdThZUEk4N3ozb2NHWDA3dUg0elRkOFg3azFYTDhuTEh2eWVMYkp4eUJiSXBpa3hjQ0JB?oc=5",
+          "image": "https://image.voh.com.vn/voh/image/2026/12/17/voh-brad-bird-va-hanh-trinh-30-nam-dua-phim-hoat-hinh-trinh-tham-ray-gunn-len-netflix-090843.jpg?w=600"
+        },
+        {
+          "title": "Thảo Tâm 'Mắt biếc' tổ chức lễ vu quy",
+          "summary": "Diễn viên Thảo Tâm tổ chức lễ vu quy cùng bạn trai sau hai năm hẹn hò.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/le-vu-quy-cua-thao-tam-mat-biec-5157210.html",
+          "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/17/720A6950websize-1797492355-5836-1797495449.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=DvGR0JYwPHdiwosaCGSWSA"
+        }
+      ],
       "sources": [],
-      "failed": true
+      "failed": false
     },
     {
       "id": "thoi_su",
       "name": "Thời sự",
-      "items": [],
+      "items": [
+        {
+          "title": "Miền Bắc rét đậm, Mẫu Sơn giảm còn 4 độ C",
+          "summary": "Ngày 17/12, miền Bắc chuyển rét sâu, nhiều trạm vùng núi dưới 11 độ C, riêng Mẫu Sơn (Lạng Sơn) rét buốt xuống 4 độ C.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/mien-bac-ret-sau-mau-son-xuong-4-do-c-5157219.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/img-jpg-1797491268-7430-1797491295.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=65LnWxBUYUjPS9Rah2_5nw"
+        },
+        {
+          "title": "Việt Nam chế tạo phương tiện ngầm cảm tử Yết Kiêu",
+          "summary": "YK-15C mang 35 kg thuốc nổ do kỹ sư Việt Nam chế tạo, thiết kế tấn công tàu chiến giãn nước tới 1.000 tấn.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/phuong-tien-ngam-cam-tu-mang-ten-yet-kieu-5156329.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/huy-1797410350-4589-1797475171.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=nlA0ljZS-Nn8UG8r61PJJw"
+        },
+        {
+          "title": "Đề xuất xây cống ngăn triều trên dòng chính sông Sài Gòn",
+          "summary": "Chuyên gia đề xuất nghiên cứu xây cống ngăn triều sông Sài Gòn để kiểm soát nước, giúp nội đô thoát nước và giảm nâng đê.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/de-xuat-xay-cong-ngan-trieu-tren-song-sai-gon-5157229.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/IMG6245-1797492770-7161-1797492773.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=rPVUm_gK8Ff1JAXzunBXvw"
+        },
+        {
+          "title": "Đồng Tháp xây đại lộ 10 làn xe nối cao tốc",
+          "summary": "Đại lộ Hùng Vương dài 9,2 km với 10 làn xe sẽ nối Mỹ Tho với cao tốc TP HCM - Trung Lương, hoàn thành năm 2028.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/dai-lo-hung-vuong-noi-my-tho-voi-cao-toc-5157121.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/wm1-wm1-1797486179-8522-1797486183.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=89PZVBgZSNjP1Hy8ndvPJA"
+        },
+        {
+          "title": "Nghiên cứu tạm dừng biện pháp hoãn xuất cảnh do nợ thuế",
+          "summary": "Cơ quan chức năng đang nghiên cứu phương án tạm dừng áp dụng biện pháp tạm hoãn xuất cảnh đối với các trường hợp nợ thuế.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdjFJdjVTVFJ1aWF2X0VNYzhtY1Q2Q1FiSHE0LUhQaXljR2hmR3B2NXFCbkZSdmx6ZGVOV2ZFclVMY01WQjBJRU1vNW14ZktfZ1ExRFAtcUZqYVJiSE13UkNnM1FrTHJfeklId05sdEZEMEZoOGZsd2hLWlVPdl8wdng5YTJTVUdrNUxDMTdBTzIwYVE?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/vpcvodbp/2026_12_17/a42i6607_1797487851052189825017.jpg"
+        }
+      ],
       "sources": [],
-      "failed": true
+      "failed": false
     }
-  ],
-  "joke": "Làm content khác gì chơi game nhịp điệu đâu, múa tay múa chân combo cực gắt cả buổi xong mới phát hiện ra... nhạc nền bản quyền bị đánh gậy từ đời nào."
+  ]
 }
