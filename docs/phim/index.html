@@ -439,7 +439,7 @@
     const qw = norm(title).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
     const near = (x) => { const w = new Set(base(x.title).split(/[^\p{L}\p{N}]+/u)); return qw.length && qw.filter((t) => w.has(t)).length / qw.length >= 0.6; };
     const films = pages.sort((a, b) => a.index - b.index).filter((x) => x.pageprops && x.pageprops.wikibase_item && near(x)
-      && (/\b(film|movie|phim)\b/i.test(x.description || "") || (same(x) && /\banime\b/i.test(x.description || ""))));
+      && (/\b(film|movie|phim)\b/i.test(x.description || "") || (same(x) && (!x.description || /\banime\b/i.test(x.description)))));
     const p = films.find((x) => same(x) && (!year || (x.description || "").includes(String(year)))) || films.find(same)
       || (year && films.find((x) => (x.description || "").includes(String(year)))) || films[0];
     if (!p) return null;
@@ -448,6 +448,7 @@
     const cl = e.claims || {};
     const years = (cl.P577 || []).map((c) => ((((c.mainsnak || {}).datavalue || {}).value || {}).time || "").slice(1, 5)).filter((y) => /^\d{4}$/.test(y)).sort();
     const dids = (cl.P57 || []).map((c) => ((((c.mainsnak || {}).datavalue || {}).value || {}).id)).filter(Boolean).slice(0, 3);
+    if (!dids.length && !years.length) return null;
     let director = "";
     if (dids.length) {
       const L = (await wd({ ids: dids.join("|"), props: "labels", languages: "vi|en" })).entities || {};
