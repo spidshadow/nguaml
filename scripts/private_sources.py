@@ -266,7 +266,7 @@ def ics_events(now, days_ahead=1):
                 if not r.content.lstrip().startswith(b"BEGIN:VCALENDAR"):
                     raise ValueError("link không trả về lịch (có thể admin chặn hoặc link đã bị đặt lại)")
                 cal = icalendar.Calendar.from_ical(r.content)
-                n = 0
+                n = w = 0
                 for ev in recurring_ical_events.of(cal).between(start, end):
                     if str(ev.get("STATUS", "")).upper() == "CANCELLED":
                         continue
@@ -295,7 +295,8 @@ def ics_events(now, days_ahead=1):
                     out.append({"time": shown, "title": title, "source": src, "place": place[:120],
                                 "url": "", "sort": sort})
                     n += 1
-                _log(f"{name}: đọc được lịch, {n} sự kiện hôm nay và mai")
+                    w += src == "Lịch công việc"
+                _log(f"{name}: đọc được lịch, {n} sự kiện hôm nay và mai ({w} lịch công việc)")
             except Exception as e:  # noqa: BLE001
                 _log(f"{name}: lỗi {type(e).__name__}: {str(e)[:120]}")
                 errors.append(name)
