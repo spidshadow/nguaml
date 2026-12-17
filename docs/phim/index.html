@@ -451,8 +451,8 @@
     if (!dids.length && !years.length) return null;
     let director = "";
     if (dids.length) {
-      const L = (await wd({ ids: dids.join("|"), props: "labels", languages: "vi|en" })).entities || {};
-      director = dids.map((id) => { const l = (L[id] || {}).labels || {}; return (l.vi || l.en || {}).value; }).filter(Boolean).join(", ");
+      const L = (await wd({ ids: dids.join("|"), props: "labels", languages: "vi|en|mul" })).entities || {};
+      director = dids.map((id) => { const l = (L[id] || {}).labels || {}; return (l.vi || l.en || l.mul || {}).value; }).filter(Boolean).join(", ");
     }
     const sl = e.sitelinks || {}, src = sl.viwiki ? ["vi", sl.viwiki.title] : sl.enwiki ? ["en", sl.enwiki.title] : [lang, p.title];
     const ex = ((await wq(src[0], { prop: "extracts", exintro: "1", explaintext: "1", exsentences: "3", titles: src[1] })).query || {}).pages || [];
