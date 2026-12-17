@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 // Đồng bộ trang Điện ảnh phiêu lưu ký (app Ngựa ml) với sheet này.
 // Dán toàn bộ vào Tiện ích mở rộng > Apps Script của chính sheet, rồi Triển khai > Ứng dụng web
 // (Thực thi với tư cách: Tôi, Ai có quyền truy cập: Bất kỳ ai). Dữ liệu chỉ nằm trong sheet của bạn.
