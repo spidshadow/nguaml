@@ -434,8 +434,11 @@
     const word = lang === "vi" ? "phim" : "film";
     const pages = ((await wq(lang, { generator: "search", gsrsearch: (title + " " + (year || "") + " " + word).trim(), gsrlimit: "5",
       prop: "pageprops|description", ppprop: "wikibase_item" })).query || {}).pages || [];
-    const same = (x) => norm(x.title.replace(/\s*\([^()]*\)$/, "")) === norm(title);
-    const films = pages.sort((a, b) => a.index - b.index).filter((x) => x.pageprops && x.pageprops.wikibase_item
+    const base = (t) => norm(t.replace(/\s*\([^()]*\)$/, ""));
+    const same = (x) => base(x.title) === norm(title);
+    const qw = norm(title).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+    const near = (x) => { const w = new Set(base(x.title).split(/[^\p{L}\p{N}]+/u)); return qw.length && qw.filter((t) => w.has(t)).length / qw.length >= 0.6; };
+    const films = pages.sort((a, b) => a.index - b.index).filter((x) => x.pageprops && x.pageprops.wikibase_item && near(x)
       && (/\b(film|movie|phim)\b/i.test(x.description || "") || (same(x) && /\banime\b/i.test(x.description || ""))));
     const p = films.find((x) => same(x) && (!year || (x.description || "").includes(String(year)))) || films.find(same)
       || (year && films.find((x) => (x.description || "").includes(String(year)))) || films[0];
