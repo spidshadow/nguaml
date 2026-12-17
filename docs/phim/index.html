@@ -495,7 +495,7 @@
     // Gõ tên phim xong: tự tìm năm, đạo diễn, mô tả (chỉ điền ô còn trống).
     const found = h("div", { class: "desc found full" });
     note.before(found);
-    let info = old && old.desc ? { desc: old.desc } : null, asked = "";
+    let info = old && old.desc ? { desc: old.desc } : null, asked = "", autoDir = "";
     const lookup = async () => {
       const t = form.querySelector("#m-title").value.trim(), y = form.querySelector("#m-year").value.trim();
       if (!t || t + "|" + y === asked) return info;
@@ -505,11 +505,12 @@
       info = i;
       if (!i) { found.textContent = "Không tìm thấy thông tin phim này, bạn tự điền nhé."; return null; }
       if (i.year && !form.querySelector("#m-year").value.trim()) form.querySelector("#m-year").value = i.year;
-      if (i.director && !form.querySelector("#m-director").value.trim()) form.querySelector("#m-director").value = i.director;
+      const dEl = form.querySelector("#m-director");
+      if (!dEl.value.trim() || dEl.value === autoDir) { dEl.value = i.director || ""; autoDir = dEl.value; }
       found.textContent = i.desc || "Đã điền năm và đạo diễn.";
       return i;
     };
-    if (!old) form.querySelector("#m-title").addEventListener("change", lookup);
+    if (!old) { form.querySelector("#m-title").addEventListener("change", lookup); form.querySelector("#m-year").addEventListener("change", lookup); }
     if (!old && v.title) setTimeout(lookup, 0);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
