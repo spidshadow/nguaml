@@ -14,13 +14,15 @@
 </head>
 <body>
   <header>
-    <div class="brand"><img class="logo" src="icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Bản tin Ngựa ml</div>
-    <div id="date" class="date">Đang tải...</div>
+    <div class="head-text">
+      <div class="brand"><img class="logo" src="icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Bản tin Ngựa ml</div>
+      <div id="date" class="date">Đang tải...</div>
+    </div>
+    <nav class="apps" aria-label="Mục khác">
+      <a class="app-icon" href="https://spidshadow.github.io/manga/" title="Tủ truyện" aria-label="Tủ truyện"><img src="icons/app-truyen.png?v=2" alt="" width="40" height="40"></a>
+      <a class="app-icon" href="phim/" title="Điện ảnh phiêu lưu ký" aria-label="Điện ảnh phiêu lưu ký"><img src="icons/app-phim.png?v=1" alt="" width="40" height="40"></a>
+    </nav>
   </header>
-  <nav class="apps" aria-label="Mục khác">
-    <a class="app-tile" href="https://spidshadow.github.io/manga/"><img src="icons/app-truyen.png?v=2" alt="" width="52" height="52"><b>Tủ truyện</b><small>Đọc manga, theo dõi tiến độ</small></a>
-    <a class="app-tile" href="phim/"><img src="icons/app-phim.png?v=1" alt="" width="52" height="52"><b>Điện ảnh phiêu lưu ký</b><small>Điểm, review và wishlist</small></a>
-  </nav>
   <main id="app" aria-live="polite"></main>
   <footer>
     <button id="btn-push" class="btn">Bật thông báo 8h sáng</button>

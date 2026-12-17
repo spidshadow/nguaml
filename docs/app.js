@@ -29,10 +29,11 @@ function renderQuote(q) {
   const media = q.image
     ? h("img", { class: "quote-img", src: q.image, alt: "Ngựa ml", loading: "lazy" })
     : h("div", { class: "quote-fallback", "aria-hidden": "true" }, "🐴");
-  return h("section", { class: "card quote-card" }, media,
-    h("div", { class: "quote-body" },
-      h("p", { class: "quote-text" }, q.text),
-      q.image_prompt ? h("details", { class: "prompt" }, h("summary", {}, "Prompt ảnh hôm nay"), h("p", {}, q.image_prompt)) : null));
+  return h("section", { class: "card quote-card" },
+    h("div", { class: "quote-body" }, h("p", { class: "quote-text" }, q.text)),
+    media,
+    q.image_prompt ? h("div", { class: "quote-body" },
+      h("details", { class: "prompt" }, h("summary", {}, "Prompt ảnh hôm nay"), h("p", {}, q.image_prompt))) : null);
 }
 
 function renderOnThisDay(o) {
