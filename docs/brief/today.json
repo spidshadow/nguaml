@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-16",
-  "date_label": "Thứ Tư, 16/12/2026",
-  "generated_at": "2026-12-16T07:30:06+07:00",
+  "date": "2026-12-17",
+  "date_label": "Thứ Năm, 17/12/2026",
+  "generated_at": "2026-12-17T07:30:12+07:00",
   "quote": {
-    "id": 100,
-    "text": "Sinh nhật có bánh, có nến, có mini. Điều ước của mình chưa kịp nói thì mini đã thổi mất nến.",
-    "action": "ngồi hai bên một chiếc bánh sinh nhật có một cây nến, Ngựa ml mini phồng má vừa thổi tắt nến còn khói nhỏ bay lên, Ngựa ml sững sờ mắt tròn xoe",
+    "id": 46,
+    "text": "Mình nhờ mini nhắc uống nước. Mini nhắc xong rồi quên uống luôn.",
+    "action": "Ngựa ml mini cầm loa nhỏ nhắc nhở, Ngựa ml ôm ly nước to, cả hai cùng ngáp",
     "mini": true,
-    "image": "img/quote-100.png",
+    "image": "img/quote-46.png",
     "image_prompt": null,
     "image_desc": null
   },
@@ -17,21 +17,28 @@
     "failed": false
   },
   "on_this_day": {
-    "date_label": "16/12",
+    "date_label": "17/12",
     "items": [
       {
-        "year": 2016,
-        "years_ago": 10,
-        "title": "IEM Gyeonggi 2016: Samsung Galaxy thắng Team Liquid 2-0, vào chung kết",
+        "year": 2017,
+        "years_ago": 9,
+        "title": "EVOS Esports và Hall of Fame giành vé dự VCS Mùa Xuân 2018 qua vòng thăng hạng",
+        "detail": "",
+        "url": "https://www.facebook.com/vnesportstv/posts/pfbid03qosG2V4r8SM8k9CqdKPcn3No6YyEBoMXTqqjtCutCNmRmFuyAZCASgtxX3CuXGwl"
+      },
+      {
+        "year": 2021,
+        "years_ago": 5,
+        "title": "Burst The Sky thắng Cerberus 2-0, chấm dứt mạch bất bại, vào top 4 VCS Mùa Đông 2021",
         "detail": "",
         "url": ""
       },
       {
-        "year": 2019,
-        "years_ago": 7,
-        "title": "GBM gia nhập Griffin làm huấn luyện viên cho mùa 2020",
+        "year": 2025,
+        "years_ago": 1,
+        "title": "Nuna gia nhập 9G",
         "detail": "",
-        "url": "https://www.facebook.com/vnesportstv/posts/pfbid0QMSBavTBRAM4g2hFFTd9ej1Zk9vKDgNVLHktjespnA2YTjM3kD7ufEwcruQtf4dcl"
+        "url": ""
       }
     ]
   },
@@ -39,218 +46,38 @@
     {
       "id": "lol",
       "name": "LoL Esports",
-      "items": [
-        {
-          "title": "Riot Games công bố thể thức playoff và phân bổ suất mới cho LCP 2027",
-          "summary": "Riot Games hé lộ thể thức playoff, phân bổ suất và hệ thống vòng loại cho LCP 2027.",
-          "source": "Sheep Esports",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQQjdDX3BPMjg5SjFSUXdIdUNVVGVtVVg4NDVKbEp0T0FlY2JuWGlLYVdOdXlrd0NZV0kxakJDNkVDOHhWck9sakJ6a1lkNlk4MjBsOGVrdzVrVld1bi1aTWtnSlR0Tjl0ZW9uQm51SEpLSmNIUmpQaEkwNUFXTVQ2ZnE1YWY1aXowMkJGOXpLbEFzVlphXzJpQ19tQUREcmozSHAtUFJoRTdYc1VhNHJ3cUlqSzRiTDFJSU5OUktpbDRHNEk2ajBzSlJtQQ?oc=5",
-          "image": null
-        },
-        {
-          "title": "Fnatic thay đổi ban lãnh đạo và bổ nhiệm Anna Baumann làm CEO mới",
-          "summary": "Fnatic thoát khỏi diện quản lý phá sản, Anna Baumann chính thức trở thành CEO mới.",
-          "source": "www.kotaworld.it",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxORjNSVE1pdTl0a1htYjZZRlYtREZBVUJZNEhIOFg1UGdBanRzWTVobW5hU1pQQllTWlpIM3dHR0VsYVdLa1pZMTIyM1NUa2oyR3Z2LXlWc1U0Vm9SVU85Q2lGamhjSXh1eWlVWTFNdFk2M2JSMF9rOEdHOUFEUWFmMVZDaHNMYWRNYUdkZ1h2WFFYWDlJRlpRMnItMWszdw?oc=5",
-          "image": null
-        },
-        {
-          "title": "Faker, Keria và Zeus được vinh danh tại Sảnh Danh Vọng Esports Hàn Quốc",
-          "summary": "Bộ ba Faker, Keria và Zeus nhận giải thưởng Ngôi sao 2026 tại Hàn Quốc.",
-          "source": "Sheep Esports",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWVBoLU54QlhidE12LWVMeXE3SFpYYVNJOWdncWFOVDdPend2YWhYZkJVa1pUQm9mUU9BUGZ3WmFDdUpMbG9xbVoyb0MyTzNqQTFNaHdHVnZLeXZkRmVGc01uRTBfZE4tQlVoNGd0ZWpSNGNhRkJucFhSY1o3N0ozMFFSNGRnQUtOWTFWMlFqaGJmTjNoUzR3SVpQdlNlZUViaTZLcDZ1WXhOUkhTejNfZDRPOUtFMHNxMVhVN2FrUQ?oc=5",
-          "image": null
-        },
-        {
-          "title": "LCK Awards 2026 công bố danh sách đề cử cho sáu hạng mục tuyển thủ",
-          "summary": "Giải thưởng LCK 2026 chính thức công bố các đề cử cho sáu hạng mục tuyển thủ.",
-          "source": "Sheep Esports",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPcU1GUUhaX2prM1V0aHZqS0dwWTAyajlqTnVKVk1xbWx2QWZ0ZzBKcGQ0MzVwOFVyOFhYNjc1bkYzOVAwSlZqRmEzaVlLWkNqUjFJUlptQ2lndHVBUlR2UHRYOG9ILXI5bERMczFNOHI2YjZBVFlMN29zS2lsSk5ZWkxYTXdUcEJLbmpEbWN0YjVhUzZPMk5CWFVXQW5GQnhkOTFnRjN2aDVIb0Ja?oc=5",
-          "image": null
-        },
-        {
-          "title": "Peter gia nhập Trace Esports giữa tin đồn đội tuyển này đến LPL 2027",
-          "summary": "Peter gia nhập Trace Esports trong bối cảnh đội tuyển này đồn đoán vào LPL 2027.",
-          "source": "Sheep Esports",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOOV9pNWROeUxZLUVTRDZHalJCdjVHTjR1R3ZodkhmcERRSzI3QXVPc3NyZVlGRzY4SXNsZjllUGpscEg0dUE0VXZObzFnbkhwS1J6RWt4aF9sblZ3ZFNjVGlSYzl0ckRZa0dPM0ZFaHJ3T3V2OXdzc3UtSmxuaUxZYmtYMlZkcWl4TGtoT3ZXbklMVTFxMW5jamw2UTJRMTUyUjJkRVpNNzJ3VEVEMWhVdHdsTkR3U21RbGJ4WG9n?oc=5",
-          "image": null
-        }
-      ],
+      "items": [],
       "sources": [],
-      "failed": false
+      "failed": true
     },
     {
       "id": "the_thao",
       "name": "Thể thao",
-      "items": [
-        {
-          "title": "Yamal lập kỷ lục đắt giá nhất lịch sử bóng đá",
-          "summary": "Lamine Yamal vươn lên thành cầu thủ có giá trị chuyển nhượng cao nhất lịch sử bóng đá thế giới.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5jQzA0NEp1dW9jbmtwTVZQaDZQNmc3WWZ3UXZZX0RvLVlDNHlDMHNEV2Q2bnF1MmdGWUozT3pYVjBTNlNWV0dtQ0JWUWhhUFpOa0FmU2ZPOE82WHRLQXBzUkxqUEVxV1NrQUFEV0gtcjdfMTVoWlFj?oc=5",
-          "image": null
-        },
-        {
-          "title": "Cuộc đua Quả bóng vàng Việt Nam 2026",
-          "summary": "Đình Bắc, Hoàng Đức và Quang Hải là những ứng viên sáng giá cho danh hiệu Quả bóng vàng Việt Nam 2026.",
-          "source": "Thể Thao 247",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNM2ZHNE8xOUQ5bzVRMDkwSHlyaEpzYUF1azh5cW43LVpleXNrYlFWUjktWW10M3FPVWsxTEJQbG4tZWJvc1c3eUVDUzltMjBQS2w3bVpCWldPQzl1WVBJRVFvRGJfc19yZ0tLclh0UGRRVGFqOG5RQkNVeldzTlhZMV9tajJIVHF5YkxrUHdIdzJOdzNxcG5GN1NTX0R4UWVOZHNSbHlqVDA?oc=5",
-          "image": "https://imgthumb-cdn.thethao247.vn/thumbamp/files/hoan106/social-thumb/2026/12/15/top-scr-20261215-glgq-6b207e287cf05.jpeg"
-        },
-        {
-          "title": "Món hời chuyển nhượng 0 euro của Real Madrid",
-          "summary": "Real Madrid tiếp tục thể hiện sự khôn ngoan trên thị trường chuyển nhượng với thương vụ miễn phí chất lượng.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE10TmVSTjZweF9sbDFYMGgtbHJRYnI2UVI0aXMzajFPR3JBTDZpcTdQbWd5UzNuT2VHeHNkRVdpYVdlTHJ1MzBpUjN1c3FjYXpSdXk0X1VOTGV5NFphVktuVE9xSTBmYnkyaDBVRjhTMmJJZw?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/sotnzt/2026_12_15/HZcd_34WAAAWz0j_1.jpeg"
-        },
-        {
-          "title": "Trần Hưng Nguyên phá kỷ lục Đại hội thể thao sinh viên ĐNA",
-          "summary": "Kình ngư Trần Hưng Nguyên xuất sắc giành cú đúp huy chương vàng và phá kỷ lục tại đại hội.",
-          "source": "Webthethao",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOQ3FWQjQ0NzN3WHRhYjJBajdoTFJfWk05YjViYTZXeDJ3MnRuRnVqS3F0RU9Lb3B6Z0ljNG13QzJxemNLVlBtQXZONkc1REY0ZEtwNEdCOFBaTzlWQ1R5Z25tTVd0N3VtcFVvX2hzYzFreEY4UG9FSXJMLVBLbW9mMzZsYlF2NlloanZMWjBxOV9rZW5nTmppUDZKZUtQWWtxV1NiQVJOV2FXaktGRHUyOXpmbkJTSWY1ZEF2R1RzMA?oc=5",
-          "image": null
-        },
-        {
-          "title": "Báo Tây Ban Nha ấn tượng với tài năng U17 Việt Nam",
-          "summary": "Truyền thông Tây Ban Nha bày tỏ sự ngỡ ngàng trước màn trình diễn của cầu thủ U17 Việt Nam tại World Cup.",
-          "source": "Thể Thao 247",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNU0dxdW9fajAzRU1fV1p3Y1Q1bm81MXZlbXUxOFVlUGV6c3dROWcwdVE0WEk0VWxISDBHZzZXWHp2Q3FTN0VtVTJOTzJQS2l3OFRTWldsblZobUkyZW5sM0pyNEJDZU9zN05abkZtOC0tUGxNOFRXZWxhbjc1dGFHNV9rbVZYa2J0WFVuTzVKU2otZDhaNG1hNG5Jc3RzZTlZN2J5bXFSVUpjb2tJbGpr?oc=5",
-          "image": "https://imgthumb-cdn.thethao247.vn/thumbamp/files/camhm/social-thumb/2026/12/15/top-923704680_1487557599995655_3220487339033369127_n-1-6b20864e5b301.jpg"
-        }
-      ],
+      "items": [],
       "sources": [],
-      "failed": false
+      "failed": true
     },
     {
       "id": "manga_anime",
       "name": "Manga / Anime",
-      "items": [
-        {
-          "title": "The Walking Dead sắp ra mắt anime lấy bối cảnh tại Tokyo",
-          "summary": "Thương hiệu TheWalkingDead mở rộng sang lĩnh vực hoạt hình với dự án anime mới lấy bối cảnh tại Tokyo.",
-          "source": "VOH",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQcDlPZnJYVWp2R1dwQVBpT1oySjBZSnoxYjA4Wmt2Wnl6a0dJRjJGbDE4X0otREZ5N1Vibm9HeTR2OTlJWko4ek5wTkdLamxCSm1NNlRFVnh4MTZpdWlDOW44VW9JTmRaYVYxNm0yeFIybm5nUjI1TXd2NWo2U2dUbW5LVUtMSHNOSko5MEtPc2l4LVdwc2Nj?oc=5",
-          "image": "https://image.voh.com.vn/voh/image/2026/12/15/voh-1-152051.jpg?w=600"
-        },
-        {
-          "title": "Manga âm nhạc Girl meets Rock! chính thức được chuyển thể thành anime",
-          "summary": "Bộ manga âm nhạc hấp dẫn Girl meets Rock! sẽ được chuyển thể thành anime truyền hình trong thời gian tới.",
-          "source": "Tuổi Trẻ Cười",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNMnN3ckxEV0V6bVl5UGVaZmJCX2MxZnhLdXpUQTBiXzFmTmswWUh5SGVjcjU4NzB0eTh4SXQyZEtMai00MV9NX0p5VDAwZkU2QWllWWwxSm1nZnktd0lRMld1cE9ra3JrdnMweHQ4ZGdiRjcyRDFlZUhnckU4czB0TXliZHdqcXhsOU55blktcVl2aTBUS0g0Y3pUbE5QN0E?oc=5",
-          "image": "https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/12/14/gmr-poster-179723600581365610189-250-0-878-1200-crop-17972374154182076346499.jpeg"
-        },
-        {
-          "title": "Netflix tiếp tục mở rộng vũ trụ Cyberpunk bằng loạt hoạt hình mới",
-          "summary": "Netflix công bố kế hoạch mở rộng thương hiệu Cyberpunk với nhiều series hoạt hình hoàn toàn mới.",
-          "source": "Tuổi Trẻ Cười",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOM01qVzNuUWl2cHl4TzQ0a01ta3dGNlFxMTlreFBfa2wxSVJJMzdfa0VsdC1iUmIxRGthdTRFZXMxdGFqMXBkRHQ4SmNzQUtUTkRiR3pYaVY1el8wVVZBc1ZVb2VEcnA5TlJ2ZGstMGRxWXRLU1Z3TUdqVU50Mi1nUzJvZlpIYTFPMHZfSTBmVXJKeG00YXVEQ3hjdEozNnJiRlRV?oc=5",
-          "image": "https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/12/13/ncstrailerstill016-1797169294144924859189-0-0-1005-1920-crop-1797169342819502647271.png"
-        },
-        {
-          "title": "Huyền thoại Satoshi tái xuất sóng truyền hình trong dịp kỷ niệm 30 năm Pokémon",
-          "summary": "Nhân vật Satoshi trở lại màn ảnh nhỏ Nhật Bản trong món quà đặc biệt kỷ niệm 30 năm anime Pokémon.",
-          "source": "Lag.vn",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQOW14WkloSkc3alREaTQ4dXBkVHQ5UnB6OFl5eGlLM3hSY0Vtb1B3NzJ1eXN4bllpbGlzcEhRWm1iVHU2a1ZRNVpwdVZNNVZjeWNUVXZ4VmVLYjVOck1Hd0pXSjR0VERNbENGdlVfY2FBTnVWbGM4M1NPRjJTdmNXR3QybjFVM2pvaDBQSGxlNm4ySHBaNUExalV2dGtWUWc10gGfAUFVX3lxTE8wMEoxSUFyYXZXbVE1M3I1dWc5UDVadllfbkpBTWR4eTZvNlM4dmVpSmJ1SVRmRkR6Y05CTXVQTU9nbzV2c0Q4VV9nWWVVYno3a29Mbi00eE1sbllXeS15TGVHYXktN0lzTVJWTDVWcmdPczRDNUxnNGZMNDJlZFE5b0pScVVFTHpUMkVnRkYtbGhEMEJWc1dna1k2WVRnYw?oc=5",
-          "image": null
-        },
-        {
-          "title": "Tác giả One Piece hình tượng hóa Ace thành chị gái của Luffy",
-          "summary": "Eiichiro Oda gây bất ngờ khi chính thức vẽ hình tượng Ace dưới phiên bản là chị gái của Luffy.",
-          "source": "m.gamek.vn",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOcTRrVGhxLWltQmgydVFaMk9jNTR2Y0pMNF9PdTBWQzRvVjlfU2Z3QXdNMDRGLTFGT0tlX0U5SEc2TGVQUllVR1pteHdsTFlIQjJzcmZEdUN6MlJHSHBuWExsMXZpeFAxLTVUTFlzRm8yVVR4bTBPTkZ2Ti1oRzRoNVpOSGNMMk0xb3UzdTkyZjdCWFpuaDRXNmZ2TExwWEF0T3NVOHlFRy1UY1F2OXc?oc=5",
-          "image": null
-        }
-      ],
+      "items": [],
       "sources": [],
-      "failed": false
+      "failed": true
     },
     {
       "id": "giai_tri",
       "name": "Giải trí (phim ảnh)",
-      "items": [
-        {
-          "title": "Dune 3 tạo cơn sốt phòng vé toàn cầu và tại Việt Nam",
-          "summary": "Bom tấn Dune 3 thu hơn 1,3 tỷ đồng tại Việt Nam dù chưa ra rạp, gây bão mạng xã hội với sự góp mặt của Robert Pattinson.",
-          "source": "aFamily",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdmJob3VNRWt2SHJOaE5IX2UxX3diaGVMeWpDTm9mQnA4cDBiZ1BNWWtJdVE4cm9PR1FTYktKbWZUTERMV1RtMk1TR2tmZkJfdVZ3ZDhlNjF2cExycTFjLVR1NGYwNERuZ3RXSGVSTzBCeFBaTzVmSmtjaU0zZG5NQUh6WExGc2FQNHBFLVRmcWRmZ3dsSjV6VDNpdGgzbThNS29sRHBGdnBjaGlqSHlVZHFKamFsUTJmaU5VUVNTa3hpTFVac3FxQ2pfNDFnU2JE?oc=5",
-          "image": "https://afamilycdn.com/thumb_w/1200/150157425591193600/2026/12/15/avatar1797323130584-179732313195436258289.jpg"
-        },
-        {
-          "title": "Cơn sốt chuẩn bị cho bom tấn Avengers: Doomsday",
-          "summary": "Khán giả toàn cầu săn đón danh sách 15 phim phải xem trước thềm bom tấn Avengers: Doomsday công chiếu.",
-          "source": "Kenh14.vn",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQRUgzUVNrR2tvTjZpVThCWThMbDlIWE00SDFLRW9uZDBVWC13dHg2SWU5dUpFNm5XeFRrZXpuR0g3TU84ZFNId2FCQXUyT1B3LWpvQnBldjU4cDZNbjVRa0F2Ym9XM1dkYzFtYkdBc0hZLVk0VmM2allOS2RBaFYtdXNKUUJGVWNGNVo3OWdEYTRFbmJFZ25MM3lRU2ptaEVGWXp1V2Yxa2ViNG53LUhqdTBVZmx6bVl4Ny00NVVSU19wcDNkeDk2dlFR?oc=5",
-          "image": "https://kenh14cdn.com/thumb_w/1200/203336854389633024/2026/12/15/amyscyds84mxa7xyv7msa6-101346-1797319093947-1797319094544605430067-40-0-573-1019-crop-1797319300996312064820.jpg"
-        },
-        {
-          "title": "Trại giam hạnh phúc gia nhập câu lạc bộ phim 300 tỷ",
-          "summary": "Phim Trại giam hạnh phúc chính thức vượt mốc 300 tỷ đồng, làm nóng cuộc đua phòng vé cuối năm.",
-          "source": "Laodong.vn",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSGlzUldwczR1TzkxOU5SbjRhc3JqQVBKWnRVdXhOajdnRHZLNXYwRTNQMGlPZ1ZOcXNtVllSWmgyM3A1a0wtOEFWeXNwNHpzd2Z5RndXWnphR2NtRlJDRjJPdTJSUmtvQjFsdzRHNkpBVnRlQ3A1MnFjNWxnWGU3dzlxLTUwWFZkRU5feWlFTU5YTEpPaktobzdKYWJBY3lpa3ZZVWdoUWcwbGNmZmlPS2lUbmNlVFJwcWRVMElOXzdJeF96VV83NQ?oc=5",
-          "image": null
-        },
-        {
-          "title": "Dàn sao trăm tỷ đối mặt thử thách doanh thu",
-          "summary": "Steven Nguyễn và Lê Hạ Anh chật vật khi các phim đóng chính ghi nhận doanh thu thấp trong năm 2026.",
-          "source": "Eva.vn",
-          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQZEpyQi0zRm44WG8zcF9ZVkJzT01vZVExcGxfUkx4a01IQ0ZPY0FITXRGYXE5Q0J6Y3VzZHBiNVNuQ00xWk0xYVItWGsyVDZaRVE3RXBtX0s3R2hVMHVSX1FUMGlPNTlsUndOLU90S2VxeG1raG5haVlibHBKSTdKS2dIU3lOT2JnMFpkeWZ4RGZGTC1FLWNnbjVMTndJX08zek81ZmJzSl9xbi1xT3R2dzFtdTRlMU5PTVJqTVFHMDFPR0FnX0RwTjh3Y2haTE1OQy11bDFCdXhLdHU0VURkalZxVnN3SlhheUtF?oc=5",
-          "image": "https://cdn.eva.vn/upload/4-2026/images/linhth/img-social-uploadbtv-thie----t-ke-----chu--a-co---te--n---6-12-15t.-0--1797348900-992-width1200height628-watermark.jpg"
-        },
-        {
-          "title": "Kỷ lục ấn tượng của các đạo diễn Việt trăm tỷ",
-          "summary": "Danh sách 5 đạo diễn Việt Nam có phim vượt mốc 300 tỷ đồng, nổi bật với thành tích khủng của Trấn Thành.",
-          "source": "Kenh14.vn",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaF8ybmlOTFd6R2JScUh4M19xSXZpSE9KakVURi1GRnRNWjJoVVFWS1JYdE04Q2s2eVFZTy1pTDdPUWwtMHVhbkhlNnpzblFEcWlRd2VXQzgzM2hucG5UUFNVYXlaU25qZ2NJYnJlTTNvQXJwWlZBUS12N2pkbW93b3MxcUN4ejhUel9kTTgyVFB6bE1QYjhXSGVfVDlzN2htTVR1MXBVa0JJU3RlYm5ZM19QQVVfNjFha2NGQU1VOA?oc=5",
-          "image": null
-        }
-      ],
+      "items": [],
       "sources": [],
-      "failed": false
+      "failed": true
     },
     {
       "id": "thoi_su",
       "name": "Thời sự",
-      "items": [
-        {
-          "title": "Lãnh đạo phương Tây chỉ trích Nga tại G20",
-          "summary": "Nhiều lãnh đạo phương Tây lên án ông Putin tại hội nghị G20 và yêu cầu chấm dứt chiến sự tại Ukraine.",
-          "source": "TAMDA MEDIA",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZ1dIR0ZjX1JDSFB3YmRMbHVra1UyUjFCTk9ueU9fdkw0cHRES19iV2lVeGllN0VtNU9BaGhzamJOQWV4dUF0TGM3a2xhWmp1ZWU5cUo0UTJWeTBpV2cyUVhOZ1lEcmVlSS0xYVZCTEpVbGpRTFJHTHd2c0pLdm9nNVFEQVlHanBqQWVnM3JUNnFVU3FtZmY2ZWFvSlc3bHVld2FHWVNUamdpVktoSGVVUk5B?oc=5",
-          "image": "https://d300nzfp1n1jsy.cloudfront.net/630_360_1793716653_223_acbcca6706.webp"
-        },
-        {
-          "title": "Nga và Ukraine trao đổi tù binh lớn nhất lịch sử",
-          "summary": "Hai bên vừa tiến hành đợt trao đổi tù binh quy mô lớn chưa từng có kể từ khi xung đột bùng nổ.",
-          "source": "TAMDA MEDIA",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVTQxcm5jRUEyaG90ZzZFRUI1V3FCSWxnZmd0azBuc21rT2M5YUU0Qjh5LVIwcXpRRjVMTTdOcnNiQmRTUHJOOVY0MENZNWJaQnowWnhQZmc1cjM4UGZFeUdxT1JHTl9MMkp0MHBxVTNpczloYjFaTVFneEZkM0pJc2oydElHZ1F0LUpJMy0zMA?oc=5",
-          "image": "https://d300nzfp1n1jsy.cloudfront.net/media_ngaukrainetienh_0_1797340841860_86978d9328.webp"
-        },
-        {
-          "title": "Việt Nam và Hoa Kỳ thúc đẩy hiệp định thuế",
-          "summary": "Hai nước đang tích cực thúc đẩy sửa đổi hiệp định tránh đánh thuế hai lần nhằm tăng cường hợp tác kinh tế.",
-          "source": "TAMDA MEDIA",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPLWtER2U2dDNwanhINC1PX092ai03dXU4b1JoYzdzbXF0T3J1ZE54dmJQOGpDaTUzVXRpTDBkRlJQV3ZQY2RNckwwYlU5UHZkV3kyVjFhbHE0WEk0dUZ2c1hNaVpkc3pSd25GMDNNMG5tRnExOUFFSzJqV2ptVU01ajNVM2kxTUpmRks4Y3NrZw?oc=5",
-          "image": "https://d300nzfp1n1jsy.cloudfront.net/photo_1797337102661_17973371032191105450180_f3930b12e3.webp"
-        },
-        {
-          "title": "Séc đối mặt làn sóng tấn công mạng nghiêm trọng",
-          "summary": "Nhiều cơ quan và ngành ngân hàng Séc liên tục bị tấn công mạng, dấy lên lo ngại về an ninh quốc gia.",
-          "source": "TAMDA MEDIA",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPb0s2akdIYXZtczEwMy12VFJYbnhrbWdEM2c0T1ZTcjFNV21UakUxY1gxVThpNFNvNlhLd2ZVQURyRWdKRzNsMWFPc2xlakxIUDZ5Y2RDa2JqeGJqTF9OYTVQdVZnNU1kWUwwdHdQTVF3eG1IbDJfRjZJcFBjQ1pkdjBkSzJndWdKS2QzNXhsOHdlYVd2YnlDV1pnYkQzMUdBV1VrNTVTSnVCVUZFdDlUMzh1OE5pdw?oc=5",
-          "image": "https://d300nzfp1n1jsy.cloudfront.net/a1be633d_06f0_4c72_ab82_3514039e5740_443d2c39b6.webp"
-        },
-        {
-          "title": "Lùi thời điểm tăng phí 3 tuyến cao tốc BOT",
-          "summary": "Chính thức lùi thời gian tăng phí dịch vụ sử dụng 3 tuyến đường cao tốc theo hình thức BOT.",
-          "source": "PetroTimes",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPYlpTREpBLUpUNzZUSmdFcjl4aGZIS3o3dW5VYjBLYlFjNXRzNXlVVThTSlB0Zkl1SDJpUU5CVzNNRGxfTHowa29ndmRXTXRJM2tUYTdtNnJhemtsSDBTamRGenEzYjZ3Y0RmVkdqalpYbFFRQ0hBR3VvN0VucW9Za2p1NWpBUF9UMVRaejRJYjc2dWZCSm9sR1lpT29veEp6VFFrd1hR?oc=5",
-          "image": "https://cdn.petrotimes.vn/stores/news_dataimages/2026/122026/15/19/in_social/screenshot-2026-12-15-19074420261215191125.png?randTime=1797381106"
-        }
-      ],
+      "items": [],
       "sources": [],
-      "failed": false
+      "failed": true
     }
   ],
-  "joke": "Làm content khác gì chơi game hành động đâu, combo phím mượt mà cả tiếng đồng hồ để rồi nhận ra... mình chưa cắm sạc laptop."
+  "joke": "Làm content khác gì chơi game nhịp điệu đâu, múa tay múa chân combo cực gắt cả buổi xong mới phát hiện ra... nhạc nền bản quyền bị đánh gậy từ đời nào."
 }

@@ -32,13 +32,13 @@
     36,
     42,
     44,
+    46,
     47,
     49,
     69,
     100
   ],
   "recent_jokes": [
-    "Pin điện thoại 100% buổi sáng, 5% lúc họp quan trọng. Đó là định luật bảo toàn xui xẻo.",
     "Support nói: 'Mình không carry đâu.' Rồi cả team ôm nhau khóc vì thua tiếp.",
     "Hỏi: Làm content lúc nào vui nhất? Đáp: Lúc bấm Publish. Buồn nhất: lúc thấy lỗi chính tả sau 3 giây.",
     "Tôi đặt mục tiêu tuần này: đúng giờ. Mục tiêu đã hoàn thành... lúc 11h58 ngày Chủ Nhật.",
@@ -67,7 +67,8 @@
     "Làm content khác gì chơi game nhập vai đâu, cày cuốc cả ngày để rồi nhận ra nhân vật chính chưa nạp... năng lượng cơm tấm.",
     "Làm content khác gì chơi game sinh tồn đâu, cố thủ trong phòng net cày cuốc cả ngày, bước ra đường mới ngỡ ngàng nhận ra mình quên... chọn tướng.",
     "Làm content khác gì chơi game chiến thuật đâu, setup máy quay hoành tráng xong mới phát hiện ra... mình quên bấm nút ghi hình.",
-    "Làm content khác gì chơi game hành động đâu, combo phím mượt mà cả tiếng đồng hồ để rồi nhận ra... mình chưa cắm sạc laptop."
+    "Làm content khác gì chơi game hành động đâu, combo phím mượt mà cả tiếng đồng hồ để rồi nhận ra... mình chưa cắm sạc laptop.",
+    "Làm content khác gì chơi game nhịp điệu đâu, múa tay múa chân combo cực gắt cả buổi xong mới phát hiện ra... nhạc nền bản quyền bị đánh gậy từ đời nào."
   ],
   "history": [
     {
@@ -124,6 +125,13 @@
       "id": 100,
       "text": "Sinh nhật có bánh, có nến, có mini. Điều ước của mình chưa kịp nói thì mini đã thổi mất nến.",
       "image": "img/quote-100.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-17",
+      "id": 46,
+      "text": "Mình nhờ mini nhắc uống nước. Mini nhắc xong rồi quên uống luôn.",
+      "image": "img/quote-46.png",
       "desc": null
     }
   ]
