@@ -7,8 +7,9 @@ function sh_() { return SpreadsheetApp.getActive().getSheetByName(TAB); }
 function rows_() {
   var s = sh_(), n = s.getLastRow();
   if (n < FIRST) return [];
+  var d = s.getRange(FIRST, 4, n - FIRST + 1, 1).getDisplayValues(); // điểm như đang hiện (7.5 có thể bị lưu thành ngày)
   return s.getRange(FIRST, 1, n - FIRST + 1, 9).getValues().map(function (r, i) {
-    var sc = String(r[3]).replace(',', '.').trim();
+    var sc = String(d[i][0]).replace(',', '.').trim();
     return { row: FIRST + i, stt: Number(r[0]) || 0, title: String(r[1]).trim(), year: String(r[2]).trim(),
       score: sc === '' || isNaN(Number(sc)) ? null : Number(sc), director: String(r[4]).trim(),
       country: String(r[5]).trim(), genre: String(r[6]).trim(), review: String(r[8]).trim() };
