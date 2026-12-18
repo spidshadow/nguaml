@@ -15,6 +15,10 @@
     .summary { display: flex; gap: 18px; margin-top: 6px; }
     .summary b { display: block; font-size: 22px; line-height: 1.1; }
     .summary small { color: var(--muted); font-size: 12px; }
+    .goal { margin-top: 10px; font-size: 14px; }
+    .goal .bar { height: 8px; border-radius: 99px; background: rgba(0,0,0,.08); overflow: hidden; margin-top: 5px; }
+    .goal .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8fab, #ffb35c); border-radius: 99px; }
+    .cap .no { color: var(--muted); font-weight: 700; margin-right: 4px; }
     .tools { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .tools input, .tools select, .addform input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
     .mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
@@ -83,6 +87,7 @@
       <a class="link" href="../">Về bản tin</a>
     </div>
     <div class="summary" id="summary"></div>
+    <div class="goal" id="goal"></div>
   </header>
   <main>
     <div class="chips" role="tablist" id="tabs">
@@ -180,7 +185,13 @@
     return ms.sort(by);
   }
 
+  const GOAL = 100;
+  let NO = new Map();
   function paintSummary() {
+    NO = new Map([...MOVIES].sort((a, b) => a.id - b.id).map((m, i) => [m, i + 1]));
+    const n = MOVIES.length, left = Math.max(0, GOAL - n);
+    $("#goal").replaceChildren(h("b", {}, "Mục tiêu " + n + "/" + GOAL), left ? " · còn " + left + " phim" : " · đã xong, giỏi quá!",
+      h("div", { class: "bar" }, h("i", { style: "width:" + Math.min(100, n / GOAL * 100) + "%" })));
     const avg = MOVIES.reduce((s, m) => s + m.score, 0) / (MOVIES.length || 1);
     $("#summary").replaceChildren(
       h("div", {}, h("b", {}, String(MOVIES.length)), h("small", {}, "phim đã xem")),
@@ -193,7 +204,7 @@
     const ms = list();
     $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv" + (m.review ? " has-rv" : ""), type: "button", onclick: () => open(m) },
       poster(m.poster, m.title, [h("span", { class: "score " + tier(m.score) }, fmt(m.score)), m.review ? h("span", { class: "rv" }, "Có review") : null, m.local ? h("span", { class: "mine" }, "Mới thêm") : null]),
-      h("div", { class: "cap" }, h("b", {}, m.title), h("small", {}, [m.year, m.director].filter(Boolean).join(" · ")))))
+      h("div", { class: "cap" }, h("b", {}, h("span", { class: "no" }, NO.get(m) + "."), m.title), h("small", {}, [m.year, m.director].filter(Boolean).join(" · ")))))
       : [h("p", { class: "muted" }, "Không có phim nào khớp.")]));
   }
 
