@@ -38,7 +38,8 @@
     63,
     69,
     87,
-    100
+    100,
+    108
   ],
   "recent_jokes": [
     "Support nói: 'Mình không carry đâu.' Rồi cả team ôm nhau khóc vì thua tiếp.",
@@ -141,6 +142,13 @@
       "id": 63,
       "text": "Mục tiêu năm nay là 100 phim. Hôm nay mua bỏng ngô, mua nước, còn phim thì chưa chọn.",
       "image": "img/quote-63.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-19",
+      "id": 108,
+      "text": "Hai người thua ARAM hỗn loạn mà cười không ngừng. Hai đứa mình cười lây rồi lăn xuống thảm.",
+      "image": "img/quote-108.png",
       "desc": null
     }
   ]
