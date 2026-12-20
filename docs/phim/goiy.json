@@ -668,6 +668,486 @@
    "wiki": "Fullmetal Alchemist: Brotherhood",
    "desc": "Hai anh em giả kim đi tìm hòn đá triết gia để lấy lại cơ thể sau một lần cấm thuật thất bại.",
    "why": "Bạn chấm Attack on Titan 10"
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "A Separation",
+   "year": "2011",
+   "director": "Asghar Farhadi",
+   "wiki": "A Separation",
+   "desc": "Cặp vợ chồng Iran ly thân, và một tai nạn với người giúp việc kéo hai gia đình vào cuộc giằng co đúng sai.",
+   "why": "Nhiều tầng như 12 Angry Men",
+   "r": 1
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "Life Is Beautiful",
+   "year": "1997",
+   "director": "Roberto Benigni",
+   "wiki": "Life Is Beautiful",
+   "desc": "Người cha Do Thái biến trại tập trung thành một trò chơi để giữ cho con trai không sợ hãi.",
+   "why": "Bạn chấm Schindler's List 10",
+   "r": 1
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "Dead Poets Society",
+   "year": "1989",
+   "director": "Peter Weir",
+   "wiki": "Dead Poets Society",
+   "desc": "Thầy giáo văn khác người dạy đám học trò trường nội trú dám sống thật với mình.",
+   "why": "Ấm và buồn như Forrest Gump",
+   "r": 1
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "The Pursuit of Happyness",
+   "year": "2006",
+   "director": "Gabriele Muccino",
+   "wiki": "The Pursuit of Happyness",
+   "desc": "Người cha vô gia cư cùng con trai vượt qua những ngày khốn khó để giành một suất thực tập.",
+   "why": "Dựa trên chuyện thật, dễ xúc động",
+   "r": 1
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Heat",
+   "year": "1995",
+   "director": "Michael Mann",
+   "wiki": "Heat (1995 film)",
+   "desc": "Một thanh tra Los Angeles và tay trộm chuyên nghiệp đọ trí, hai người giống nhau hơn họ tưởng.",
+   "why": "Hình sự kinh điển, không twist rẻ",
+   "r": 1
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "The Secret in Their Eyes",
+   "year": "2009",
+   "director": "Juan José Campanella",
+   "wiki": "The Secret in Their Eyes",
+   "desc": "Thanh tra về hưu viết lại vụ án cưỡng hiếp, giết người chưa khép lại suốt 25 năm.",
+   "why": "Hợp gu Mystic River",
+   "r": 1
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "L.A. Confidential",
+   "year": "1997",
+   "director": "Curtis Hanson",
+   "wiki": "L.A. Confidential (film)",
+   "desc": "Ba cảnh sát Los Angeles thập niên 50 lần ra đường dây tham nhũng sau một vụ thảm sát ở quán cà phê.",
+   "why": "Điều tra chặt, nhiều nhân vật xám",
+   "r": 1
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Gone Girl",
+   "year": "2014",
+   "director": "David Fincher",
+   "wiki": "Gone Girl (film)",
+   "desc": "Vợ mất tích đúng ngày cưới thứ năm, và người chồng thành nghi phạm trước mắt cả nước.",
+   "why": "Fincher, giật gân tâm lý",
+   "r": 1
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "Peppermint Candy",
+   "year": "1999",
+   "director": "Lee Chang-dong",
+   "wiki": "Peppermint Candy",
+   "desc": "Kể ngược hai mươi năm đời một người đàn ông, từ lúc anh muốn chết về tới tuổi trẻ trong trẻo.",
+   "why": "Lee Chang-dong, nhân văn và đau",
+   "r": 1
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "The Chaser",
+   "year": "2008",
+   "director": "Na Hong-jin",
+   "wiki": "The Chaser (2008 film)",
+   "desc": "Cựu cảnh sát làm ma cô tự đi tìm cô gái mất tích, trong khi kẻ giết người đã bị bắt nhưng sắp được thả.",
+   "why": "Hình sự Hàn gắt như Oldboy",
+   "r": 1
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "I Saw the Devil",
+   "year": "2010",
+   "director": "Kim Jee-woon",
+   "wiki": "I Saw the Devil",
+   "desc": "Đặc vụ có hôn thê bị sát hại quyết trả thù kẻ giết người theo cách tàn nhẫn nhất.",
+   "why": "Kim Jee-woon của A Tale of Two Sisters",
+   "r": 1
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "Joint Security Area",
+   "year": "2000",
+   "director": "Park Chan-wook",
+   "wiki": "Joint Security Area (film)",
+   "desc": "Vụ nổ súng ở biên giới hai miền Triều Tiên hé lộ tình bạn bí mật giữa lính hai bên.",
+   "why": "Park Chan-wook thời đầu",
+   "r": 1
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Ngọa hổ tàng long",
+   "year": "2000",
+   "director": "Lý An",
+   "wiki": "Crouching Tiger, Hidden Dragon",
+   "desc": "Cao thủ già và nữ hiệp trẻ cùng tranh thanh kiếm báu, giữa những mối tình không nói ra.",
+   "why": "Võ hiệp đẹp như Nhất đại tông sư",
+   "r": 1
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Phải sống",
+   "year": "1994",
+   "director": "Trương Nghệ Mưu",
+   "wiki": "To Live (1994 film)",
+   "desc": "Một gia đình Trung Quốc gồng mình sống qua nội chiến, Đại nhảy vọt và Cách mạng Văn hoá.",
+   "why": "Trương Nghệ Mưu, rất nhân văn",
+   "r": 1
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Trùng Khánh sâm lâm",
+   "year": "1994",
+   "director": "Vương Gia Vệ",
+   "wiki": "Chungking Express",
+   "desc": "Hai cảnh sát thất tình ở Hồng Kông, hai mối tình chớm nở bên quầy đồ ăn nhanh.",
+   "why": "Vương Gia Vệ nhẹ và vui hơn",
+   "r": 1
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Ẩm thực nam nữ",
+   "year": "1994",
+   "director": "Lý An",
+   "wiki": "Eat Drink Man Woman",
+   "desc": "Ông đầu bếp goá vợ ở Đài Bắc nấu bữa tối Chủ nhật cho ba cô con gái, mỗi cô một chuyện riêng.",
+   "why": "Đời thường, ấm như Yi Yi",
+   "r": 1
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Ikiru",
+   "year": "1952",
+   "director": "Kurosawa Akira",
+   "wiki": "Ikiru",
+   "desc": "Viên chức già biết mình sắp chết vì ung thư, tìm cách sống cho có ý nghĩa trong những tháng cuối.",
+   "why": "Kinh điển nhân văn của Kurosawa",
+   "r": 1
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Nobody Knows",
+   "year": "2004",
+   "director": "Kore-eda Hirokazu",
+   "wiki": "Nobody Knows (2004 film)",
+   "desc": "Bốn anh em nhỏ bị mẹ bỏ lại trong căn hộ ở Tokyo, tự xoay xở mà không ai hay.",
+   "why": "Kore-eda, buồn mà dịu",
+   "r": 1
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Still Walking",
+   "year": "2008",
+   "director": "Kore-eda Hirokazu",
+   "wiki": "Still Walking",
+   "desc": "Một gia đình tụ về giỗ người con cả, những điều chưa nói lặng lẽ nổi lên trong một ngày hè.",
+   "why": "Lặng như Perfect Days",
+   "r": 1
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Rashomon",
+   "year": "1950",
+   "director": "Kurosawa Akira",
+   "wiki": "Rashomon",
+   "desc": "Một vụ án trong rừng được kể lại bởi bốn người, mỗi lời kể một sự thật khác nhau.",
+   "why": "Kinh điển phải xem",
+   "r": 1
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Lâu đài bay của pháp sư Howl",
+   "year": "2004",
+   "director": "Miyazaki Hayao",
+   "wiki": "Howl's Moving Castle (film)",
+   "desc": "Cô gái bị biến thành bà lão tìm tới lâu đài biết đi của một pháp sư trẻ để giải lời nguyền.",
+   "why": "Ghibli ấm áp",
+   "r": 1
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Paprika",
+   "year": "2006",
+   "director": "Kon Satoshi",
+   "wiki": "Paprika (2006 film)",
+   "desc": "Một thiết bị cho phép bước vào giấc mơ bị đánh cắp, ranh giới giữa mơ và thật vỡ tung.",
+   "why": "Kon Satoshi của Perfect Blue",
+   "r": 1
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Cô gái vượt thời gian",
+   "year": "2006",
+   "director": "Hosoda Mamoru",
+   "wiki": "The Girl Who Leapt Through Time (2006 film)",
+   "desc": "Nữ sinh bỗng nhảy được về quá khứ và dùng nó cho những chuyện vặt, cho tới khi phải trả giá.",
+   "why": "Trong trẻo như Your name",
+   "r": 1
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Suzume",
+   "year": "2022",
+   "director": "Shinkai Makoto",
+   "wiki": "Suzume (film)",
+   "desc": "Cô gái đi khắp Nhật Bản đóng lại những cánh cửa gây thảm hoạ, cùng một chàng trai bị biến thành chiếc ghế.",
+   "why": "Shinkai của Your name",
+   "r": 1
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Before Sunset",
+   "year": "2004",
+   "director": "Richard Linklater",
+   "wiki": "Before Sunset",
+   "desc": "Chín năm sau đêm ở Vienna, hai người gặp lại ở Paris và chỉ có một buổi chiều.",
+   "why": "Phần tiếp của Before Sunrise",
+   "r": 1
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Brokeback Mountain",
+   "year": "2005",
+   "director": "Lý An",
+   "wiki": "Brokeback Mountain",
+   "desc": "Hai chàng cao bồi yêu nhau trên núi năm 1963, rồi giấu mối tình ấy suốt hai mươi năm.",
+   "why": "Hợp gu Call Me by Your Name",
+   "r": 1
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Atonement",
+   "year": "2007",
+   "director": "Joe Wright",
+   "wiki": "Atonement (2007 film)",
+   "desc": "Một lời buộc tội sai của cô bé 13 tuổi chia lìa chị gái và người yêu, kéo theo cả đời ân hận.",
+   "why": "Lãng mạn buồn, đẹp như The Lover",
+   "r": 1
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Carol",
+   "year": "2015",
+   "director": "Todd Haynes",
+   "wiki": "Carol (film)",
+   "desc": "Cô bán hàng trẻ ở New York thập niên 50 phải lòng một quý bà đang ly hôn.",
+   "why": "Lãng mạn tinh tế",
+   "r": 1
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "2001: A Space Odyssey",
+   "year": "1968",
+   "director": "Stanley Kubrick",
+   "wiki": "2001: A Space Odyssey (film)",
+   "desc": "Từ thuở người vượn tới chuyến bay tới sao Mộc cùng máy tính HAL 9000, hành trình về nguồn gốc loài người.",
+   "why": "Kinh điển của mọi phim vũ trụ",
+   "r": 1
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Ex Machina",
+   "year": "2014",
+   "director": "Alex Garland",
+   "wiki": "Ex Machina (film)",
+   "desc": "Lập trình viên được mời tới nhà riêng của tỷ phú để thử xem robot Ava có thật sự có ý thức.",
+   "why": "Viễn tưởng ít người, nhiều suy ngẫm",
+   "r": 1
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Dune: Part Two",
+   "year": "2024",
+   "director": "Denis Villeneuve",
+   "wiki": "Dune: Part Two",
+   "desc": "Paul nhập với người Fremen để trả thù gia tộc Harkonnen, và đối mặt lời tiên tri về chính mình.",
+   "why": "Phần tiếp của Dune",
+   "r": 1
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Everything Everywhere All at Once",
+   "year": "2022",
+   "director": "Daniel Kwan, Daniel Scheinert",
+   "wiki": "Everything Everywhere All at Once",
+   "desc": "Bà chủ tiệm giặt người Hoa phải đi qua vô số vũ trụ song song để cứu gia đình mình.",
+   "why": "Điên rồ nhưng rất tình cảm",
+   "r": 1
+  },
+  {
+   "g": "Kinh dị",
+   "title": "The Babadook",
+   "year": "2014",
+   "director": "Jennifer Kent",
+   "wiki": "The Babadook",
+   "desc": "Người mẹ đơn thân và con trai bị một sinh vật trong cuốn sách tranh ám, hay đó là nỗi đau của chính bà.",
+   "why": "Kinh dị tâm lý như The Others",
+   "r": 1
+  },
+  {
+   "g": "Kinh dị",
+   "title": "Train to Busan",
+   "year": "2016",
+   "director": "Yeon Sang-ho",
+   "wiki": "Train to Busan",
+   "desc": "Hai bố con trên chuyến tàu tới Busan khi đại dịch xác sống bùng nổ.",
+   "why": "Kinh dị Hàn nhiều cảm xúc",
+   "r": 1
+  },
+  {
+   "g": "Kinh dị",
+   "title": "Rosemary's Baby",
+   "year": "1968",
+   "director": "Roman Polanski",
+   "wiki": "Rosemary's Baby (film)",
+   "desc": "Người vợ trẻ mang thai dần tin hàng xóm và chồng mình đang âm mưu với đứa con.",
+   "why": "Kinh dị kinh điển",
+   "r": 1
+  },
+  {
+   "g": "Kinh dị",
+   "title": "The Exorcist",
+   "year": "1973",
+   "director": "William Friedkin",
+   "wiki": "The Exorcist",
+   "desc": "Hai linh mục tìm cách trừ tà cho cô bé 12 tuổi bị quỷ nhập.",
+   "why": "Kinh điển phải xem",
+   "r": 1
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Ba mùa",
+   "year": "1999",
+   "director": "Tony Bùi",
+   "wiki": "Three Seasons (film)",
+   "desc": "Những phận người ở Sài Gòn sau chiến tranh: cô gái hái sen, anh xích lô, người lính Mỹ trở lại.",
+   "why": "Phim Việt đầu tiên thắng Sundance",
+   "r": 1
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Áo lụa Hà Đông",
+   "year": "2006",
+   "director": "Lưu Huỳnh",
+   "wiki": "The White Silk Dress",
+   "desc": "Đôi vợ chồng người ở nghèo và chiếc áo dài lụa đi qua bao biến động chiến tranh.",
+   "why": "Xúc động, đậm chất Việt",
+   "r": 1
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Chơi vơi",
+   "year": "2009",
+   "director": "Bùi Thạc Chuyên",
+   "wiki": "Adrift (2009 film)",
+   "desc": "Đôi vợ chồng trẻ ở Hà Nội và những khao khát chênh vênh không nói thành lời.",
+   "why": "Phim nghệ thuật Việt, lặng",
+   "r": 1
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Đập cánh giữa không trung",
+   "year": "2014",
+   "director": "Nguyễn Hoàng Điệp",
+   "wiki": "Flapping in the Middle of Nowhere",
+   "desc": "Cô sinh viên nghèo ở Hà Nội mang thai ngoài ý muốn và tìm cách tự cứu mình.",
+   "why": "Thật, gắt như Culi không bao giờ khóc",
+   "r": 1
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Goodfellas",
+   "year": "1990",
+   "director": "Martin Scorsese",
+   "wiki": "Goodfellas",
+   "desc": "Ba mươi năm trong giới mafia New York qua lời kể của một gã từng mơ làm găngxtơ.",
+   "why": "Scorsese của Taxi Driver",
+   "r": 1
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Casablanca",
+   "year": "1942",
+   "director": "Michael Curtiz",
+   "wiki": "Casablanca (film)",
+   "desc": "Chủ quán bar ở Casablanca thời Thế chiến gặp lại người yêu cũ đang cần thoát khỏi Đức Quốc xã.",
+   "why": "Lãng mạn kinh điển",
+   "r": 1
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Apocalypse Now",
+   "year": "1979",
+   "director": "Francis Ford Coppola",
+   "wiki": "Apocalypse Now",
+   "desc": "Đại uý Mỹ đi ngược sông vào Campuchia để kết liễu một đại tá đã tự lập vương quốc riêng.",
+   "why": "Phim chiến tranh ám ảnh",
+   "r": 1
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Rear Window",
+   "year": "1954",
+   "director": "Alfred Hitchcock",
+   "wiki": "Rear Window",
+   "desc": "Nhiếp ảnh gia gãy chân ngồi nhìn qua cửa sổ và nghi hàng xóm đối diện đã giết vợ.",
+   "why": "Hitchcock hay nhất",
+   "r": 1
+  },
+  {
+   "g": "Phim bộ",
+   "title": "My Mister",
+   "year": "2018",
+   "director": "Kim Won-seok",
+   "wiki": "My Mister",
+   "desc": "Kỹ sư trung niên mệt mỏi và cô nhân viên trẻ đầy vết thương dần thành chỗ dựa cho nhau.",
+   "why": "Phim bộ Hàn sâu và ấm",
+   "r": 1
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Band of Brothers",
+   "year": "2001",
+   "director": "Nhiều đạo diễn",
+   "wiki": "Band of Brothers (miniseries)",
+   "desc": "10 tập theo chân một đại đội lính dù Mỹ từ Normandy tới hết Thế chiến thứ hai.",
+   "why": "Hợp gu Saving Private Ryan",
+   "r": 1
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Mindhunter",
+   "year": "2017",
+   "director": "David Fincher",
+   "wiki": "Mindhunter (TV series)",
+   "desc": "Hai đặc vụ FBI cuối thập niên 70 phỏng vấn những kẻ sát nhân hàng loạt để hiểu cách chúng nghĩ.",
+   "why": "Fincher, hợp gu The Silence of the Lambs",
+   "r": 1
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Severance",
+   "year": "2022",
+   "director": "Ben Stiller",
+   "wiki": "Severance (TV series)",
+   "desc": "Nhân viên văn phòng bị chia đôi trí nhớ giữa đời đi làm và đời riêng.",
+   "why": "Bí ẩn, lạ, cuốn",
+   "r": 1
   }
  ]
 }
