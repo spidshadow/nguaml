@@ -19,7 +19,28 @@ function clean_(v) { return String(v == null ? '' : v).slice(0, 5000).replace(/^
 // Ghi điểm dạng số (cột điểm đang để định dạng ngày nên 9 hiện thành 8.1)
 function num_(c, sc) { c.setNumberFormat(sc % 1 ? '0.0' : '0').setValue(sc); }
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function doGet() { return out_({ ok: true, rows: rows_() }); }
+// Tab "Gợi ý": trạng thái phim gợi ý và wishlist (chua / da / khong / bo), tự tạo khi ghi lần đầu.
+var GTAB = 'Gợi ý';
+function gsh_(make) {
+  var ss = SpreadsheetApp.getActive(), g = ss.getSheetByName(GTAB);
+  if (!g && make) { g = ss.insertSheet(GTAB); g.getRange(1, 1, 1, 6).setValues([['Tên phim', 'Năm', 'Trạng thái', 'Ghi chú', 'Nguồn', 'Cập nhật']]); g.setFrozenRows(1); }
+  return g;
+}
+function goiy_() {
+  var g = gsh_(false); if (!g || g.getLastRow() < 2) return [];
+  return g.getRange(2, 1, g.getLastRow() - 1, 5).getDisplayValues().map(function (r, i) {
+    return { row: i + 2, title: String(r[0]).trim(), year: String(r[1]).trim(), status: String(r[2]).trim(), note: String(r[3]).trim(), src: String(r[4]).trim() };
+  }).filter(function (x) { return x.title; });
+}
+function gkey_(t, y) { return String(t).trim().toLowerCase() + '|' + String(y || '').trim(); }
+function setGoiy_(o) {
+  var st = { chua: 1, da: 1, khong: 1, bo: 1 }[o.status] ? o.status : 'chua';
+  var g = gsh_(true), k = gkey_(o.title, o.year), x = goiy_().filter(function (r) { return gkey_(r.title, r.year) === k; })[0];
+  var row = x ? x.row : Math.max(2, g.getLastRow() + 1);
+  g.getRange(row, 1, 1, 6).setValues([[clean_(o.title).slice(0, 200), clean_(o.year).slice(0, 4), st, clean_(o.note || (x && x.note) || '').slice(0, 300),
+    clean_(o.src || (x && x.src) || 'goi-y').slice(0, 20), new Date()]]);
+}
+function doGet() { return out_({ ok: true, rows: rows_(), goiy: goiy_() }); }
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -27,6 +48,11 @@ function doPost(e) {
     var b = {};
     try { b = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (err) {}
     var s = sh_(), rs = rows_(), sc;
+    if (b.goiy && b.goiy.title) {
+      (Array.isArray(b.goiy) ? b.goiy : [b.goiy]).forEach(setGoiy_);
+      return out_({ ok: true, rows: rows_(), goiy: goiy_() });
+    }
+    if (Array.isArray(b.goiy)) { b.goiy.forEach(function (o) { if (o && o.title) setGoiy_(o); }); return out_({ ok: true, rows: rows_(), goiy: goiy_() }); }
     if (b.add && b.add.title) {
       var a = b.add; sc = Number(a.score);
       if (isNaN(sc) || sc < 0 || sc > 10) return out_({ ok: false, err: 'score' });
@@ -45,6 +71,6 @@ function doPost(e) {
         s.getRange(x.row, 9).setValue(clean_(u.review));
       }
     }
-    return out_({ ok: true, rows: rows_() });
+    return out_({ ok: true, rows: rows_(), goiy: goiy_() });
   } finally { lock.releaseLock(); }
 }

@@ -8,7 +8,7 @@ trừ khi chạy với --force.
 import json, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 UA = "nguaml-poster-script/1.0 (personal movie list; GitHub Actions)"
-FILES = ["docs/phim/movies.json", "docs/phim/wishlist.json"]
+FILES = ["docs/phim/movies.json", "docs/phim/wishlist.json", "docs/phim/goiy.json"]
 FORCE = "--force" in sys.argv
 FILM = re.compile(r"\b(film|movie)\b", re.I)
 YEAR = 0  # năm của phim đang tìm

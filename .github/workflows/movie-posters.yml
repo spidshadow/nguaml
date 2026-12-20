@@ -10,7 +10,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["docs/phim/movies.json", "docs/phim/wishlist.json"]
+    paths: ["docs/phim/movies.json", "docs/phim/wishlist.json", "docs/phim/goiy.json"]
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/phim/movies.json docs/phim/wishlist.json
+          git add docs/phim/movies.json docs/phim/wishlist.json docs/phim/goiy.json
           git diff --cached --quiet && { echo "Không có gì mới"; exit 0; }
           git commit -m "Poster phim cho trang review"
           for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done

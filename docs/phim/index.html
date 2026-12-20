@@ -73,6 +73,27 @@
     .mform .full { grid-column: 1 / -1; }
     .mform input, .mform textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; }
     .mform textarea { min-height: 110px; resize: vertical; }
+    .taste p { white-space: pre-line; font-size: 15px; line-height: 1.6; margin: 10px 0 0; }
+    .taste summary { cursor: pointer; font-weight: 700; }
+    .gjump { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .gjump .mini { white-space: nowrap; }
+    .gsec h2 { margin: 0 0 10px; font-size: 18px; }
+    .gsec h2 small { color: var(--muted); font-weight: 600; font-size: 13px; }
+    .gl { display: grid; gap: 12px; }
+    .gy { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+    .gy:first-child { border-top: 0; padding-top: 0; }
+    .gy .poster { border-radius: 10px; align-self: start; }
+    .gy .poster .ph { font-size: 11px; padding: 4px; }
+    .gy .t { font-weight: 800; font-size: 15px; line-height: 1.3; }
+    .gy .sub { color: var(--muted); font-size: 13px; }
+    .gy .ds { font-size: 13.5px; line-height: 1.5; margin: 4px 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+    .gy .ds.open { -webkit-line-clamp: unset; }
+    .gy .why { font-size: 12.5px; color: var(--accent); font-weight: 700; }
+    .gy .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .gy .mini { font-size: 12px; padding: 5px 9px; }
+    .gy .in100 { font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: #2fb170; color: #fff; }
+    .gy.no { opacity: .45; }
+    .gy.no:hover { opacity: .8; }
     .mform .acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
     .mform .steps { margin: 0; padding-left: 20px; font-size: 14px; display: grid; gap: 6px; }
     .mform textarea[readonly] { min-height: 80px; font-family: ui-monospace, monospace; font-size: 12px; }
@@ -92,7 +113,7 @@
   <main>
     <div class="chips" role="tablist" id="tabs">
       <button class="chip active" data-tab="seen" role="tab" aria-selected="true">🎬 Đã xem</button>
-      <button class="chip" data-tab="wish" role="tab" aria-selected="false">⭐ Muốn xem</button>
+      <button class="chip" data-tab="wish" role="tab" aria-selected="false">✨ Ngựa ml gợi ý</button>
     </div>
 
     <section id="tab-seen" class="stack">
@@ -120,14 +141,16 @@
     </section>
 
     <section id="tab-wish" class="stack hidden">
+      <details class="card taste" id="taste" open><summary>Gu phim của bạn</summary><p id="taste-text"></p></details>
+      <div class="gjump" id="gjump"></div>
+      <div class="muted sync-msg" id="gsync"></div>
       <form class="card addform" id="add">
         <input id="w-title" placeholder="Tên phim muốn xem" aria-label="Tên phim" required>
         <input id="w-year" placeholder="Năm" inputmode="numeric" aria-label="Năm phát hành">
         <input id="w-note" class="full" placeholder="Ghi chú (ai gợi ý, xem ở đâu...)" aria-label="Ghi chú">
-        <button class="btn full" type="submit">Thêm vào wishlist</button>
-        <div class="muted full">Phim bạn thêm ở đây được lưu trên trình duyệt của máy này.</div>
+        <button class="btn full" type="submit">Thêm vào mục Muốn xem</button>
       </form>
-      <section class="card"><h2 id="wish-title">Muốn xem</h2><div class="wl" id="wish"></div></section>
+      <div class="stack" id="wish"></div>
     </section>
   </main>
 
@@ -313,6 +336,7 @@
     const r = await fetch(body ? sheetUrl(id) : sheetUrl(id) + "?t=" + Date.now(), body ? { method: "POST", body: JSON.stringify(body) } : { cache: "no-store" });
     const j = await r.json();
     if (!j || !j.ok || !Array.isArray(j.rows)) throw new Error("sheet");
+    if (Array.isArray(j.goiy)) gFromSheet(j.goiy); else gNoSheet();
     return j.rows;
   }
   function fromSheet(rows) {
@@ -510,7 +534,7 @@
     // Gõ tên phim xong: tự tìm năm, đạo diễn, mô tả (chỉ điền ô còn trống).
     const found = h("div", { class: "desc found full" });
     note.before(found);
-    let info = old && old.desc ? { desc: old.desc } : null, asked = "", autoDir = "";
+    let info = v.desc ? { desc: v.desc } : null, asked = "", autoDir = "";
     const lookup = async () => {
       const t = form.querySelector("#m-title").value.trim(), y = form.querySelector("#m-year").value.trim();
       if (!t || t + "|" + y === asked) return info;
@@ -526,7 +550,7 @@
       return i;
     };
     if (!old) { form.querySelector("#m-title").addEventListener("change", lookup); form.querySelector("#m-year").addEventListener("change", lookup); }
-    if (!old && v.title) setTimeout(lookup, 0);
+    if (!old && v.title && !(v.year && v.director)) setTimeout(lookup, 0);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const g = (id) => form.querySelector(id).value.trim();
@@ -656,41 +680,122 @@
     } catch (_) { return null; }
   }
 
-  function paintWish() {
-    const items = [
-      ...SEED.filter((s) => !W.hide[keyOf(s)]).map((s) => ({ ...s, seed: true })),
-      ...W.add.map((s) => ({ ...s, seed: false })),
-    ];
-    items.sort((a, b) => (!!W.seen[keyOf(a)] - !!W.seen[keyOf(b)]) || (b.t || 0) - (a.t || 0));
-    const left = items.filter((i) => !W.seen[keyOf(i)]).length;
-    $("#wish-title").textContent = "Muốn xem · còn " + left + " phim";
-    $("#wish").replaceChildren(...(items.length ? items.map((it) => {
-      const k = keyOf(it), seen = !!W.seen[k];
-      return h("div", { class: "wi" + (seen ? " seen" : "") }, poster(it.poster, it.title),
-        h("div", {}, h("div", { class: "t" }, it.title), h("div", { class: "sub" }, [it.year, it.note].filter(Boolean).join(" · "))),
-        h("div", { class: "acts" },
-          h("button", { class: "mini", type: "button", title: "Chấm điểm và chuyển sang Đã xem",
-            onclick: () => editForm(null, { title: it.title, year: it.year, poster: it.poster, poster_page: it.poster_page }, () => {
-              if (it.seed) W.hide[k] = 1; else W.add = W.add.filter((x) => keyOf(x) !== k);
-              delete W.seen[k]; saveW(); paintWish(); tab("seen");
-            }) }, seen ? "Chấm điểm" : "Xem rồi"),
-          h("button", { class: "mini", type: "button", "aria-label": "Bỏ khỏi wishlist",
-            onclick: () => { if (it.seed) W.hide[k] = 1; else W.add = W.add.filter((x) => keyOf(x) !== k); delete W.seen[k]; saveW(); paintWish(); } }, "Bỏ")));
-    }) : [h("p", { class: "private-empty" }, "Chưa có phim nào. Thêm phim muốn xem ở ô phía trên.")]));
-    // tìm poster cho phim thêm trên máy chưa có ảnh
-    for (const it of W.add) if (it.poster === undefined) {
-      it.poster = "";
-      lookupPoster(it).then((p) => { if (p) { Object.assign(it, p); saveW(); paintWish(); } else delete it.poster; });
+  // ---------- Ngựa ml gợi ý: phim gợi ý theo gu + wishlist, trạng thái đồng bộ qua tab "Gợi ý" của sheet ----------
+  const GSKEY = "phim-goiy-v1";
+  let GOIY = { taste: "", genres: [], items: [] };
+  const GS = (() => { try { return JSON.parse(localStorage.getItem(GSKEY)) || null; } catch (_) { return null; } })()
+    || { st: {}, add: [], pend: {}, mig: false };
+  // Chuyển dữ liệu wishlist cũ trên máy sang đây một lần
+  if (!GS.w) {
+    for (const it of W.add || []) if (!GS.add.some((x) => keyOf(x) === keyOf(it))) GS.add.push(it);
+    for (const k of Object.keys(W.seen || {})) GS.st[k] = "da";
+    for (const k of Object.keys(W.hide || {})) GS.st[k] = "bo";
+    GS.w = 1;
+  }
+  let GSYNC = null;
+  const saveGS = () => { try { localStorage.setItem(GSKEY, JSON.stringify(GS)); } catch (_) {} };
+  saveGS();
+  const ST = { chua: "Chưa xem", da: "Đã xem", khong: "Không muốn xem" };
+  const wishItems = () => [...SEED.map((x) => ({ ...x, src: "wishlist" })), ...GS.add.map((x) => ({ ...x, src: "wishlist" }))]
+    .filter((x, i, a) => a.findIndex((y) => keyOf(y) === keyOf(x)) === i);
+  const findWatched = (it) => MOVIES.find((m) => norm(m.title).trim() === norm(it.title).trim());
+  function gFromSheet(rows) {
+    GSYNC = true;
+    const st = {};
+    for (const r of rows) {
+      const k = keyOf(r); st[k] = r.status || "chua";
+      if (r.src === "wishlist" && ![...SEED, ...GS.add].some((x) => keyOf(x) === k)) GS.add.push({ title: r.title, year: r.year, note: r.note, t: Date.now() });
     }
+    GS.st = { ...st, ...Object.fromEntries(Object.entries(GS.pend).map(([k, o]) => [k, o.status])) };
+    saveGS();
+    if (!GS.mig || Object.keys(GS.pend).length) setTimeout(gPush, 0);
+    paintWish();
+  }
+  function gNoSheet() { GSYNC = false; paintWish(); }
+  let gBusy = false;
+  async function gPush() {
+    if (!sheetId() || gBusy) return;
+    let list = Object.values(GS.pend);
+    if (!GS.mig) {
+      // lần đầu nối: đưa trạng thái và phim muốn xem đang có trên máy lên sheet
+      for (const it of GS.add) list.push({ title: it.title, year: it.year || "", note: it.note || "", src: "wishlist", status: GS.st[keyOf(it)] || "chua" });
+      for (const it of GOIY.items) { const s0 = GS.st[keyOf(it)]; if (s0 && s0 !== "chua") list.push({ title: it.title, year: it.year, src: "goi-y", status: s0 }); }
+      for (const it of SEED) { const s0 = GS.st[keyOf(it)]; if (s0 && s0 !== "chua") list.push({ title: it.title, year: it.year || "", src: "wishlist", status: s0 }); }
+    }
+    if (!list.length) { GS.mig = true; saveGS(); return; }
+    gBusy = true;
+    try {
+      const sent = { ...GS.pend };
+      const r = await fetch(sheetUrl(sheetId()), { method: "POST", body: JSON.stringify({ goiy: list }) });
+      const j = await r.json();
+      if (!j || !j.ok || !Array.isArray(j.goiy)) throw new Error("goiy");
+      for (const k of Object.keys(sent)) if (GS.pend[k] === sent[k]) delete GS.pend[k];
+      GS.mig = true; saveGS(); gBusy = false; gFromSheet(j.goiy);
+    } catch (_) { gBusy = false; }
+  }
+  function setStatus(it, status) {
+    const k = keyOf(it);
+    GS.st[k] = status;
+    if (sheetId()) GS.pend[k] = { title: it.title, year: it.year || "", note: it.note || "", src: it.src || "goi-y", status };
+    saveGS(); paintWish(); gPush();
+  }
+  // Phim muốn xem thiếu ảnh hoặc thông tin: tự tìm, lưu lại để khỏi tìm lần sau
+  const gLook = new Set();
+  function gFill(it) {
+    const k = pkey(it.title, it.year);
+    if (!it.poster && PC[k]) Object.assign(it, PC[k]);
+    if (!it.desc && DC[k]) Object.assign(it, DC[k]);
+    if (gLook.has(k) || gLook.size > 12) return;
+    if (!it.poster && !PC[k]) { gLook.add(k); findPoster(it.title, it.year).then((p) => { PC[k] = p || { poster: "" }; savePC(); if (p) paintWish(); }); }
+    if (!it.desc && !DC[k]) { gLook.add(k); findInfo(it.title, it.year).then((i) => { DC[k] = i ? { desc: i.desc || "", director: i.director || "", year: i.year || "" } : { desc: "" }; saveDC(); if (i) paintWish(); }); }
+  }
+  function gCard(it) {
+    gFill(it);
+    const k = keyOf(it), w = findWatched(it), st = w ? "da" : (GS.st[k] || "chua");
+    const pre = () => ({ title: it.title, year: it.year || DC[pkey(it.title, it.year)]?.year || "", director: it.director || DC[pkey(it.title, it.year)]?.director || "",
+      desc: it.desc || "", poster: it.poster, poster_page: it.poster_page });
+    const ds = h("div", { class: "ds", onclick: () => ds.classList.toggle("open") }, it.desc || "");
+    const dir = it.director || (DC[pkey(it.title, it.year)] || {}).director || "", yr = it.year || (DC[pkey(it.title, it.year)] || {}).year || "";
+    return h("div", { class: "gy" + (st === "khong" ? " no" : "") }, poster(it.poster, it.title),
+      h("div", {},
+        h("div", { class: "t" }, it.title),
+        h("div", { class: "sub" }, [yr, dir].filter(Boolean).join(" · ")),
+        it.desc ? ds : null,
+        it.why ? h("div", { class: "why" }, it.why) : it.note ? h("div", { class: "sub" }, it.note) : null,
+        h("div", { class: "row" },
+          w ? h("span", { class: "in100" }, "Trong 100 phim · " + fmt(w.score)) : null,
+          ...(w ? [] : Object.entries(ST).map(([v, lb]) => h("button", { class: "mini" + (st === v ? " on" : ""), type: "button", onclick: () => setStatus(it, v) }, lb))),
+          w ? null : h("button", { class: "mini", type: "button", title: "Chấm điểm và đưa vào danh sách 100 phim",
+            onclick: () => editForm(null, pre(), () => { setStatus(it, "da"); tab("wish"); }) }, "⭐ Chấm điểm"),
+          it.src === "wishlist" && !w ? h("button", { class: "mini", type: "button", "aria-label": "Bỏ khỏi mục Muốn xem", onclick: () => setStatus(it, "bo") }, "Bỏ") : null)));
+  }
+  function paintWish() {
+    if (!$("#wish")) return;
+    $("#taste-text").textContent = GOIY.taste || "";
+    $("#taste").classList.toggle("hidden", !GOIY.taste);
+    $("#gsync").textContent = !sheetId() ? "Trạng thái đang lưu trên máy này. Nối sheet ở tab Đã xem để dùng chung mọi máy."
+      : GSYNC === null ? "" : GSYNC ? "Trạng thái đồng bộ qua tab Gợi ý trong sheet của bạn." : "Trạng thái đang lưu trên máy này, chờ cập nhật script sheet để đồng bộ.";
+    const rank = (it) => (findWatched(it) ? 1 : 0) + ({ chua: 0, da: 1, khong: 2 }[GS.st[keyOf(it)] || "chua"] || 0) * 2;
+    const groups = [["Muốn xem", wishItems().filter((x) => GS.st[keyOf(x)] !== "bo")],
+      ...GOIY.genres.map((g) => [g, GOIY.items.filter((x) => x.g === g).map((x) => ({ ...x, src: "goi-y" }))])];
+    const all = groups.flatMap((g) => g[1]);
+    const left = all.filter((x) => !findWatched(x) && (GS.st[keyOf(x)] || "chua") === "chua").length;
+    $("#gjump").replaceChildren(...groups.filter((g) => g[1].length).map(([g], i) =>
+      h("button", { class: "mini", type: "button", onclick: () => document.getElementById("gsec-" + i)?.scrollIntoView({ behavior: "smooth", block: "start" }) }, g)));
+    $("#wish").replaceChildren(
+      h("div", { class: "muted" }, all.length + " phim, còn " + left + " phim chưa xem. Chấm điểm phim nào thì phim đó vào danh sách 100 phim."),
+      ...groups.map(([g, items], i) => items.length || i === 0 ? h("section", { class: "card gsec", id: "gsec-" + i },
+        h("h2", {}, g, " ", h("small", {}, items.length + " phim")),
+        h("div", { class: "gl" }, ...(items.length ? [...items].sort((a, b) => rank(a) - rank(b)).map(gCard)
+          : [h("p", { class: "private-empty" }, "Chưa có phim nào. Thêm phim muốn xem ở ô phía trên.")]))) : null));
   }
 
   $("#add").addEventListener("submit", (e) => {
     e.preventDefault();
     const title = $("#w-title").value.trim().slice(0, 120); if (!title) return;
     const it = { title, year: $("#w-year").value.trim().slice(0, 4), note: $("#w-note").value.trim().slice(0, 200), t: Date.now() };
-    if (![...SEED, ...W.add].some((x) => keyOf(x) === keyOf(it))) W.add.unshift(it);
-    delete W.hide[keyOf(it)];
-    saveW(); e.target.reset(); paintWish();
+    if (![...SEED, ...GS.add].some((x) => keyOf(x) === keyOf(it))) GS.add.unshift(it);
+    it.src = "wishlist"; setStatus(it, "chua"); e.target.reset();
   });
 
   // ---------- Tabs ----------
@@ -701,14 +806,16 @@
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
   }
   $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-tab]"); if (b) tab(b.dataset.tab); });
-  tab(location.hash === "#wish" ? "wish" : "seen");
+  tab(/^#(wish|goiy)$/.test(location.hash) ? "wish" : "seen");
 
   // ---------- Load ----------
   Promise.all([
     (!sheetId() && token() ? ghRead().then((x) => x.doc) : Promise.reject(new Error("no token")))
       .catch(() => fetch("movies.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json())),
     fetch("wishlist.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ items: [] })),
-  ]).then(([d, w]) => {
+    fetch("goiy.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()).catch(() => ({ items: [], genres: [] })),
+  ]).then(([d, w, gy]) => {
+    GOIY = { taste: gy.taste || "", genres: gy.genres || [], items: gy.items || [] };
     useDoc(d);
     REF = new Map(BASE.map((m) => [m.id, m]));
     merge();

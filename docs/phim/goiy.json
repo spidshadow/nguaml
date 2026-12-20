@@ -1,0 +1,559 @@
+{
+ "taste": "Bạn chấm cao nhất những phim kể về con người trong hoàn cảnh khắc nghiệt mà vẫn giữ được lòng tốt: Shawshank, Forrest Gump, Schindler's List, Perfect Days, Monster, Cánh đồng bất tận đều 10 điểm.\n\nMảng thứ hai là hình sự, giật gân có chiều sâu: Oldboy, Mystic River, No Country for Old Men, The Silence of the Lambs. Bạn cũng rất hợp điện ảnh châu Á (Park Chan-wook, Kim Ki-duk, Kore-eda, Trương Nghệ Mưu) và anime giàu cảm xúc (Your name, Mộ đom đóm, Look Back, Attack on Titan).\n\nPhim giải trí theo công thức hay twist cho có thì thường thấp điểm: Red Notice, Goat, The Invisible Guest, Thỏ ơi chỉ 5 đến 6.",
+ "genres": [
+  "Tâm lý, nhân văn",
+  "Hình sự, giật gân",
+  "Điện ảnh Hàn Quốc",
+  "Hoa ngữ, cổ trang",
+  "Nhật Bản",
+  "Hoạt hình, anime",
+  "Lãng mạn",
+  "Khoa học viễn tưởng",
+  "Kinh dị",
+  "Phim Việt",
+  "Kinh điển Hollywood",
+  "Phim bộ"
+ ],
+ "items": [
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "The Green Mile",
+   "year": "1999",
+   "director": "Frank Darabont",
+   "wiki": "The Green Mile (film)",
+   "desc": "Một cai ngục ở khu tử tù gặp người tù khổng lồ hiền lành có khả năng chữa lành, và bắt đầu nghi ngờ bản án anh ta phải chịu.",
+   "why": "Cùng đạo diễn với Shawshank bạn chấm 10"
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "Good Will Hunting",
+   "year": "1997",
+   "director": "Gus Van Sant",
+   "wiki": "Good Will Hunting",
+   "desc": "Cậu lao công thiên tài toán học ở Boston được một nhà tâm lý kiên nhẫn giúp đối diện vết thương tuổi thơ.",
+   "why": "Hợp gu Forrest Gump, 12 Angry Men"
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "Manchester by the Sea",
+   "year": "2016",
+   "director": "Kenneth Lonergan",
+   "wiki": "Manchester by the Sea (film)",
+   "desc": "Người đàn ông về quê lo tang anh trai và bất ngờ phải nuôi đứa cháu, giữa nỗi đau cũ chưa nguôi.",
+   "why": "Buồn và thật như Mystic River"
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "Aftersun",
+   "year": "2022",
+   "director": "Charlotte Wells",
+   "wiki": "Aftersun",
+   "desc": "Cô gái nhớ lại kỳ nghỉ hè năm 11 tuổi với người cha trẻ, và nhận ra những điều ngày đó chưa hiểu.",
+   "why": "Nhẹ và lặng như Perfect Days"
+  },
+  {
+   "g": "Tâm lý, nhân văn",
+   "title": "Cinema Paradiso",
+   "year": "1988",
+   "director": "Giuseppe Tornatore",
+   "wiki": "Cinema Paradiso",
+   "desc": "Một đạo diễn trở về làng Sicily, nhớ tuổi thơ bên người chiếu phim già trong rạp chiếu bóng của làng.",
+   "why": "Phim về tình yêu điện ảnh, rất hợp bạn"
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Memories of Murder",
+   "year": "2003",
+   "director": "Bong Joon-ho",
+   "wiki": "Memories of Murder",
+   "desc": "Hai thanh tra vùng quê Hàn Quốc truy lùng kẻ giết người hàng loạt đầu tiên của nước này, dựa trên vụ án có thật.",
+   "why": "Ngang tầm Mystic River, No Country"
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Se7en",
+   "year": "1995",
+   "director": "David Fincher",
+   "wiki": "Seven (1995 film)",
+   "desc": "Hai cảnh sát lần theo kẻ sát nhân dàn dựng mỗi vụ án theo một trong bảy mối tội đầu.",
+   "why": "Bạn chấm The Silence of the Lambs 10"
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Zodiac",
+   "year": "2007",
+   "director": "David Fincher",
+   "wiki": "Zodiac (film)",
+   "desc": "Một hoạ sĩ biếm hoạ bị ám ảnh bởi vụ sát nhân Zodiac chưa bao giờ phá được ở San Francisco.",
+   "why": "Điều tra chậm, ám ảnh, không twist rẻ"
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Sicario",
+   "year": "2015",
+   "director": "Denis Villeneuve",
+   "wiki": "Sicario (2015 film)",
+   "desc": "Một nữ đặc vụ FBI bị kéo vào chiến dịch chống cartel ở biên giới Mỹ, Mexico, nơi ranh giới đúng sai mờ dần.",
+   "why": "Đạo diễn của Incendies, Blade Runner 2049"
+  },
+  {
+   "g": "Hình sự, giật gân",
+   "title": "Fargo",
+   "year": "1996",
+   "director": "Joel Coen, Ethan Coen",
+   "wiki": "Fargo (1996 film)",
+   "desc": "Một vụ bắt cóc vụng về ở vùng tuyết trắng Minnesota trượt dần thành chuỗi án mạng, và một nữ cảnh sát đang mang thai lần ra.",
+   "why": "Anh em Coen của No Country for Old Men"
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "Parasite",
+   "year": "2019",
+   "director": "Bong Joon-ho",
+   "wiki": "Parasite (2019 film)",
+   "desc": "Cả nhà nghèo lần lượt chen chân làm thuê cho một gia đình giàu, cho tới khi một bí mật dưới tầng hầm lộ ra.",
+   "why": "Bạn chấm Mickey 17, giờ xem bản hay nhất của Bong"
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "The Handmaiden",
+   "year": "2016",
+   "director": "Park Chan-wook",
+   "wiki": "The Handmaiden",
+   "desc": "Thời Nhật chiếm đóng, một cô hầu được cài vào nhà tiểu thư giàu có để giúp gã lừa đảo chiếm gia sản.",
+   "why": "Park Chan-wook của Oldboy bạn chấm 10"
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "Burning",
+   "year": "2018",
+   "director": "Lee Chang-dong",
+   "wiki": "Burning (2018 film)",
+   "desc": "Chàng trai quê gặp lại bạn cũ, rồi cô biến mất sau khi quen một gã giàu có bí ẩn.",
+   "why": "Bí ẩn, chậm rãi, nhiều lớp nghĩa"
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "Poetry",
+   "year": "2010",
+   "director": "Lee Chang-dong",
+   "wiki": "Poetry (film)",
+   "desc": "Bà cụ bắt đầu mất trí nhớ đi học làm thơ, đúng lúc phát hiện cháu mình dính vào một tội ác.",
+   "why": "Nhân văn kiểu Xuân, Hạ, Thu, Đông"
+  },
+  {
+   "g": "Điện ảnh Hàn Quốc",
+   "title": "Mother",
+   "year": "2009",
+   "director": "Bong Joon-ho",
+   "wiki": "Mother (2009 film)",
+   "desc": "Người mẹ tự đi tìm hung thủ thật khi cậu con trai chậm phát triển bị bắt vì tội giết người.",
+   "why": "Hình sự Hàn, nhiều tầng cảm xúc"
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Bá Vương Biệt Cơ",
+   "year": "1993",
+   "director": "Trần Khải Ca",
+   "wiki": "Farewell My Concubine (film)",
+   "desc": "Hai đào kép Kinh kịch gắn bó suốt nửa thế kỷ biến động của Trung Quốc, từ thời quân phiệt tới Cách mạng Văn hoá.",
+   "why": "Sử thi Hoa ngữ, hợp Nhất đại tông sư"
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Anh hùng",
+   "year": "2002",
+   "director": "Trương Nghệ Mưu",
+   "wiki": "Hero (2002 film)",
+   "desc": "Một kiếm khách vô danh kể với Tần vương cách anh hạ ba thích khách, mỗi lần kể là một sắc màu khác.",
+   "why": "Trương Nghệ Mưu của Mãn Giang Hồng"
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Đèn lồng đỏ treo cao",
+   "year": "1991",
+   "director": "Trương Nghệ Mưu",
+   "wiki": "Raise the Red Lantern",
+   "desc": "Cô gái trẻ về làm vợ tư nhà quyền quý, và cuộc tranh sủng âm thầm giữa các bà vợ.",
+   "why": "Thêm một Trương Nghệ Mưu kinh điển"
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Tâm trạng khi yêu",
+   "year": "2000",
+   "director": "Vương Gia Vệ",
+   "wiki": "In the Mood for Love",
+   "desc": "Hai người hàng xóm ở Hồng Kông thập niên 60 phát hiện vợ chồng mình ngoại tình, và dần nảy sinh tình cảm kìm nén.",
+   "why": "Vương Gia Vệ đẹp nhất"
+  },
+  {
+   "g": "Hoa ngữ, cổ trang",
+   "title": "Yi Yi",
+   "year": "2000",
+   "director": "Dương Đức Xương",
+   "wiki": "Yi Yi",
+   "desc": "Một năm của một gia đình trung lưu Đài Bắc, mỗi người một nỗi niềm, nhìn qua mắt cậu bé hay chụp gáy người khác.",
+   "why": "Đời thường, ấm và sâu như Perfect Days"
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Shoplifters",
+   "year": "2018",
+   "director": "Kore-eda Hirokazu",
+   "wiki": "Shoplifters (film)",
+   "desc": "Gia đình nghèo sống bằng trộm vặt nhận nuôi một bé gái bị bỏ rơi, rồi những sợi dây ràng buộc họ bị thử thách.",
+   "why": "Kore-eda của Monster bạn chấm 10"
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Drive My Car",
+   "year": "2021",
+   "director": "Hamaguchi Ryusuke",
+   "wiki": "Drive My Car (film)",
+   "desc": "Đạo diễn sân khấu goá vợ dựng vở Chekhov ở Hiroshima và dần mở lòng với cô tài xế ít nói.",
+   "why": "Lặng, dài, đọng lại lâu"
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Người tiễn đưa",
+   "year": "2008",
+   "director": "Takita Yojiro",
+   "wiki": "Departures (2008 film)",
+   "desc": "Nghệ sĩ cello thất nghiệp về quê nhận làm nghề khâm liệm, công việc ai cũng xa lánh.",
+   "why": "Nhân văn, nhẹ nhàng, dễ khóc"
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Câu chuyện Tokyo",
+   "year": "1953",
+   "director": "Ozu Yasujiro",
+   "wiki": "Tokyo Story",
+   "desc": "Cặp vợ chồng già lên Tokyo thăm con, và nhận ra các con đã quá bận với đời riêng.",
+   "why": "Kinh điển gốc của những phim như Perfect Days"
+  },
+  {
+   "g": "Nhật Bản",
+   "title": "Bảy võ sĩ đạo",
+   "year": "1954",
+   "director": "Kurosawa Akira",
+   "wiki": "Seven Samurai",
+   "desc": "Dân làng nghèo thuê bảy samurai bảo vệ mình khỏi băng cướp.",
+   "why": "Kinh điển phải xem một lần"
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Vùng đất linh hồn",
+   "year": "2001",
+   "director": "Miyazaki Hayao",
+   "wiki": "Spirited Away",
+   "desc": "Cô bé lạc vào thế giới thần linh phải làm việc ở nhà tắm để cứu bố mẹ đã hoá thành lợn.",
+   "why": "Bạn chấm Công chúa Mononoke 9"
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Dáng hình thanh âm",
+   "year": "2016",
+   "director": "Yamada Naoko",
+   "wiki": "A Silent Voice (film)",
+   "desc": "Cậu học sinh từng bắt nạt bạn khiếm thính tìm cách chuộc lỗi nhiều năm sau.",
+   "why": "Cảm xúc như Your name, Look Back"
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Perfect Blue",
+   "year": "1997",
+   "director": "Kon Satoshi",
+   "wiki": "Perfect Blue",
+   "desc": "Thần tượng nhạc pop chuyển sang đóng phim và bắt đầu không phân biệt được thật, ảo.",
+   "why": "Anime giật gân tâm lý"
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Những đứa con của sói",
+   "year": "2012",
+   "director": "Hosoda Mamoru",
+   "wiki": "Wolf Children",
+   "desc": "Người mẹ trẻ một mình nuôi hai đứa con mang nửa dòng máu sói.",
+   "why": "Ấm áp về tình mẹ"
+  },
+  {
+   "g": "Hoạt hình, anime",
+   "title": "Mary and Max",
+   "year": "2009",
+   "director": "Adam Elliot",
+   "wiki": "Mary and Max",
+   "desc": "Tình bạn qua thư hai mươi năm giữa cô bé cô đơn ở Úc và người đàn ông mắc hội chứng Asperger ở New York.",
+   "why": "Đất sét, buồn và ấm như It's Such a Beautiful Day"
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Before Sunrise",
+   "year": "1995",
+   "director": "Richard Linklater",
+   "wiki": "Before Sunrise",
+   "desc": "Hai người trẻ gặp nhau trên tàu và dành một đêm đi bộ trò chuyện khắp Vienna.",
+   "why": "Hợp gu Past Lives"
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Eternal Sunshine of the Spotless Mind",
+   "year": "2004",
+   "director": "Michel Gondry",
+   "wiki": "Eternal Sunshine of the Spotless Mind",
+   "desc": "Sau chia tay, một người đàn ông xoá ký ức về người yêu cũ, rồi giữa chừng lại muốn giữ lại.",
+   "why": "Lãng mạn lạ và buồn"
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Portrait of a Lady on Fire",
+   "year": "2019",
+   "director": "Céline Sciamma",
+   "wiki": "Portrait of a Lady on Fire",
+   "desc": "Nữ hoạ sĩ được thuê vẽ lén chân dung cô dâu sắp cưới ở một hòn đảo Pháp thế kỷ 18.",
+   "why": "Bạn chấm Call Me by Your Name 9"
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Her",
+   "year": "2013",
+   "director": "Spike Jonze",
+   "wiki": "Her (film)",
+   "desc": "Người đàn ông cô đơn yêu hệ điều hành trí tuệ nhân tạo trong máy tính của mình.",
+   "why": "Lãng mạn pha viễn tưởng"
+  },
+  {
+   "g": "Lãng mạn",
+   "title": "Lost in Translation",
+   "year": "2003",
+   "director": "Sofia Coppola",
+   "wiki": "Lost in Translation (film)",
+   "desc": "Diễn viên già và cô gái trẻ mất ngủ ở Tokyo tìm thấy nhau giữa thành phố xa lạ.",
+   "why": "Nhẹ, lặng, đẹp"
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Interstellar",
+   "year": "2014",
+   "director": "Christopher Nolan",
+   "wiki": "Interstellar (film)",
+   "desc": "Phi hành gia rời con gái đi xuyên lỗ sâu tìm hành tinh mới khi Trái Đất cạn kiệt.",
+   "why": "Bạn hay xem Nolan"
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Blade Runner",
+   "year": "1982",
+   "director": "Ridley Scott",
+   "wiki": "Blade Runner",
+   "desc": "Thám tử săn người nhân bản trong Los Angeles mưa và đèn neon năm 2019.",
+   "why": "Bản gốc của Blade Runner 2049 bạn chấm 9,5"
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Children of Men",
+   "year": "2006",
+   "director": "Alfonso Cuarón",
+   "wiki": "Children of Men",
+   "desc": "Thế giới không còn trẻ em được sinh ra, cho tới khi một cô gái mang thai cần được hộ tống.",
+   "why": "Viễn tưởng u tối, rất thật"
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Dune",
+   "year": "2021",
+   "director": "Denis Villeneuve",
+   "wiki": "Dune (2021 film)",
+   "desc": "Con trai một gia tộc quý tộc tới hành tinh sa mạc Arrakis và bị cuốn vào âm mưu tranh quyền.",
+   "why": "Villeneuve của Arrival"
+  },
+  {
+   "g": "Khoa học viễn tưởng",
+   "title": "Gattaca",
+   "year": "1997",
+   "director": "Andrew Niccol",
+   "wiki": "Gattaca",
+   "desc": "Trong xã hội chọn người qua gen, một chàng trai sinh tự nhiên giả danh để được bay vào vũ trụ.",
+   "why": "Viễn tưởng nhân văn"
+  },
+  {
+   "g": "Kinh dị",
+   "title": "The Wailing",
+   "year": "2016",
+   "director": "Na Hong-jin",
+   "wiki": "The Wailing (film)",
+   "desc": "Một làng quê Hàn Quốc bị chuỗi chết chóc kỳ lạ sau khi người đàn ông Nhật bí ẩn xuất hiện.",
+   "why": "Bạn chấm A Tale of Two Sisters 8,5"
+  },
+  {
+   "g": "Kinh dị",
+   "title": "Hereditary",
+   "year": "2018",
+   "director": "Ari Aster",
+   "wiki": "Hereditary (film)",
+   "desc": "Sau đám tang bà ngoại, một gia đình dần phát hiện bí mật đáng sợ của dòng họ.",
+   "why": "Kinh dị tâm lý, không hù rẻ"
+  },
+  {
+   "g": "Kinh dị",
+   "title": "The Shining",
+   "year": "1980",
+   "director": "Stanley Kubrick",
+   "wiki": "The Shining (film)",
+   "desc": "Nhà văn nhận trông khách sạn trên núi mùa đông cùng vợ con, và dần phát điên.",
+   "why": "Kinh điển như The Others"
+  },
+  {
+   "g": "Kinh dị",
+   "title": "Get Out",
+   "year": "2017",
+   "director": "Jordan Peele",
+   "wiki": "Get Out",
+   "desc": "Chàng trai da màu về ra mắt nhà bạn gái da trắng và thấy mọi thứ sai sai.",
+   "why": "Kinh dị có thông điệp, hợp Don't Look Up"
+  },
+  {
+   "g": "Kinh dị",
+   "title": "Ringu",
+   "year": "1998",
+   "director": "Nakata Hideo",
+   "wiki": "Ring (film)",
+   "desc": "Nữ phóng viên điều tra cuốn băng video khiến ai xem cũng chết sau bảy ngày.",
+   "why": "Kinh dị Nhật kinh điển"
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Bao giờ cho đến tháng Mười",
+   "year": "1984",
+   "director": "Đặng Nhật Minh",
+   "wiki": "vi:Bao giờ cho đến tháng Mười",
+   "desc": "Người vợ trẻ giấu tin chồng hy sinh để bố chồng già yên lòng, nhờ thầy giáo làng viết thư thay.",
+   "why": "Hợp gu Cánh đồng bất tận"
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Thương nhớ đồng quê",
+   "year": "1995",
+   "director": "Đặng Nhật Minh",
+   "wiki": "vi:Thương nhớ đồng quê",
+   "desc": "Cậu thiếu niên ở một làng quê Bắc Bộ lớn lên giữa cái nghèo và những rung động đầu đời.",
+   "why": "Phim Việt lặng và đẹp"
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Mùi đu đủ xanh",
+   "year": "1993",
+   "director": "Trần Anh Hùng",
+   "wiki": "The Scent of Green Papaya",
+   "desc": "Cô bé người ở trong một gia đình Sài Gòn thập niên 50, lớn lên và đem lòng yêu cậu chủ.",
+   "why": "Trần Anh Hùng đẹp nhất"
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Ròm",
+   "year": "2019",
+   "director": "Trần Thanh Huy",
+   "wiki": "Rom (film)",
+   "desc": "Cậu bé ở khu chung cư cũ Sài Gòn sống bằng nghề bán số đề, chạy đua với cái nghèo.",
+   "why": "Thật, gắt như Những đứa trẻ trong sương"
+  },
+  {
+   "g": "Phim Việt",
+   "title": "Bên trong vỏ kén vàng",
+   "year": "2023",
+   "director": "Phạm Thiên Ân",
+   "wiki": "Inside the Yellow Cocoon Shell",
+   "desc": "Sau tai nạn của chị dâu, Thiện về quê đưa cháu và đi tìm người anh mất tích nhiều năm.",
+   "why": "Camera d'Or Cannes, phim nghệ thuật Việt"
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "The Godfather",
+   "year": "1972",
+   "director": "Francis Ford Coppola",
+   "wiki": "The Godfather",
+   "desc": "Bố già mafia trao lại quyền lực cho người con trai út từng muốn đứng ngoài gia đình.",
+   "why": "Phải xem nếu thích Mystic River"
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Pulp Fiction",
+   "year": "1994",
+   "director": "Quentin Tarantino",
+   "wiki": "Pulp Fiction",
+   "desc": "Những câu chuyện tội phạm đan xen ở Los Angeles, kể không theo thứ tự thời gian.",
+   "why": "Tarantino của Django bạn chấm 10"
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Amadeus",
+   "year": "1984",
+   "director": "Miloš Forman",
+   "wiki": "Amadeus (film)",
+   "desc": "Nhà soạn nhạc Salieri kể lại sự đố kỵ với thiên tài Mozart.",
+   "why": "Miloš Forman của One Flew Over the Cuckoo's Nest"
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Saving Private Ryan",
+   "year": "1998",
+   "director": "Steven Spielberg",
+   "wiki": "Saving Private Ryan",
+   "desc": "Một tiểu đội được lệnh vượt chiến tuyến Pháp năm 1944 để tìm đưa một binh nhì về nhà.",
+   "why": "Spielberg của Schindler's List"
+  },
+  {
+   "g": "Kinh điển Hollywood",
+   "title": "Fight Club",
+   "year": "1999",
+   "director": "David Fincher",
+   "wiki": "Fight Club",
+   "desc": "Nhân viên văn phòng mất ngủ lập câu lạc bộ đánh nhau ngầm với một gã bán xà phòng.",
+   "why": "Phim cult, nhiều lớp"
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Chernobyl",
+   "year": "2019",
+   "director": "Johan Renck",
+   "wiki": "Chernobyl (miniseries)",
+   "desc": "5 tập về thảm hoạ hạt nhân năm 1986 và những người phải gánh hậu quả của dối trá.",
+   "why": "Ngắn, chắc, rất đáng xem"
+  },
+  {
+   "g": "Phim bộ",
+   "title": "True Detective (mùa 1)",
+   "year": "2014",
+   "director": "Cary Joji Fukunaga",
+   "wiki": "True Detective season 1",
+   "desc": "Hai thám tử Louisiana truy một vụ án nghi lễ kéo dài 17 năm.",
+   "why": "Hợp gu No Country, Mystic River"
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Reply 1988",
+   "year": "2015",
+   "director": "Shin Won-ho",
+   "wiki": "Reply 1988",
+   "desc": "Năm gia đình chung một con hẻm Seoul năm 1988, tình bạn, tình thân và mối tình đầu.",
+   "why": "Phim bộ Hàn ấm áp nhất"
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Breaking Bad",
+   "year": "2008",
+   "director": "Vince Gilligan",
+   "wiki": "Breaking Bad",
+   "desc": "Thầy giáo hoá mắc ung thư bắt đầu nấu ma tuý để lo cho gia đình, rồi trượt dần thành trùm.",
+   "why": "Phim bộ hay nhất mọi thời"
+  },
+  {
+   "g": "Phim bộ",
+   "title": "Fullmetal Alchemist: Brotherhood",
+   "year": "2009",
+   "director": "Irie Yasuhiro",
+   "wiki": "Fullmetal Alchemist: Brotherhood",
+   "desc": "Hai anh em giả kim đi tìm hòn đá triết gia để lấy lại cơ thể sau một lần cấm thuật thất bại.",
+   "why": "Bạn chấm Attack on Titan 10"
+  }
+ ]
+}
