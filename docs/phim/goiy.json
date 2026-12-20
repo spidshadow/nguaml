@@ -22,7 +22,9 @@
    "director": "Frank Darabont",
    "wiki": "The Green Mile (film)",
    "desc": "Một cai ngục ở khu tử tù gặp người tù khổng lồ hiền lành có khả năng chữa lành, và bắt đầu nghi ngờ bản án anh ta phải chịu.",
-   "why": "Cùng đạo diễn với Shawshank bạn chấm 10"
+   "why": "Cùng đạo diễn với Shawshank bạn chấm 10",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/e/e2/The_Green_Mile_%28movie_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Green_Mile_%28film%29"
   },
   {
    "g": "Tâm lý, nhân văn",
@@ -31,7 +33,9 @@
    "director": "Gus Van Sant",
    "wiki": "Good Will Hunting",
    "desc": "Cậu lao công thiên tài toán học ở Boston được một nhà tâm lý kiên nhẫn giúp đối diện vết thương tuổi thơ.",
-   "why": "Hợp gu Forrest Gump, 12 Angry Men"
+   "why": "Hợp gu Forrest Gump, 12 Angry Men",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/52/Good_Will_Hunting.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Good_Will_Hunting"
   },
   {
    "g": "Tâm lý, nhân văn",
@@ -40,7 +44,9 @@
    "director": "Kenneth Lonergan",
    "wiki": "Manchester by the Sea (film)",
    "desc": "Người đàn ông về quê lo tang anh trai và bất ngờ phải nuôi đứa cháu, giữa nỗi đau cũ chưa nguôi.",
-   "why": "Buồn và thật như Mystic River"
+   "why": "Buồn và thật như Mystic River",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/de/Manchester_by_the_Sea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Manchester_by_the_Sea_%28film%29"
   },
   {
    "g": "Tâm lý, nhân văn",
@@ -49,7 +55,9 @@
    "director": "Charlotte Wells",
    "wiki": "Aftersun",
    "desc": "Cô gái nhớ lại kỳ nghỉ hè năm 11 tuổi với người cha trẻ, và nhận ra những điều ngày đó chưa hiểu.",
-   "why": "Nhẹ và lặng như Perfect Days"
+   "why": "Nhẹ và lặng như Perfect Days",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/11/Aftersun.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Aftersun"
   },
   {
    "g": "Tâm lý, nhân văn",
@@ -58,7 +66,9 @@
    "director": "Giuseppe Tornatore",
    "wiki": "Cinema Paradiso",
    "desc": "Một đạo diễn trở về làng Sicily, nhớ tuổi thơ bên người chiếu phim già trong rạp chiếu bóng của làng.",
-   "why": "Phim về tình yêu điện ảnh, rất hợp bạn"
+   "why": "Phim về tình yêu điện ảnh, rất hợp bạn",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/86/CinemaParadiso.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Cinema_Paradiso"
   },
   {
    "g": "Hình sự, giật gân",
@@ -67,7 +77,9 @@
    "director": "Bong Joon-ho",
    "wiki": "Memories of Murder",
    "desc": "Hai thanh tra vùng quê Hàn Quốc truy lùng kẻ giết người hàng loạt đầu tiên của nước này, dựa trên vụ án có thật.",
-   "why": "Ngang tầm Mystic River, No Country"
+   "why": "Ngang tầm Mystic River, No Country",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/01/Salinui-chueok-south-korean-movie-poster-md.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Memories_of_Murder"
   },
   {
    "g": "Hình sự, giật gân",
@@ -76,7 +88,9 @@
    "director": "David Fincher",
    "wiki": "Seven (1995 film)",
    "desc": "Hai cảnh sát lần theo kẻ sát nhân dàn dựng mỗi vụ án theo một trong bảy mối tội đầu.",
-   "why": "Bạn chấm The Silence of the Lambs 10"
+   "why": "Bạn chấm The Silence of the Lambs 10",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/68/Seven_%28movie%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Seven_%281995_film%29"
   },
   {
    "g": "Hình sự, giật gân",
@@ -85,7 +99,9 @@
    "director": "David Fincher",
    "wiki": "Zodiac (film)",
    "desc": "Một hoạ sĩ biếm hoạ bị ám ảnh bởi vụ sát nhân Zodiac chưa bao giờ phá được ở San Francisco.",
-   "why": "Điều tra chậm, ám ảnh, không twist rẻ"
+   "why": "Điều tra chậm, ám ảnh, không twist rẻ",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/3a/Zodiac2007Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Zodiac_%28film%29"
   },
   {
    "g": "Hình sự, giật gân",
@@ -94,7 +110,9 @@
    "director": "Denis Villeneuve",
    "wiki": "Sicario (2015 film)",
    "desc": "Một nữ đặc vụ FBI bị kéo vào chiến dịch chống cartel ở biên giới Mỹ, Mexico, nơi ranh giới đúng sai mờ dần.",
-   "why": "Đạo diễn của Incendies, Blade Runner 2049"
+   "why": "Đạo diễn của Incendies, Blade Runner 2049",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4b/Sicario_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Sicario_%282015_film%29"
   },
   {
    "g": "Hình sự, giật gân",
@@ -103,7 +121,9 @@
    "director": "Joel Coen, Ethan Coen",
    "wiki": "Fargo (1996 film)",
    "desc": "Một vụ bắt cóc vụng về ở vùng tuyết trắng Minnesota trượt dần thành chuỗi án mạng, và một nữ cảnh sát đang mang thai lần ra.",
-   "why": "Anh em Coen của No Country for Old Men"
+   "why": "Anh em Coen của No Country for Old Men",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/33/Fargo_%281996_movie_poster%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Fargo_%281996_film%29"
   },
   {
    "g": "Điện ảnh Hàn Quốc",
@@ -112,7 +132,9 @@
    "director": "Bong Joon-ho",
    "wiki": "Parasite (2019 film)",
    "desc": "Cả nhà nghèo lần lượt chen chân làm thuê cho một gia đình giàu, cho tới khi một bí mật dưới tầng hầm lộ ra.",
-   "why": "Bạn chấm Mickey 17, giờ xem bản hay nhất của Bong"
+   "why": "Bạn chấm Mickey 17, giờ xem bản hay nhất của Bong",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/53/Parasite_%282019_film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Parasite_%282019_film%29"
   },
   {
    "g": "Điện ảnh Hàn Quốc",
@@ -121,7 +143,9 @@
    "director": "Park Chan-wook",
    "wiki": "The Handmaiden",
    "desc": "Thời Nhật chiếm đóng, một cô hầu được cài vào nhà tiểu thư giàu có để giúp gã lừa đảo chiếm gia sản.",
-   "why": "Park Chan-wook của Oldboy bạn chấm 10"
+   "why": "Park Chan-wook của Oldboy bạn chấm 10",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a2/The_Handmaiden_film.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Handmaiden"
   },
   {
    "g": "Điện ảnh Hàn Quốc",
@@ -130,7 +154,9 @@
    "director": "Lee Chang-dong",
    "wiki": "Burning (2018 film)",
    "desc": "Chàng trai quê gặp lại bạn cũ, rồi cô biến mất sau khi quen một gã giàu có bí ẩn.",
-   "why": "Bí ẩn, chậm rãi, nhiều lớp nghĩa"
+   "why": "Bí ẩn, chậm rãi, nhiều lớp nghĩa",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/45/Burning.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Burning_%282018_film%29"
   },
   {
    "g": "Điện ảnh Hàn Quốc",
@@ -139,7 +165,9 @@
    "director": "Lee Chang-dong",
    "wiki": "Poetry (film)",
    "desc": "Bà cụ bắt đầu mất trí nhớ đi học làm thơ, đúng lúc phát hiện cháu mình dính vào một tội ác.",
-   "why": "Nhân văn kiểu Xuân, Hạ, Thu, Đông"
+   "why": "Nhân văn kiểu Xuân, Hạ, Thu, Đông",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/fe/Poetry_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Poetry_%28film%29"
   },
   {
    "g": "Điện ảnh Hàn Quốc",
@@ -148,7 +176,9 @@
    "director": "Bong Joon-ho",
    "wiki": "Mother (2009 film)",
    "desc": "Người mẹ tự đi tìm hung thủ thật khi cậu con trai chậm phát triển bị bắt vì tội giết người.",
-   "why": "Hình sự Hàn, nhiều tầng cảm xúc"
+   "why": "Hình sự Hàn, nhiều tầng cảm xúc",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/80/Mother_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mother_%282009_film%29"
   },
   {
    "g": "Hoa ngữ, cổ trang",
@@ -157,7 +187,9 @@
    "director": "Trần Khải Ca",
    "wiki": "Farewell My Concubine (film)",
    "desc": "Hai đào kép Kinh kịch gắn bó suốt nửa thế kỷ biến động của Trung Quốc, từ thời quân phiệt tới Cách mạng Văn hoá.",
-   "why": "Sử thi Hoa ngữ, hợp Nhất đại tông sư"
+   "why": "Sử thi Hoa ngữ, hợp Nhất đại tông sư",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c5/Farewell_My_Concubine_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Farewell_My_Concubine_%28film%29"
   },
   {
    "g": "Hoa ngữ, cổ trang",
@@ -166,7 +198,9 @@
    "director": "Trương Nghệ Mưu",
    "wiki": "Hero (2002 film)",
    "desc": "Một kiếm khách vô danh kể với Tần vương cách anh hạ ba thích khách, mỗi lần kể là một sắc màu khác.",
-   "why": "Trương Nghệ Mưu của Mãn Giang Hồng"
+   "why": "Trương Nghệ Mưu của Mãn Giang Hồng",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/0/08/Hero_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Hero_%282002_film%29"
   },
   {
    "g": "Hoa ngữ, cổ trang",
@@ -175,7 +209,9 @@
    "director": "Trương Nghệ Mưu",
    "wiki": "Raise the Red Lantern",
    "desc": "Cô gái trẻ về làm vợ tư nhà quyền quý, và cuộc tranh sủng âm thầm giữa các bà vợ.",
-   "why": "Thêm một Trương Nghệ Mưu kinh điển"
+   "why": "Thêm một Trương Nghệ Mưu kinh điển",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/ca/Raise_the_Red_Lantern_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Raise_the_Red_Lantern"
   },
   {
    "g": "Hoa ngữ, cổ trang",
@@ -184,7 +220,9 @@
    "director": "Vương Gia Vệ",
    "wiki": "In the Mood for Love",
    "desc": "Hai người hàng xóm ở Hồng Kông thập niên 60 phát hiện vợ chồng mình ngoại tình, và dần nảy sinh tình cảm kìm nén.",
-   "why": "Vương Gia Vệ đẹp nhất"
+   "why": "Vương Gia Vệ đẹp nhất",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/45/In_the_Mood_for_Love_movie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/In_the_Mood_for_Love"
   },
   {
    "g": "Hoa ngữ, cổ trang",
@@ -193,7 +231,9 @@
    "director": "Dương Đức Xương",
    "wiki": "Yi Yi",
    "desc": "Một năm của một gia đình trung lưu Đài Bắc, mỗi người một nỗi niềm, nhìn qua mắt cậu bé hay chụp gáy người khác.",
-   "why": "Đời thường, ấm và sâu như Perfect Days"
+   "why": "Đời thường, ấm và sâu như Perfect Days",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/5/5c/Yiyiposter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Yi_Yi"
   },
   {
    "g": "Nhật Bản",
@@ -202,7 +242,9 @@
    "director": "Kore-eda Hirokazu",
    "wiki": "Shoplifters (film)",
    "desc": "Gia đình nghèo sống bằng trộm vặt nhận nuôi một bé gái bị bỏ rơi, rồi những sợi dây ràng buộc họ bị thử thách.",
-   "why": "Kore-eda của Monster bạn chấm 10"
+   "why": "Kore-eda của Monster bạn chấm 10",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c9/Shoplifters_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Shoplifters_%28film%29"
   },
   {
    "g": "Nhật Bản",
@@ -211,7 +253,9 @@
    "director": "Hamaguchi Ryusuke",
    "wiki": "Drive My Car (film)",
    "desc": "Đạo diễn sân khấu goá vợ dựng vở Chekhov ở Hiroshima và dần mở lòng với cô tài xế ít nói.",
-   "why": "Lặng, dài, đọng lại lâu"
+   "why": "Lặng, dài, đọng lại lâu",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/3d/Drive_My_Car_movie_poster.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Drive_My_Car_%28film%29"
   },
   {
    "g": "Nhật Bản",
@@ -220,7 +264,9 @@
    "director": "Takita Yojiro",
    "wiki": "Departures (2008 film)",
    "desc": "Nghệ sĩ cello thất nghiệp về quê nhận làm nghề khâm liệm, công việc ai cũng xa lánh.",
-   "why": "Nhân văn, nhẹ nhàng, dễ khóc"
+   "why": "Nhân văn, nhẹ nhàng, dễ khóc",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/e/e1/Okuribito_%282008%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Departures_%282008_film%29"
   },
   {
    "g": "Nhật Bản",
@@ -229,7 +275,9 @@
    "director": "Ozu Yasujiro",
    "wiki": "Tokyo Story",
    "desc": "Cặp vợ chồng già lên Tokyo thăm con, và nhận ra các con đã quá bận với đời riêng.",
-   "why": "Kinh điển gốc của những phim như Perfect Days"
+   "why": "Kinh điển gốc của những phim như Perfect Days",
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Tokyo_monogatari_poster.jpg/500px-Tokyo_monogatari_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://en.wikipedia.org/wiki/Tokyo_Story"
   },
   {
    "g": "Nhật Bản",
@@ -238,7 +286,9 @@
    "director": "Kurosawa Akira",
    "wiki": "Seven Samurai",
    "desc": "Dân làng nghèo thuê bảy samurai bảo vệ mình khỏi băng cướp.",
-   "why": "Kinh điển phải xem một lần"
+   "why": "Kinh điển phải xem một lần",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/c8/Seven_Samurai_Poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Seven_Samurai"
   },
   {
    "g": "Hoạt hình, anime",
@@ -247,7 +297,9 @@
    "director": "Miyazaki Hayao",
    "wiki": "Spirited Away",
    "desc": "Cô bé lạc vào thế giới thần linh phải làm việc ở nhà tắm để cứu bố mẹ đã hoá thành lợn.",
-   "why": "Bạn chấm Công chúa Mononoke 9"
+   "why": "Bạn chấm Công chúa Mononoke 9",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/db/Spirited_Away_Japanese_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Spirited_Away"
   },
   {
    "g": "Hoạt hình, anime",
@@ -256,7 +308,9 @@
    "director": "Yamada Naoko",
    "wiki": "A Silent Voice (film)",
    "desc": "Cậu học sinh từng bắt nạt bạn khiếm thính tìm cách chuộc lỗi nhiều năm sau.",
-   "why": "Cảm xúc như Your name, Look Back"
+   "why": "Cảm xúc như Your name, Look Back",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/32/A_Silent_Voice_Film_Poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/A_Silent_Voice_%28film%29"
   },
   {
    "g": "Hoạt hình, anime",
@@ -265,7 +319,9 @@
    "director": "Kon Satoshi",
    "wiki": "Perfect Blue",
    "desc": "Thần tượng nhạc pop chuyển sang đóng phim và bắt đầu không phân biệt được thật, ảo.",
-   "why": "Anime giật gân tâm lý"
+   "why": "Anime giật gân tâm lý",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/2a/Perfectblueposter.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Perfect_Blue"
   },
   {
    "g": "Hoạt hình, anime",
@@ -274,7 +330,9 @@
    "director": "Hosoda Mamoru",
    "wiki": "Wolf Children",
    "desc": "Người mẹ trẻ một mình nuôi hai đứa con mang nửa dòng máu sói.",
-   "why": "Ấm áp về tình mẹ"
+   "why": "Ấm áp về tình mẹ",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/9c/%C5%8Ckami_Kodomo_no_Ame_to_Yuki_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Wolf_Children"
   },
   {
    "g": "Hoạt hình, anime",
@@ -283,7 +341,9 @@
    "director": "Adam Elliot",
    "wiki": "Mary and Max",
    "desc": "Tình bạn qua thư hai mươi năm giữa cô bé cô đơn ở Úc và người đàn ông mắc hội chứng Asperger ở New York.",
-   "why": "Đất sét, buồn và ấm như It's Such a Beautiful Day"
+   "why": "Đất sét, buồn và ấm như It's Such a Beautiful Day",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8d/Mary_and_max_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Mary_and_Max"
   },
   {
    "g": "Lãng mạn",
@@ -292,7 +352,9 @@
    "director": "Richard Linklater",
    "wiki": "Before Sunrise",
    "desc": "Hai người trẻ gặp nhau trên tàu và dành một đêm đi bộ trò chuyện khắp Vienna.",
-   "why": "Hợp gu Past Lives"
+   "why": "Hợp gu Past Lives",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/da/Before_Sunrise_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Before_Sunrise"
   },
   {
    "g": "Lãng mạn",
@@ -301,7 +363,9 @@
    "director": "Michel Gondry",
    "wiki": "Eternal Sunshine of the Spotless Mind",
    "desc": "Sau chia tay, một người đàn ông xoá ký ức về người yêu cũ, rồi giữa chừng lại muốn giữ lại.",
-   "why": "Lãng mạn lạ và buồn"
+   "why": "Lãng mạn lạ và buồn",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a4/Eternal_Sunshine_of_the_Spotless_Mind.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Eternal_Sunshine_of_the_Spotless_Mind"
   },
   {
    "g": "Lãng mạn",
@@ -310,7 +374,9 @@
    "director": "Céline Sciamma",
    "wiki": "Portrait of a Lady on Fire",
    "desc": "Nữ hoạ sĩ được thuê vẽ lén chân dung cô dâu sắp cưới ở một hòn đảo Pháp thế kỷ 18.",
-   "why": "Bạn chấm Call Me by Your Name 9"
+   "why": "Bạn chấm Call Me by Your Name 9",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/c/cb/Portrait_of_a_Lady_on_Fire.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Portrait_of_a_Lady_on_Fire"
   },
   {
    "g": "Lãng mạn",
@@ -328,7 +394,9 @@
    "director": "Sofia Coppola",
    "wiki": "Lost in Translation (film)",
    "desc": "Diễn viên già và cô gái trẻ mất ngủ ở Tokyo tìm thấy nhau giữa thành phố xa lạ.",
-   "why": "Nhẹ, lặng, đẹp"
+   "why": "Nhẹ, lặng, đẹp",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4c/Lost_in_Translation_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Lost_in_Translation"
   },
   {
    "g": "Khoa học viễn tưởng",
@@ -337,7 +405,9 @@
    "director": "Christopher Nolan",
    "wiki": "Interstellar (film)",
    "desc": "Phi hành gia rời con gái đi xuyên lỗ sâu tìm hành tinh mới khi Trái Đất cạn kiệt.",
-   "why": "Bạn hay xem Nolan"
+   "why": "Bạn hay xem Nolan",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Interstellar_%28film%29"
   },
   {
    "g": "Khoa học viễn tưởng",
@@ -346,7 +416,9 @@
    "director": "Ridley Scott",
    "wiki": "Blade Runner",
    "desc": "Thám tử săn người nhân bản trong Los Angeles mưa và đèn neon năm 2019.",
-   "why": "Bản gốc của Blade Runner 2049 bạn chấm 9,5"
+   "why": "Bản gốc của Blade Runner 2049 bạn chấm 9,5",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/9/9f/Blade_Runner_%281982_poster%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Blade_Runner"
   },
   {
    "g": "Khoa học viễn tưởng",
@@ -355,7 +427,9 @@
    "director": "Alfonso Cuarón",
    "wiki": "Children of Men",
    "desc": "Thế giới không còn trẻ em được sinh ra, cho tới khi một cô gái mang thai cần được hộ tống.",
-   "why": "Viễn tưởng u tối, rất thật"
+   "why": "Viễn tưởng u tối, rất thật",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/fc/Children_of_men_ver4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Children_of_Men"
   },
   {
    "g": "Khoa học viễn tưởng",
@@ -364,7 +438,9 @@
    "director": "Denis Villeneuve",
    "wiki": "Dune (2021 film)",
    "desc": "Con trai một gia tộc quý tộc tới hành tinh sa mạc Arrakis và bị cuốn vào âm mưu tranh quyền.",
-   "why": "Villeneuve của Arrival"
+   "why": "Villeneuve của Arrival",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/8/8e/Dune_%282021_film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Dune_%282021_film%29"
   },
   {
    "g": "Khoa học viễn tưởng",
@@ -373,7 +449,9 @@
    "director": "Andrew Niccol",
    "wiki": "Gattaca",
    "desc": "Trong xã hội chọn người qua gen, một chàng trai sinh tự nhiên giả danh để được bay vào vũ trụ.",
-   "why": "Viễn tưởng nhân văn"
+   "why": "Viễn tưởng nhân văn",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/de/Gattaca_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Gattaca"
   },
   {
    "g": "Kinh dị",
@@ -391,7 +469,9 @@
    "director": "Ari Aster",
    "wiki": "Hereditary (film)",
    "desc": "Sau đám tang bà ngoại, một gia đình dần phát hiện bí mật đáng sợ của dòng họ.",
-   "why": "Kinh dị tâm lý, không hù rẻ"
+   "why": "Kinh dị tâm lý, không hù rẻ",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/d9/Hereditary.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Hereditary_%28film%29"
   },
   {
    "g": "Kinh dị",
@@ -400,7 +480,9 @@
    "director": "Stanley Kubrick",
    "wiki": "The Shining (film)",
    "desc": "Nhà văn nhận trông khách sạn trên núi mùa đông cùng vợ con, và dần phát điên.",
-   "why": "Kinh điển như The Others"
+   "why": "Kinh điển như The Others",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/1d/The_Shining_%281980%29_U.K._release_poster_-_The_tide_of_terror_that_swept_America_IS_HERE.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Shining_%28film%29"
   },
   {
    "g": "Kinh dị",
@@ -409,7 +491,9 @@
    "director": "Jordan Peele",
    "wiki": "Get Out",
    "desc": "Chàng trai da màu về ra mắt nhà bạn gái da trắng và thấy mọi thứ sai sai.",
-   "why": "Kinh dị có thông điệp, hợp Don't Look Up"
+   "why": "Kinh dị có thông điệp, hợp Don't Look Up",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Get_Out"
   },
   {
    "g": "Kinh dị",
@@ -418,7 +502,9 @@
    "director": "Nakata Hideo",
    "wiki": "Ring (film)",
    "desc": "Nữ phóng viên điều tra cuốn băng video khiến ai xem cũng chết sau bảy ngày.",
-   "why": "Kinh dị Nhật kinh điển"
+   "why": "Kinh dị Nhật kinh điển",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4a/Ringu_%281998%29_Japanese_theatrical_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Ring_%28film%29"
   },
   {
    "g": "Phim Việt",
@@ -427,7 +513,9 @@
    "director": "Đặng Nhật Minh",
    "wiki": "vi:Bao giờ cho đến tháng Mười",
    "desc": "Người vợ trẻ giấu tin chồng hy sinh để bố chồng già yên lòng, nhờ thầy giáo làng viết thư thay.",
-   "why": "Hợp gu Cánh đồng bất tận"
+   "why": "Hợp gu Cánh đồng bất tận",
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/c/c6/Bao_gi%E1%BB%9D_cho_%C4%91%E1%BA%BFn_th%C3%A1ng_M%C6%B0%E1%BB%9Di.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Bao_gi%E1%BB%9D_cho_%C4%91%E1%BA%BFn_th%C3%A1ng_M%C6%B0%E1%BB%9Di"
   },
   {
    "g": "Phim Việt",
@@ -436,7 +524,9 @@
    "director": "Đặng Nhật Minh",
    "wiki": "vi:Thương nhớ đồng quê",
    "desc": "Cậu thiếu niên ở một làng quê Bắc Bộ lớn lên giữa cái nghèo và những rung động đầu đời.",
-   "why": "Phim Việt lặng và đẹp"
+   "why": "Phim Việt lặng và đẹp",
+   "poster": "https://upload.wikimedia.org/wikipedia/vi/9/95/Th%C6%B0%C6%A1ng_nh%E1%BB%9B_%C4%91%E1%BB%93ng_qu%C3%AA.jpg?utm_source=vi.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://vi.wikipedia.org/wiki/Th%C6%B0%C6%A1ng_nh%E1%BB%9B_%C4%91%E1%BB%93ng_qu%C3%AA"
   },
   {
    "g": "Phim Việt",
@@ -445,7 +535,9 @@
    "director": "Trần Anh Hùng",
    "wiki": "The Scent of Green Papaya",
    "desc": "Cô bé người ở trong một gia đình Sài Gòn thập niên 50, lớn lên và đem lòng yêu cậu chủ.",
-   "why": "Trần Anh Hùng đẹp nhất"
+   "why": "Trần Anh Hùng đẹp nhất",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/4/4a/GreenPapaya93.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Scent_of_Green_Papaya"
   },
   {
    "g": "Phim Việt",
@@ -454,7 +546,9 @@
    "director": "Trần Thanh Huy",
    "wiki": "Rom (film)",
    "desc": "Cậu bé ở khu chung cư cũ Sài Gòn sống bằng nghề bán số đề, chạy đua với cái nghèo.",
-   "why": "Thật, gắt như Những đứa trẻ trong sương"
+   "why": "Thật, gắt như Những đứa trẻ trong sương",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/12/Rom-1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Rom_the_Space_Knight"
   },
   {
    "g": "Phim Việt",
@@ -463,7 +557,9 @@
    "director": "Phạm Thiên Ân",
    "wiki": "Inside the Yellow Cocoon Shell",
    "desc": "Sau tai nạn của chị dâu, Thiện về quê đưa cháu và đi tìm người anh mất tích nhiều năm.",
-   "why": "Camera d'Or Cannes, phim nghệ thuật Việt"
+   "why": "Camera d'Or Cannes, phim nghệ thuật Việt",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/6/6c/Inside_the_Yellow_Cocoon_Shell_2023_film_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Inside_the_Yellow_Cocoon_Shell"
   },
   {
    "g": "Kinh điển Hollywood",
@@ -472,7 +568,9 @@
    "director": "Francis Ford Coppola",
    "wiki": "The Godfather",
    "desc": "Bố già mafia trao lại quyền lực cho người con trai út từng muốn đứng ngoài gia đình.",
-   "why": "Phải xem nếu thích Mystic River"
+   "why": "Phải xem nếu thích Mystic River",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/The_Godfather"
   },
   {
    "g": "Kinh điển Hollywood",
@@ -481,7 +579,9 @@
    "director": "Quentin Tarantino",
    "wiki": "Pulp Fiction",
    "desc": "Những câu chuyện tội phạm đan xen ở Los Angeles, kể không theo thứ tự thời gian.",
-   "why": "Tarantino của Django bạn chấm 10"
+   "why": "Tarantino của Django bạn chấm 10",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Pulp_Fiction"
   },
   {
    "g": "Kinh điển Hollywood",
@@ -490,7 +590,9 @@
    "director": "Miloš Forman",
    "wiki": "Amadeus (film)",
    "desc": "Nhà soạn nhạc Salieri kể lại sự đố kỵ với thiên tài Mozart.",
-   "why": "Miloš Forman của One Flew Over the Cuckoo's Nest"
+   "why": "Miloš Forman của One Flew Over the Cuckoo's Nest",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/2/2f/Amadeusmov.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Amadeus_%28film%29"
   },
   {
    "g": "Kinh điển Hollywood",
@@ -499,7 +601,9 @@
    "director": "Steven Spielberg",
    "wiki": "Saving Private Ryan",
    "desc": "Một tiểu đội được lệnh vượt chiến tuyến Pháp năm 1944 để tìm đưa một binh nhì về nhà.",
-   "why": "Spielberg của Schindler's List"
+   "why": "Spielberg của Schindler's List",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/ac/Saving_Private_Ryan_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Saving_Private_Ryan"
   },
   {
    "g": "Kinh điển Hollywood",
@@ -508,7 +612,9 @@
    "director": "David Fincher",
    "wiki": "Fight Club",
    "desc": "Nhân viên văn phòng mất ngủ lập câu lạc bộ đánh nhau ngầm với một gã bán xà phòng.",
-   "why": "Phim cult, nhiều lớp"
+   "why": "Phim cult, nhiều lớp",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/f/fc/Fight_Club_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Fight_Club"
   },
   {
    "g": "Phim bộ",
@@ -517,7 +623,9 @@
    "director": "Johan Renck",
    "wiki": "Chernobyl (miniseries)",
    "desc": "5 tập về thảm hoạ hạt nhân năm 1986 và những người phải gánh hậu quả của dối trá.",
-   "why": "Ngắn, chắc, rất đáng xem"
+   "why": "Ngắn, chắc, rất đáng xem",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/a/a7/Chernobyl_2019_Miniseries.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Chernobyl_%28miniseries%29"
   },
   {
    "g": "Phim bộ",
@@ -526,7 +634,9 @@
    "director": "Cary Joji Fukunaga",
    "wiki": "True Detective season 1",
    "desc": "Hai thám tử Louisiana truy một vụ án nghi lễ kéo dài 17 năm.",
-   "why": "Hợp gu No Country, Mystic River"
+   "why": "Hợp gu No Country, Mystic River",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/3/37/True_Detective_season_1.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/True_Detective_season_1"
   },
   {
    "g": "Phim bộ",
@@ -535,7 +645,9 @@
    "director": "Shin Won-ho",
    "wiki": "Reply 1988",
    "desc": "Năm gia đình chung một con hẻm Seoul năm 1988, tình bạn, tình thân và mối tình đầu.",
-   "why": "Phim bộ Hàn ấm áp nhất"
+   "why": "Phim bộ Hàn ấm áp nhất",
+   "poster": "https://upload.wikimedia.org/wikipedia/en/d/d8/TVN%27s_Reply_1988_%28%EC%9D%91%EB%8B%B5%ED%95%98%EB%9D%BC_1988%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+   "poster_page": "https://en.wikipedia.org/wiki/Reply_1988"
   },
   {
    "g": "Phim bộ",
@@ -544,7 +656,9 @@
    "director": "Vince Gilligan",
    "wiki": "Breaking Bad",
    "desc": "Thầy giáo hoá mắc ung thư bắt đầu nấu ma tuý để lo cho gia đình, rồi trượt dần thành trùm.",
-   "why": "Phim bộ hay nhất mọi thời"
+   "why": "Phim bộ hay nhất mọi thời",
+   "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Breaking_Bad_logo.svg/500px-Breaking_Bad_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+   "poster_page": "https://en.wikipedia.org/wiki/Breaking_Bad"
   },
   {
    "g": "Phim bộ",
