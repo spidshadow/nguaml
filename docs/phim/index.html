@@ -73,7 +73,15 @@
     .mform .full { grid-column: 1 / -1; }
     .mform input, .mform textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; box-sizing: border-box; }
     .mform textarea { min-height: 110px; resize: vertical; }
-    header { position: relative; }
+    header.sticky { position: sticky; top: 0; z-index: 30; display: block; max-width: none; background: var(--bg); padding: 10px 18px; border-bottom: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+    .hbar { max-width: 724px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand2 { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-weight: 800; font-size: 16px; line-height: 1.15; flex: none; }
+    .brand2 img { height: 36px; width: auto; }
+    .htabs { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .htabs .chip { padding: 6px 11px; font-size: 13.5px; white-space: nowrap; }
+    main > .top-row { align-items: flex-start; flex-wrap: wrap; }
+    main > .top-row .summary { margin-top: 0; }
+    .gsec { scroll-margin-top: 76px; }
     .gupop { position: relative; }
     .gupop summary { list-style: none; cursor: pointer; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); white-space: nowrap; }
     .gupop summary::-webkit-details-marker { display: none; }
@@ -119,19 +127,21 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="top-row">
-      <div class="brand"><img class="logo" src="../icons/logo-ngua-ml.png?v=1" alt="" width="44" height="40"> Điện ảnh phiêu lưu ký</div>
-      <div class="rlinks"><details class="gupop" id="gupop"><summary>🐴 Gu phim</summary><div class="pop"><b>Gu phim của bạn</b><span id="taste-text"></span></div></details><a class="link" href="../">Về bản tin</a></div>
+  <header class="sticky">
+    <div class="hbar">
+      <a class="brand2" href="../" title="Về bản tin"><img src="../icons/logo-ngua-ml.png?v=1" alt="" width="40" height="36"><span>Điện ảnh<br>phiêu lưu ký</span></a>
+      <div class="htabs" role="tablist" id="tabs">
+        <button class="chip active" data-tab="seen" role="tab" aria-selected="true">🎬 100 phim</button>
+        <button class="chip" data-tab="wish" role="tab" aria-selected="false">✨ Ngựa ml gợi ý</button>
+      </div>
     </div>
-    <div class="summary" id="summary"></div>
-    <div class="goal" id="goal"></div>
   </header>
   <main>
-    <div class="chips" role="tablist" id="tabs">
-      <button class="chip active" data-tab="seen" role="tab" aria-selected="true">🎬 Đã xem</button>
-      <button class="chip" data-tab="wish" role="tab" aria-selected="false">✨ Ngựa ml gợi ý</button>
+    <div class="top-row">
+      <div class="summary" id="summary"></div>
+      <div class="rlinks"><details class="gupop" id="gupop"><summary>🐴 Gu phim</summary><div class="pop"><b>Gu phim của bạn</b><span id="taste-text"></span></div></details><a class="link" href="../">Về bản tin</a></div>
     </div>
+    <div class="goal" id="goal"></div>
 
     <section id="tab-seen" class="stack">
       <details class="card about" id="about"><summary>Tiêu chí chấm điểm</summary><p id="about-text"></p></details>
