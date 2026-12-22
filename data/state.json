@@ -38,6 +38,7 @@
     63,
     69,
     71,
+    79,
     87,
     92,
     100,
@@ -165,6 +166,13 @@
       "id": 92,
       "text": "Bro alaska, mèo Tún và hai đứa nằm thành một hàng trên sofa. Hàng này không ai xếp, tự nhiên thành.",
       "image": "img/quote-92.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-22",
+      "id": 79,
+      "text": "Họp SM ở quán cà phê: hai người nói chuyện, hai đứa mình giữ ví. Cuối buổi ví nhẹ đi, laptop nóng lên.",
+      "image": "img/quote-79.png",
       "desc": null
     }
   ]
