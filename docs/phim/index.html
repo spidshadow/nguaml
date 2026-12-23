@@ -748,7 +748,9 @@
       const k = keyOf(r); st[k] = r.status || "chua";
       if (r.src === "wishlist" && ![...SEED, ...GS.add].some((x) => keyOf(x) === k)) GS.add.push({ title: r.title, year: r.year, note: r.note, t: Date.now() });
     }
-    GS.st = { ...st, ...Object.fromEntries(Object.entries(GS.pend).map(([k, o]) => [k, o.status])) };
+    // Lần đầu nối: giữ trạng thái đang có trên máy để đẩy lên sheet, không để sheet trống xoá mất
+    const keep = GS.mig ? {} : Object.fromEntries(Object.entries(GS.st).filter(([, v]) => v && v !== "chua"));
+    GS.st = { ...st, ...keep, ...Object.fromEntries(Object.entries(GS.pend).map(([k, o]) => [k, o.status])) };
     saveGS();
     if (!GS.mig || Object.keys(GS.pend).length) setTimeout(gPush, 0);
     paintWish();
