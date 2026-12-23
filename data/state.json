@@ -11,6 +11,7 @@
     11,
     12,
     13,
+    14,
     15,
     16,
     17,
@@ -173,6 +174,13 @@
       "id": 79,
       "text": "Họp SM ở quán cà phê: hai người nói chuyện, hai đứa mình giữ ví. Cuối buổi ví nhẹ đi, laptop nóng lên.",
       "image": "img/quote-79.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-23",
+      "id": 14,
+      "text": "Pentakill của mình là ngã ngửa 5 lần liên tiếp, nhưng mình vẫn tự hào.",
+      "image": "img/quote-14.png",
       "desc": null
     }
   ]
