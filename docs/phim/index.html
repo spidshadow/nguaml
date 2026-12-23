@@ -195,6 +195,7 @@
 
   <dialog id="dlg"></dialog>
 
+  <script src="../config.js"></script>
   <script>
   // Mọi nội dung chèn vào DOM đều qua textContent để tránh XSS.
   const $ = (s) => document.querySelector(s);
@@ -362,7 +363,7 @@
   const mangaId = () => { try { return JSON.parse(localStorage.getItem(GKEY) || "null") || ""; } catch (_) { return ""; } };
   { const m = /^#sheet=([\w-]{20,160})(?:&truyen=([\w-]{20,160}))?$/.exec(location.hash);
     if (m) { localStorage.setItem(SKEY, m[1]); if (m[2]) localStorage.setItem(GKEY, JSON.stringify(m[2])); history.replaceState(null, "", location.pathname + location.search + "#seen"); } }
-  const sheetId = () => localStorage.getItem(SKEY) || "";
+  const sheetId = () => { const v = localStorage.getItem(SKEY); return v === "-" ? "" : v || ((window.APP_CONFIG || {}).PHIM_SHEET || ""); };
   const sheetUrl = (id) => "https://script.google.com/macros/s/" + id + "/exec";
   let REF = new Map();
   const PC = (() => { try { return JSON.parse(localStorage.getItem(PKEY)) || {}; } catch (_) { return {}; } })();
@@ -429,7 +430,7 @@
         h("div", { class: "acts full" },
           h("button", { class: "mini", type: "button", onclick: () => { link.select(); try { navigator.clipboard.writeText(link.value); } catch (_) {} st.textContent = "Đã chép link."; } }, "Chép link"),
           h("button", { class: "mini", type: "button", onclick: async () => { st.textContent = "Đang đồng bộ..."; st.textContent = (await sheetPull(true)) ? "Đã đồng bộ với sheet." : "Chưa đọc được sheet, thử lại sau."; } }, "Đồng bộ ngay"),
-          h("button", { class: "mini", type: "button", onclick: () => { localStorage.removeItem(SKEY); location.reload(); } }, "Ngắt trên máy này"),
+          h("button", { class: "mini", type: "button", onclick: () => { localStorage.setItem(SKEY, "-"); location.reload(); } }, "Ngắt trên máy này"),
           close));
     } else {
       const url = h("input", { placeholder: "https://script.google.com/macros/s/.../exec", autocomplete: "off", spellcheck: "false" });
