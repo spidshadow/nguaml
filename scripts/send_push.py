@@ -23,6 +23,19 @@ def log(msg):
     print(f"[push] {msg}", file=sys.stderr)
 
 
+def parse_subs(raw):
+    """Nhận mảng JSON, hoặc nhiều mã đăng ký dán liền nhau (mỗi máy một dòng, có hay không dấu phẩy)."""
+    dec, i, out = json.JSONDecoder(), 0, []
+    raw = raw.strip()
+    while i < len(raw):
+        if raw[i] in " \t\r\n,":
+            i += 1
+            continue
+        obj, i = dec.raw_decode(raw, i)
+        out.extend(obj if isinstance(obj, list) else [obj])
+    return out
+
+
 def build_payload(public, private, app_url):
     q = public["quote"]["text"]
     parts = []
@@ -71,8 +84,7 @@ def main():
     if not raw or not key:
         log("Thiếu PUSH_SUBSCRIPTIONS hoặc VAPID_PRIVATE_KEY, bỏ qua bước gửi push")
         sys.exit(1)
-    subs = json.loads(raw)
-    subs = subs if isinstance(subs, list) else [subs]
+    subs = parse_subs(raw)
 
     ok = 0
     for i, sub in enumerate(subs, 1):

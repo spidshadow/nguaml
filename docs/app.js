@@ -63,7 +63,8 @@ function renderPrivate(p, briefDate) {
   p.tasks?.forEach((t) => rows.push(h("div", { class: "item" },
     h("span", { class: "tag" }, "Task"), h("span", { class: "title" }, t.title), h("div", { class: "sub" }, "Hạn " + t.due + " · " + t.source))));
   return card("Công việc sắp tới",
-    stale ? h("div", { class: "warn" }, "Dữ liệu này của ngày " + p.date + ", chưa cập nhật cho hôm nay.") : null,
+    stale ? h("div", { class: "warn" }, "Máy này nhận lịch lần cuối ngày " + p.date.split("-").reverse().join("/") +
+      ". Lịch chỉ về máy qua thông báo 8h, nên hãy bấm \"Bật thông báo 8h sáng\" ở cuối trang rồi cập nhật mã đăng ký.") : null,
     rows.length ? rows : h("p", { class: "private-empty" }, "Không có họp, email quan trọng hay task sắp tới."));
 }
 
