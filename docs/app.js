@@ -49,7 +49,7 @@ function renderOnThisDay(o) {
 
 function renderPrivate(p, briefDate) {
   if (!p) return card("Công việc sắp tới", h("p", { class: "private-empty" },
-    "Chưa có dữ liệu. Phần này hiện sau khi nhận thông báo 8h sáng trên máy này."));
+    "Chưa có dữ liệu. Vào Cài đặt & khoá thông báo, nhập mật khẩu lịch riêng một lần để app tự tải lịch."));
   const stale = p.date && p.date !== briefDate;
   const rows = [];
   p.meetings?.forEach((m) => rows.push(h("div", { class: "item" },
@@ -63,8 +63,9 @@ function renderPrivate(p, briefDate) {
   p.tasks?.forEach((t) => rows.push(h("div", { class: "item" },
     h("span", { class: "tag" }, "Task"), h("span", { class: "title" }, t.title), h("div", { class: "sub" }, "Hạn " + t.due + " · " + t.source))));
   return card("Công việc sắp tới",
-    stale ? h("div", { class: "warn" }, "Máy này nhận lịch lần cuối ngày " + p.date.split("-").reverse().join("/") +
-      ". Lịch chỉ về máy qua thông báo 8h, nên hãy bấm \"Bật thông báo 8h sáng\" ở cuối trang rồi cập nhật mã đăng ký.") : null,
+    p.badPass ? h("div", { class: "warn" }, "Mật khẩu lịch riêng trên máy này không đúng. Vào Cài đặt & khoá thông báo để nhập lại.") : null,
+    stale && !p.badPass ? h("div", { class: "warn" }, "Lịch này của ngày " + p.date.split("-").reverse().join("/") +
+      ". Vào Cài đặt & khoá thông báo, nhập mật khẩu lịch riêng để app tự tải lịch mới.") : null,
     rows.length ? rows : h("p", { class: "private-empty" }, "Không có họp, email quan trọng hay task sắp tới."));
 }
 
@@ -201,6 +202,25 @@ async function checkPush() {
   } catch (e) { console.warn(e); }
 }
 
+// Lịch riêng mã hoá: app tự tải brief/private.enc.json, giải mã bằng mật khẩu đã lưu trên máy (Cài đặt)
+const b64d = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function decryptPrivate(enc, pass) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64d(enc.salt), iterations: enc.iter },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64d(enc.iv) }, key, b64d(enc.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function loadEncPrivate() {
+  const pass = localStorage.getItem("priv_pass");
+  if (!pass || !window.crypto?.subtle) return null;
+  try {
+    const r = await fetch("brief/private.enc.json?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) return null;
+    return await decryptPrivate(await r.json(), pass);
+  } catch (e) { return { badPass: true }; }
+}
+
 async function init() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(console.warn);
   $("#btn-push").addEventListener("click", enablePush);
@@ -208,7 +228,12 @@ async function init() {
   try {
     const r = await fetch("brief/today.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
-    render(await r.json(), await idbGet("private"));
+    const [brief, pushed, enc] = await Promise.all([r.json(), idbGet("private"), loadEncPrivate()]);
+    let priv = pushed;
+    if (enc && !enc.badPass && (!priv || (enc.date || "") >= (priv.date || ""))) priv = enc;
+    if (priv && enc?.badPass) priv = { ...priv, badPass: true };
+    else if (!priv && enc?.badPass) priv = { badPass: true, meetings: [] };
+    render(brief, priv);
   } catch (e) {
     $("#app").replaceChildren(card("Chưa có bản tin", h("p", { class: "private-empty" },
       "Chưa tải được bản tin hôm nay. Thử mở lại khi có mạng, hoặc chạy workflow trên GitHub lần đầu.")));

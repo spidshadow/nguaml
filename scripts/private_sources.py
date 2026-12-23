@@ -364,3 +364,27 @@ def collect(cfg, now):
     for m in result["meetings"]:
         m.pop("sort", None)
     return result
+
+
+# ---------- File lịch riêng đã mã hoá (để app tự tải, không phụ thuộc thông báo) ----------
+def write_encrypted(private, date_iso, path):
+    """Mã hoá AES-256-GCM, khoá lấy từ secret PRIVATE_PASSPHRASE qua PBKDF2-SHA256 600k vòng.
+    Trình duyệt giải mã bằng WebCrypto với mật khẩu nhập 1 lần trên mỗi máy. Không có secret thì không ghi."""
+    import base64
+    import json
+    from pathlib import Path
+
+    pw = os.environ.get("PRIVATE_PASSPHRASE", "")
+    if not pw:
+        return False
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+    salt, iv, it = os.urandom(16), os.urandom(12), 600000
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=it).derive(pw.encode("utf-8"))
+    body = {"date": date_iso, **{k: private.get(k, []) for k in ("meetings", "emails", "tasks")}}
+    ct = AESGCM(key).encrypt(iv, json.dumps(body, ensure_ascii=False).encode("utf-8"), None)
+    b64 = lambda b: base64.b64encode(b).decode()
+    Path(path).write_text(json.dumps({"v": 1, "iter": it, "salt": b64(salt), "iv": b64(iv), "ct": b64(ct)}), encoding="utf-8")
+    return True

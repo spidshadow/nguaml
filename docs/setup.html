@@ -10,6 +10,14 @@
   <header><div class="brand">⚙️ Cài đặt</div><div class="date"><a class="link" href="./">Quay lại bản tin</a></div></header>
   <main class="stack">
     <section class="card stack">
+      <h2>Lịch riêng (Công việc sắp tới)</h2>
+      <p class="muted">Nhập đúng mật khẩu đã lưu ở GitHub Secret <code>PRIVATE_PASSPHRASE</code>. Mật khẩu chỉ lưu trên máy này, dùng để mở file lịch đã mã hoá.</p>
+      <input id="ppass" type="password" placeholder="Mật khẩu lịch riêng" autocomplete="off">
+      <button id="savepass" class="btn">Lưu và thử mở lịch</button>
+      <p id="passmsg" class="muted"></p>
+    </section>
+
+    <section class="card stack">
       <h2>Bước 1 · Tạo khoá VAPID (làm 1 lần, trên máy tính)</h2>
       <p class="muted">Khoá được tạo ngay trong trình duyệt của bạn, không gửi đi đâu.</p>
       <button id="gen" class="btn secondary">Tạo khoá mới</button>
@@ -37,6 +45,7 @@
   <script>
     const $ = (s) => document.querySelector(s);
     const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const fromB64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
     const fromB64url = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 
     $("#gen").onclick = async () => {
@@ -48,6 +57,25 @@
     };
     $("#show").onclick = () => { $("#sub").value = localStorage.getItem("push_sub") || "Chưa có. Hãy bật thông báo ở trang chính trên điện thoại trước."; };
     $("#copy").onclick = async () => { await navigator.clipboard.writeText($("#sub").value); $("#copy").textContent = "Đã chép"; };
+    $("#savepass").onclick = async () => {
+      const pass = $("#ppass").value;
+      if (!pass) return;
+      $("#passmsg").textContent = "Đang thử mở...";
+      try {
+        const r = await fetch("brief/private.enc.json?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) throw new Error("nofile");
+        const enc = await r.json();
+        const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+        const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: fromB64(enc.salt), iterations: enc.iter },
+          base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        const data = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(enc.iv) }, key, fromB64(enc.ct))));
+        localStorage.setItem("priv_pass", pass);
+        $("#ppass").value = "";
+        $("#passmsg").textContent = "Đã lưu. Mở được lịch ngày " + data.date + " (" + (data.meetings || []).length + " sự kiện).";
+      } catch (e) {
+        $("#passmsg").textContent = e.message === "nofile" ? "Chưa có file lịch mã hoá. Đợi bản tin chạy sau khi đặt secret." : "Sai mật khẩu, chưa lưu.";
+      }
+    };
     $("#savepub").onclick = () => { localStorage.setItem("vapid_pub", $("#pubfallback").value.trim()); $("#savepub").textContent = "Đã lưu"; };
   </script>
 </body>

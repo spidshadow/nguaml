@@ -76,6 +76,7 @@ jobs:
           PERSONAL_EVENTS: ${{ secrets.PERSONAL_EVENTS }}
           GCAL_ICS_PERSONAL: ${{ secrets.GCAL_ICS_PERSONAL }}
           GCAL_ICS_WORK: ${{ secrets.GCAL_ICS_WORK }}
+          PRIVATE_PASSPHRASE: ${{ secrets.PRIVATE_PASSPHRASE }}
           PERSONAL_EVENTS_URL: ${{ secrets.PERSONAL_EVENTS_URL }}
           ON_THIS_DAY_CSV_URL: ${{ secrets.ON_THIS_DAY_CSV_URL }}
         run: python scripts/build_brief.py

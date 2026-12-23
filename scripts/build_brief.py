@@ -496,6 +496,11 @@ def main():
         private = private_sources.collect(cfg.get("private", {}), now)
     (ROOT / ".private").mkdir(exist_ok=True)
     (ROOT / ".private/private.json").write_text(json.dumps(private, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        if private_sources.write_encrypted(private, now.date().isoformat(), ROOT / "docs/brief/private.enc.json"):
+            log("đã ghi lịch riêng mã hoá (docs/brief/private.enc.json)")
+    except Exception as e:  # noqa: BLE001
+        log(f"mã hoá lịch riêng lỗi: {type(e).__name__}")
     ok = sum(1 for c in categories if not c["failed"])
     log(
         f"OK: {ok}/{len(categories)} lĩnh vực, {sum(len(c['items']) for c in categories)} tin, {len(schedule)} trận LCP, {len(matches)} trận bóng đá, "
