@@ -789,7 +789,14 @@
   const RKEY = "phim-runtime-v1";
   const RC = (() => { try { return JSON.parse(localStorage.getItem(RKEY) || "{}"); } catch (_) { return {}; } })();
   const saveRC = () => { try { localStorage.setItem(RKEY, JSON.stringify(RC)); } catch (_) {} };
-  const rLook = new Set();
+  const rLook = new Set(), rQueue = []; let rBusy = 0, rPaint = 0;
+  function rRun() {
+    while (rBusy < 3 && rQueue.length) {
+      const [k, it] = rQueue.shift(); rBusy++;
+      findRuntime(it).then((r) => { RC[k] = r || {}; saveRC(); if (r && (r.runtime || r.episodes)) { clearTimeout(rPaint); rPaint = setTimeout(paintWish, 400); } })
+        .catch(() => {}).finally(() => { rBusy--; rRun(); });
+    }
+  }
   async function wdRuntime(q) {
     const cl = ((((await wd({ ids: q, props: "claims" })).entities || {})[q]) || {}).claims || {};
     const out = {};
@@ -827,10 +834,7 @@
   };
   function gFill(it) {
     const k = pkey(it.title, it.year);
-    if (!it.runtime && !RC[k] && !rLook.has(k) && rLook.size < 15) {
-      rLook.add(k);
-      findRuntime(it).then((r) => { RC[k] = r || {}; saveRC(); if (r && r.runtime) paintWish(); }).catch(() => {});
-    }
+    if (!it.runtime && !RC[k] && !rLook.has(k)) { rLook.add(k); rQueue.push([k, it]); rRun(); }
     if (!it.poster && PC[k]) Object.assign(it, PC[k]);
     if (!it.desc && DC[k]) Object.assign(it, DC[k]);
     if (gLook.has(k) || gLook.size > 12) return;
