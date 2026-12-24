@@ -97,6 +97,60 @@ def find(item):
     return search_image("en", q + " film") or search_image("vi", q + " phim")
 
 
+def runtime_of(lang, title):
+    """Thời lượng (phút) và số tập (phim bộ) từ Wikidata của bài Wikipedia."""
+    d = api(lang, action="query", titles=title, prop="pageprops", ppprop="wikibase_item")
+    pages = d.get("query", {}).get("pages", [])
+    q = pages and pages[0].get("pageprops", {}).get("wikibase_item")
+    if not q:
+        return {}
+    url = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode(dict(action="wbgetentities", ids=q, props="claims", format="json"))
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=20) as r:
+            time.sleep(1)
+            cl = json.load(r)["entities"][q]["claims"]
+    except Exception as e:  # noqa: BLE001
+        print("  lỗi wikidata", e)
+        return {}
+    out = {}
+    for c in cl.get("P2047", []):
+        v = c.get("mainsnak", {}).get("datavalue", {}).get("value", {})
+        try:
+            amt = float(v.get("amount", "0"))
+        except (ValueError, AttributeError):
+            continue
+        unit = v.get("unit", "")
+        if unit.endswith("/Q25235"):  # giờ
+            amt *= 60
+        elif unit.endswith("/Q11574"):  # giây
+            amt /= 60
+        if 5 <= amt <= 600:
+            out["runtime"] = int(round(amt))
+            break
+    for c in cl.get("P1113", []):
+        try:
+            n = int(float(c["mainsnak"]["datavalue"]["value"]["amount"]))
+        except (KeyError, ValueError, TypeError):
+            continue
+        if n > 1:
+            out["episodes"] = n
+            break
+    return out
+
+
+def add_runtime(data):
+    """Gắn thời lượng (và số tập với phim bộ) cho phim gợi ý chưa có."""
+    for it in data.get("items", []):
+        if (it.get("runtime") and not FORCE) or not it.get("wiki"):
+            continue
+        w = it["wiki"].strip()
+        lang, title = (w[:2], w[3:]) if re.match(r"^(vi|zh|ja):", w) else ("en", w)
+        info = runtime_of(lang, title)
+        if info:
+            it.update(info)
+            print("thời lượng", it["title"], info)
+
+
 def main():
     docs = []
     for path in FILES:
@@ -129,6 +183,9 @@ def main():
         else:
             it.pop("poster", None)
             print("--  không thấy poster:", it["title"])
+    for path, data, _ in docs:
+        if path.endswith("goiy.json"):
+            add_runtime(data)
     for path, data, _ in docs:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)

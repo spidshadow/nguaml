@@ -785,8 +785,52 @@
   }
   // Phim muốn xem thiếu ảnh hoặc thông tin: tự tìm, lưu lại để khỏi tìm lần sau
   const gLook = new Set();
+  // Thời lượng: goiy.json có sẵn (GitHub điền từ Wikidata), phim còn thiếu thì tìm trên máy rồi nhớ lại.
+  const RKEY = "phim-runtime-v1";
+  const RC = (() => { try { return JSON.parse(localStorage.getItem(RKEY) || "{}"); } catch (_) { return {}; } })();
+  const saveRC = () => { try { localStorage.setItem(RKEY, JSON.stringify(RC)); } catch (_) {} };
+  const rLook = new Set();
+  async function wdRuntime(q) {
+    const cl = ((((await wd({ ids: q, props: "claims" })).entities || {})[q]) || {}).claims || {};
+    const out = {};
+    for (const c of cl.P2047 || []) {
+      const v = ((c.mainsnak || {}).datavalue || {}).value || {}; let m = parseFloat(v.amount); const u = v.unit || "";
+      if (u.endsWith("/Q25235")) m *= 60; else if (u.endsWith("/Q11574")) m /= 60;
+      if (m >= 5 && m <= 600) { out.runtime = Math.round(m); break; }
+    }
+    for (const c of cl.P1113 || []) { const n = parseInt(((((c.mainsnak || {}).datavalue || {}).value || {}).amount || ""), 10); if (n > 1) { out.episodes = n; break; } }
+    return out;
+  }
+  async function findRuntime(it) {
+    let q = "";
+    if (it.wiki) {
+      const w = it.wiki.trim(), m = /^(vi|zh|ja):/.test(w);
+      const pg = (((await wq(m ? w.slice(0, 2) : "en", { titles: m ? w.slice(3) : w, prop: "pageprops", ppprop: "wikibase_item", redirects: "1" })).query || {}).pages || [])[0];
+      q = ((pg || {}).pageprops || {}).wikibase_item || "";
+    }
+    if (!q) {
+      for (const lang of ["en", "vi"]) {
+        const word = lang === "vi" ? "phim" : "film";
+        const pages = ((await wq(lang, { generator: "search", gsrsearch: (it.title + " " + (it.year || "") + " " + word).trim(), gsrlimit: "3",
+          prop: "pageprops|description", ppprop: "wikibase_item" })).query || {}).pages || [];
+        const p = pages.sort((a, b) => a.index - b.index).find((x) => x.pageprops && x.pageprops.wikibase_item && norm(x.title.replace(/\s*\([^()]*\)$/, "")) === norm(it.title));
+        if (p) { q = p.pageprops.wikibase_item; break; }
+      }
+    }
+    return q ? wdRuntime(q) : {};
+  }
+  const fmtRun = (it) => {
+    const r = it.runtime || (RC[pkey(it.title, it.year)] || {}).runtime, e = it.episodes || (RC[pkey(it.title, it.year)] || {}).episodes;
+    if (!r && !e) return "";
+    const t = r ? (r >= 60 ? Math.floor(r / 60) + " giờ" + (r % 60 ? " " + (r % 60) + " phút" : "") : r + " phút") : "";
+    return e ? e + " tập" + (t ? " · " + t + "/tập" : "") : t;
+  };
   function gFill(it) {
     const k = pkey(it.title, it.year);
+    if (!it.runtime && !RC[k] && !rLook.has(k) && rLook.size < 15) {
+      rLook.add(k);
+      findRuntime(it).then((r) => { RC[k] = r || {}; saveRC(); if (r && r.runtime) paintWish(); }).catch(() => {});
+    }
     if (!it.poster && PC[k]) Object.assign(it, PC[k]);
     if (!it.desc && DC[k]) Object.assign(it, DC[k]);
     if (gLook.has(k) || gLook.size > 12) return;
@@ -804,6 +848,7 @@
       h("div", {},
         h("div", { class: "t" }, it.title),
         h("div", { class: "sub" }, [yr, dir].filter(Boolean).join(" · ")),
+        fmtRun(it) ? h("div", { class: "sub" }, "⏱ " + fmtRun(it)) : null,
         it.desc ? ds : null,
         it.why ? h("div", { class: "why" }, it.why) : it.note ? h("div", { class: "sub" }, it.note) : null,
         h("div", { class: "row" },
@@ -815,9 +860,12 @@
   }
   function todayPick(pool) {
     if (!pool.length) return null;
-    const d = new Date().toLocaleDateString("sv-SE") + "|" + (GS.skip && GS.skip.d === new Date().toLocaleDateString("sv-SE") ? GS.skip.n : 0);
-    let x = 7; for (const c of d) x = (x * 31 + c.charCodeAt(0)) >>> 0;
-    return pool[x % pool.length];
+    // Xáo trộn danh sách theo ngày (mỗi phim một số ngẫu nhiên), bấm đổi thì sang phim kế trong thứ tự đã xáo.
+    const d = new Date().toLocaleDateString("sv-SE"), n = GS.skip && GS.skip.d === d ? GS.skip.n : 0;
+    const hs = (str) => { let x = 2166136261; for (const c of str) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; }
+      x ^= x >>> 15; x = Math.imul(x, 2246822507) >>> 0; x ^= x >>> 13; return x >>> 0; };
+    const order = [...pool].sort((a, b) => hs(d + "|" + keyOf(a)) - hs(d + "|" + keyOf(b)));
+    return order[n % order.length];
   }
   function paintWish() {
     if (!$("#wish")) return;
