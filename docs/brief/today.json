@@ -1,13 +1,13 @@
 {
-  "date": "2026-12-25",
-  "date_label": "Thứ Sáu, 25/12/2026",
-  "generated_at": "2026-12-25T07:30:06+07:00",
+  "date": "2026-12-26",
+  "date_label": "Thứ Bảy, 26/12/2026",
+  "generated_at": "2026-12-26T07:30:08+07:00",
   "quote": {
-    "id": 89,
-    "text": "Mini và mèo Tún cùng ngủ trưa. Không biết ai nhường ai, chỉ biết cả hai đều ngáy.",
-    "action": "nằm ngủ cuộn tròn cạnh con mèo Tún trên một tấm đệm nhỏ, cả hai cùng thổi bong bóng nước mũi",
+    "id": 95,
+    "text": "mab tuyên bố ăn gì cũng được. Hai đứa mình ngồi chờ quyết định, đói muốn xỉu.",
+    "action": "nằm bẹp trên sàn cạnh nhau với cái bụng lép, trên đầu là bong bóng suy nghĩ chứa bát mì, đĩa cơm và nồi lẩu cùng dấu hỏi, không có người trong cảnh",
     "mini": true,
-    "image": "img/quote-89.png",
+    "image": "img/quote-95.png",
     "image_prompt": null,
     "image_desc": null
   },
@@ -17,55 +17,113 @@
     "failed": false
   },
   "on_this_day": {
-    "date_label": "25/12",
-    "items": []
+    "date_label": "26/12",
+    "items": [
+      {
+        "year": 2017,
+        "years_ago": 9,
+        "title": "100 Thieves công bố Levi gia nhập đội Academy, tuyển thủ Việt Nam sang Mỹ",
+        "detail": "",
+        "url": "https://www.esports.net/news/lol/100-thieves-announce-academy-roster-featuring-levi-and-linsanity"
+      },
+      {
+        "year": 2021,
+        "years_ago": 5,
+        "title": "CERBERUS Esports vô địch VCS Mùa Đông 2021 (3-2 GAM)",
+        "detail": "",
+        "url": ""
+      },
+      {
+        "year": 2025,
+        "years_ago": 1,
+        "title": "JackieWind chuyển từ DINO sang MG",
+        "detail": "",
+        "url": ""
+      }
+    ]
   },
   "categories": [
     {
       "id": "lol",
       "name": "LoL Esports",
-      "items": [],
+      "items": [
+        {
+          "title": "VCS 2027 và cuộc tái sinh đầy tham vọng của một biểu tượng",
+          "summary": "VCS 2027 đánh dấu màn tái sinh đầy tham vọng của giải đấu Liên Minh Huyền Thoại Việt Nam.",
+          "source": "Báo Tiền Phong",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPMTJKeW96T2pERVBJV3Axd05DNVlwdmM2ek9zblh4Q2h5UkR2RFNXUWZiYXZrMHBpb0hjY0ZHME8xQklESDA1Z2NxdjA1LUZwMi1YSWJucWw1MnRhQVNNRVVqVWNTcDdNTFBSNVhUWUp0NWpoQk0zMnpNUnBZdk82cTFYZS1KMGtsdDJuZE9yeU0zYXBBcGhkTjRUdw?oc=5",
+          "image": "https://cdn.tienphong.vn/images/vfxVTqNZg61oqW4AULbiy6UwOM0VrBw8nF6bVW5eUEoO2au306DWu59qhplVcaVJpczMaKC_-ciLv_AovbTdGg/gam-min.jpg.webp"
+        },
+        {
+          "title": "Ground Zero Gaming hoàn thiện đội hình cho LCP 2027",
+          "summary": "Ground Zero Gaming chốt sổ đội hình chính thức tham gia tranh tài tại giải đấu LCP 2027.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTzZVM2pwRk5HSDNYMkl5WFNzMENPbmFaWkpZY1l1R2VkNTJRZ0taOEcwZE9OdFIyTm9mSDZEdDJib21oZEtMZFdmbWY1RnlCOHFoZGlYb0FoZ3VuWFF2LTFKNVl4UzhkbWl6c1JhVmlrSlhSODFsS1FJeUJuLWhaTnE0T010VWJDdzFnUHRWTnZtMnVycEZF?oc=5",
+          "image": null
+        },
+        {
+          "title": "Bin gia hạn hợp đồng với Bilibili Gaming đến hết năm 2028",
+          "summary": "Tuyển thủ đường trên Bin chính thức ký hợp đồng mới với Bilibili Gaming đến hết 2028.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXQ3ZGpPamZZbDM5VVo2MThBVHpQYmxqRl9nblhOWHJvLWs4YzVQd0pKUDg4dVV2eHlndnNyN01IVC1BdlR4UlhvSS1QaEJJNHE0WlVYc1RieEtqNnEtdG53R2VyRkZNNFo5eWNBZXdkSkJBWHljOHBpb3ZMeno2NG96LVJDY29IZ25mZEJjUEs1aHFZUFgyRmFkMlJaNm1MU2t2cg?oc=5",
+          "image": null
+        },
+        {
+          "title": "Ultra Prime hoàn tất đội hình cho mùa giải LPL 2027",
+          "summary": "Ultra Prime công bố đội hình hoàn chỉnh chuẩn bị bước vào tranh tài tại mùa giải LPL 2027.",
+          "source": "Sheep Esports",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNenRsckdhQzJvV2o3LXVvV2wteUViWVU5TkZMRERKcXJKaE1PNHpFdFFyWDhKUXFyU21tbVFyMGZOcDVCWENZRVlXSUxTR1Y0dXRRcjFXNEVBaDVJcC02c2JyVEJQM3QtamY2NGF1cXYwazhBaDQ5X0RhYmJFOU1oOGpZRmJvNXlyU3JpTWtxMWhnYkh6UG1r?oc=5",
+          "image": null
+        },
+        {
+          "title": "BLG chiêu mộ Diable đến năm 2029",
+          "summary": "Nhà vô địch thế giới BLG ký hợp đồng với tuyển thủ trẻ Diable có thời hạn đến 2029.",
+          "source": "Esports.net",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNURmMm1jNWgwUGdfdXhxU3k0M3VoZUlEV0tKb2h3cHdXb20yQ04xR2VSR3VOYTQzejZUWEZEWThuYnF4Q3pFd2FIc3N4bzdQWGZHdE1iVlNaZlJ0cnZxbGFpdVBtZ2M3YlpaNllVNnp3NjAtOUhHV1hpRkVhVlI5RnA4LVdSTTk3bHE3NTRiNXpaeUpmSnVBcXpTUUs0UXQyTF9ObEJPOC10cnNxazVPbEVlX2xvcDdQZDJneg?oc=5",
+          "image": "https://www.esports.net/wp-content/uploads/2026/12/nqa54-keyboard-1309766.jpg"
+        }
+      ],
       "sources": [],
-      "failed": true
+      "failed": false
     },
     {
       "id": "the_thao",
       "name": "Thể thao",
       "items": [
         {
-          "title": "Arsenal tái khởi động thương vụ Vinicius",
-          "summary": "Arsenal muốn chiêu mộ Vinicius Junior trong tháng 1/2027 khi tiền đạo Brazil mất vị trí tại Real Madrid.",
+          "title": "Sân vận động Mỹ Đình chính thức đổi tên",
+          "summary": "Sân Mỹ Đình và Khu liên hợp thể thao quốc gia được đổi tên sau khi chuyển giao về Bộ Quốc phòng.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/arsenal-tai-khoi-dong-thuong-vu-vinicius-5159915.html",
-          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/24/a-nh-ma-n-hi-nh-lu-c-179812206-3250-3097-1798122451.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=TL9hjFRuMxwr0T90nHeqCw"
+          "url": "https://vnexpress.net/san-van-dong-my-dinh-doi-ten-5160272.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/25/dji-d-copy-1798191899-1419-1798191905.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=zbNhkOXVg19e2Fi2-Kyakg"
         },
         {
-          "title": "Barca đe dọa kỷ lục 95 năm",
-          "summary": "Dưới thời Hansi Flick, Barca đạt tỷ lệ thắng kỷ lục và hướng tới cột mốc ghi bàn lịch sử châu Âu.",
+          "title": "CAHN lỡ ngôi đầu lượt đi V-League",
+          "summary": "Công an Hà Nội thắng đậm Bắc Ninh 5-2 nhưng vẫn kém Nam Định hiệu số sau lượt đi V-League 2026-2027.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/barca-de-doa-ky-luc-ton-tai-95-nam-5159905.html",
-          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/25/yamal2-1798118789-4258-1798136225.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=MKPw3DlikLGvqXX6f4mo8g"
+          "url": "https://vnexpress.net/cahn-lo-co-hoi-vo-dich-luot-di-v-league-vi-hieu-so-5160341.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/25/1798205424593-a4b62dd213adb897-8153-3979-1798211602.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=jTYn7SukiLNxfe8gn38dlg"
         },
         {
-          "title": "Pochettino muốn cứu Man Utd",
-          "summary": "HLV Pochettino muốn Man Utd tuyển mộ cầu thủ bản lĩnh để lập tức giúp CLB đua trụ hạng.",
+          "title": "FIFA gỡ án phạt cho CLB Công an Hà Nội",
+          "summary": "Công an Hà Nội được FIFA dỡ lệnh cấm chuyển nhượng sau khi thanh toán xong khoản nợ ngoại binh Andrey Ramos.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/pochettino-muon-tim-nhung-chien-binh-cuu-man-utd-5159935.html",
-          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/24/pochettino-1798129140-1626-1798129638.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=zMMgtQ7x8pKs1nj20LNBqA"
+          "url": "https://vnexpress.net/fifa-go-an-phat-cho-cong-an-ha-noi-5160155.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/25/1792326286932c61b1d94fc0fd51c4-2754-5667-1798179196.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=VldMkffV3KmCXT2QHbDcRA"
         },
         {
-          "title": "Nghịch lý Brighton ở Ngoại hạng Anh",
-          "summary": "Dù công hay thủ giỏi nhất giải đấu, Brighton vẫn kém Arsenal 7 điểm và đứng thứ ba.",
-          "source": "vnexpress.net",
-          "url": "https://vnexpress.net/vi-sao-doi-cong-hay-thu-gioi-nhat-ngoai-hang-anh-khong-dan-dau-5159821.html",
-          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/24/brighton-arsenal-1798101685-3975-1798102450.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=NLHmSvqAThMuHbjkA6LTYg"
+          "title": "Đình Bắc tỏa sáng rực rỡ với 48 phút ấn tượng",
+          "summary": "Tiền đạo Đình Bắc để lại dấu ấn đậm nét với màn trình diễn chói sáng trong 48 phút thi đấu.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1wWjVFMVlXbW9yZmpIWWhLMlZtSTJYR2lNVjFHSVBJRUpBQ2F4b0VjQ3JMZ1FoVTZMS2RtS0F4YU1vUFNjVjFPWEhTTFBoQXpYSkFCcTF5ellwTmVIcHd5U2IzaHE4dFBWT05YSURB?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/bokzng/2026_12_25/CAHN_7_znews.jpg"
         },
         {
-          "title": "Bạn gái Lamine Yamal trải lòng",
-          "summary": "Ines Garcia tiết lộ chuyện Yamal chủ động làm quen qua Instagram và cuộc sống khi hẹn hò sao Barca.",
+          "title": "Hiện tượng Carles Martinez tại Bundesliga",
+          "summary": "Carles Martinez đưa Leverkusen thăng hoa, được ví von như Xabi Alonso và Pep Guardiola dù chưa từng đá chuyên nghiệp.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/ban-gai-yamal-toi-chua-tung-nghi-se-hen-ho-cau-thu-bong-da-5159881.html",
-          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/24/yamal2-jpeg-1798110118-7212-1798110148.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=pkMRxIoGCIpmDzO5DFMWwA"
+          "url": "https://vnexpress.net/nguoi-chua-tung-da-bong-chuyen-nghiep-dang-khuynh-dao-bundesliga-5160368.html",
+          "image": "https://vcdn1-thethao.vnecdn.net/2026/12/25/c54be0d794d64835616a94873da524-9716-4565-1798214993.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=AEpO6L7S5TbpZ00A5SYRaQ"
         }
       ],
       "sources": [],
@@ -76,39 +134,39 @@
       "name": "Manga / Anime",
       "items": [
         {
-          "title": "Frieren, Jujutsu Kaisen và Spy x Family hội ngộ năm 2027",
-          "summary": "Các bộ anime đình đám Frieren, Jujutsu Kaisen và Spy x Family hẹn gặp lại khán giả vào tháng 10 năm 2027.",
+          "title": "Gia sư Hitman Reborn! chính thức làm anime mới",
+          "summary": "Tác phẩm kinh điển Gia sư Hitman Reborn! xác nhận sẽ ra mắt dự án anime hoàn toàn mới.",
           "source": "Tuổi Trẻ Cười",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYWY1LWM3WG50MjZKZTRoTThEUzluMGhDUTlxQmJBNVRrV3BlNFp5WUZCUjl6QU5ZUWotZnhSR1NwUzFKcnRDNzl4ZWVKOTB6RVZUa2JibzRhbzE2d3FvOVBMSXdCclRVbUhDM0UwRW95ZDRmQXBIZDh1YmNGd1Y4a3hTYTJUbVdSdTcyU240STBnSm54RXF0SUNqTUFxS2dMN1VpYmJiTGJvaDNGM3RaM213?oc=5",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTy02aHpUdFNPNXFkbEZCdTFoWDdOS2lZby02eEFJUHQtWGRnM1pPV2JfcFY5aVdmdWtOY3V3TDRzcjNNS2N0dUw0LUp6RjhVMWNNUkY4NUdUa2M2MHZtYmc5enQ5X1drYXRJV2FTZFlWQ1g5OFgwRk9Pa1pXY29NSEwtdGstTmo5MDExMUVTQTQ3R0Na?oc=5",
+          "image": "https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/12/23/re-anime-1798008460958469837399-537-0-1658-2141-crop-179800964510099037056.jpg"
+        },
+        {
+          "title": "MAPPA tổng kết 13 dự án nổi bật năm 2026",
+          "summary": "Studio MAPPA điểm lại 13 dự án trong năm 2026, chuẩn bị bùng nổ vào năm 2027.",
+          "source": "Tuổi Trẻ Cười",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPREUzUjkzYmFrc0lVN290NXAtYTM4Slh4OWtOX2g3VnVQazRoVUlKVzBTZUFmUmNEQTdzaXVGcllsaXl5S0hDbTJPdURRV0NITnBqY2g1d3ZENzA4akQyR0p5dWZjXzZOcmEyNnY3emoxb3hmaWE3OGM5eHpid1hQZ0hCWjI2RTNZQjVjWklyakhpd29zTHk5QnF0SVdqR21yYlZtSmd5RVFiWl84Qmc?oc=5",
+          "image": "https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/12/25/mappa-works-100276-17981724984691818943495-0-0-1005-1920-crop-17981736734691730567967.jpg"
+        },
+        {
+          "title": "Top anime hot nhất 2026 gọi tên Frieren mùa 2",
+          "summary": "Frieren mùa 2 và Journal with Witch dẫn đầu top 10 anime hot nhất năm 2026.",
+          "source": "m.gamek.vn",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQTmY3M2hmTmJxV1ZnbVZFUjBNMUVWUHFrREdXSXRTZjZBMWNkVmdaSlhaUW9hekgyMmExNjIxV3hJVDY4R25pdWpKNkVlWDRidTNlVGZvUnlLUEpPczItQThrckNkMXpBaFJnVS1rYlZoNmI1LXhZSEk4OTlQN2VJUlJHek1YQWtTZnVaUU1Ham9DN2o1dHhlMUhkM1VVejJMQTNKT0tGYWluLTlLa2Fya1JGUjhTUnlqVUNPOGRRWmhrY2lsck82eURVc3VkRURtbmc?oc=5",
           "image": null
         },
         {
-          "title": "Top 10 anime đáng mong chờ năm 2027: Kagurabachi dẫn đầu",
-          "summary": "Kagurabachi và The One Piece dẫn đầu danh sách anime được mong đợi nhất năm 2027.",
-          "source": "m.gamek.vn",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNbnAtZlFNSmwxVzkydlhsdWljZHFNLVZsN3p0ZTN0SXpzQjZQd0h5VWdsS3c2WHFWZG1JcjU2S19BdW1OMWVGRzJkeldZQk5WQmtIWDRhWFJleHdHUnZLdGJEbUh5WVdHU1Y2RnFhNVIwb2NSdDRSX3M5Q0Z6VEFpYVpTZ21SRnI2cGRYeWVldUZMSFNSZXhaZ2xTZ2JyVE9wY19wYmRLMnJ1eEh0eEQ1emNSbE5LX2RTc0hYMHdJTG9vZ0RWOWc?oc=5",
-          "image": "https://gamek.mediacdn.vn/133514250583805952/2026/12/22/avatar1797927138742-17979271391951492348005.png"
+          "title": "Đạo diễn phản đối trào lưu dùng AI chế anime",
+          "summary": "Đạo diễn Chitose trong chai Ramune lên án gay gắt việc dùng AI chuyển thể manga thành anime.",
+          "source": "Lag.vn",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNelVwSkdoN1lCM2s0SnVvUWhlMktkOWpiQS1ESTk2bzhXZGdjUEpVZzk4NlRETHFoWXVDODUxVkJmQktxTVhYVDBodFlLWUlJdXk0c3c5QXdtcGtjNGZFazFsemNTOFN3eHQ2NlIwY1RMNV9BSzU2UzFrZHNjZmNnWGtKQklUZDRNM0JNdGlRYzRzTDlFTXd5SHZvU2xmdjg2aVlEZS0ybmJWcG83NjBoMFc3UXF2ZXB4R0t0NUtIbFcwclFITnhZ0gHGAUFVX3lxTE5OT0xJMDlPcDJyNzk2aHNVc0hMQ1Q1U2VDOWNfcUN4QUVfTi0tWDNyZm5IdjVIMzN3TVpGejdaTnNZalotSEltXzBRU21vNFhZeTZPejFQb0dEdDhwakl4bTdxbTlRdHRiSjd4MlFmenczaEFPWkRoVmlETExMZUp5dXpHMGVMdnZOM21sd1ZaTEwwMGY4bXFlTElydGN2dXV2Q09YVWo4djhoTVVjREc3RDBxb3dFMktRbzU2MDkyaWJoWVhGUQ?oc=5",
+          "image": null
         },
         {
-          "title": "Katekyo Hitman REBORN! công bố anime mới sau 16 năm",
-          "summary": "Katekyo Hitman REBORN! bất ngờ trở lại với dự án anime mới tại sự kiện Jump Festa 2027 sau hơn 16 năm vắng bóng.",
-          "source": "Lag.vn",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOcVYwRUxxcDdnYlBXVUNpOVNsZTBlVkFyTU5QUU1rbzZTZ3oxTFVtZm52cVlsREhrSWQ1cGpneFpBQWoxTVc3RDRWWVZkcHRRRjBYVGJZMDd4aS16RzF4Zm5mMm5INEZJU25sRkdYcm9raFdZcUdjQ0dTY1otenh3VFJZdUZWSHVyMzhfeTY5SmhWOVFjOFp3U3RmQU9La1Q4V2dadnVkNlNkaGJrb0xZbkdjS29tdGszQ1RSendwVTVXbnh4T09DeHItSdIBygFBVV95cUxOUDJHR1dwOGNSNE1mVXJoVDZ3cXFDNEJpRG5vLTZCTDhJaEozWVVSUnotSG1sMDVEdmNfUERhNk94NmNhMnBiLWN5ZE9KQ3FsMjFnN0NSMk1vSXpZNXVEcTF4OFh4V3NfTEhaSnI1N09xQzJRa2hRQW1yS0tQaGtTTUNQMDBSVVBCZEZtZlJEZkd4SjRmMUFCUFBlMmFTVlhhX1Bkal9JOFhReGlnSUpwbXc0dW40M1pGMUVyelh0Tk8yUEdwMWIxaEFB?oc=5",
-          "image": "https://static.lag.vn/upload/news/26/12/22/1797736483-95503cc50276dee2ae99ed46087643d8_OWXI.jpg?w=800&encoder=wic&subsampling=444"
-        },
-        {
-          "title": "Dan Da Dan công bố mùa 3 và phim điện ảnh tại Jump Festa 2027",
-          "summary": "Dan Da Dan thông báo phát sóng mùa 3 vào tháng 7 năm 2027 và ra mắt phim điện ảnh năm 2028.",
-          "source": "Lag.vn",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOMGx3N0NrZi1Kbmh4TmZncjJtYnNmbWk2dlhvTW9WSE9Oc2Nhckd5ZTg5UHBUemNNZEZYc0JNQU51TUpwZWplb1J5TWg1bkplN2s3VVhBdkZrTlBBamRxakEyeTkxbXJMOG9BZnF5V2M2Y2E1eDhfaWN4QzZVdVlxcnI1YXlLS1huVUJYeFlKaUplLWwtcGxVNFRnRXN5Nzk0dW1GeFgzS1U0YkYxSmtRRWRjd2PSAbMBQVVfeXFMT25PbHJwZmtLTmZMb3lwZE4zdnJfdXpXSEw2OU5zOGJaalpqWWNiNGlEZmg1MUUzeDRNLUEzbHJZb0xqbjY5dVVfV0xPRXNrX19IaGJnSnBEd2ZJbC1YbTVIbngwNTdHVlRud2dEZUlaZ0xON20tR3UyLVpiX3cxX3VWZ0xSZm45TXRmVWdVS2tPdnlSQVNub01sX1d3aFhOZDROSjh2dDBBbzE0MlVEZlBYRWs?oc=5",
-          "image": "https://static.lag.vn/upload/news/26/12/22/images__80__CLNC.jpg?w=800&encoder=wic&subsampling=444"
-        },
-        {
-          "title": "BLEACH ra mắt manga ngoại truyện vào mùa xuân 2027",
-          "summary": "Thương hiệu BLEACH trở lại vào mùa xuân 2027 với tập manga ngoại truyện mang tên DON’T BLEACH MY FIST.",
-          "source": "Lag.vn",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQMnRPV05CYjlVNVNWWEtVYXh3S0NndU1RUmV6a1Z5TXNHTlpiZU81WEpsaXNITHQ4SHdlV0Y4ZURudHpqT2JfVmIxbFBDd1pfVmZyakROWnhWeVhXc2R2MC1qMm1KV3IzcWU2c2FvQ1RqRUlackt6VkJHeEtXYmp6TXZySHczNjRwMllLd3BhSjJiYmxjT3hSZTZCQU13YWx2aURkQTJGb0JqVkNmWmfSAawBQVVfeXFMUFJIMk9OdENMUzNURDNON3kxbWM0dHVnX2c1Q2VENDRCRVVuZU82THFJRVRDWHdmeDVKd0FOR3dnT0xsRHpEWnduWG1ua0ZkU252QVRNbEI3WkpXLU1tZkpnZFVXcEdFTXp1MmdDV3ZHMVhhcklPU09pS1FtRVcxdVI1TzRVNHRWSXE0dlBmeWhvajB6Z25kclk3U19GVEtLWWJrR2haMHpwZWRoOQ?oc=5",
-          "image": "https://static.lag.vn/upload/news/26/12/23/images__12__WXJM.jpg?w=800&encoder=wic&subsampling=444"
+          "title": "AnimeJapan 2027 mở bình chọn manga chờ chuyển thể",
+          "summary": "Sự kiện AnimeJapan 2027 mở cổng bình chọn 48 tựa manga chờ được chuyển thể thành anime.",
+          "source": "Tuổi Trẻ Cười",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZnFfaUZNRTFaMWV5U3VhNWNZU2gtbzVXbkNFS2JFbDdjZkNVYWptVUoyQmM4azdiaHp5X3Yteldkc056b0FjVjF0TENjc2R5cmJXd0pyeVZPV3JfenJqRHo3SDJUV3Q4QllCTTBzMDNsOURYdHZZQ0dKTnVxVnozbWM1U2huTmVENjRYaGgyZ25vX04xOEZlYmZKSmpBWnpHR08wQ04zUi1DUm9LUlJOZWwxdjRmZjl3NGdIcnp6RVdkSHNOY3ZiUHBB?oc=5",
+          "image": "https://cdn2.tuoitre.vn/zoom/1200_630/471584752817336320/2026/12/24/fix-thumb-animajapan-2027-17980813970341784769023-20-0-724-1344-crop-1798081422158449493420.jpg"
         }
       ],
       "sources": [],
@@ -119,39 +177,39 @@
       "name": "Giải trí (phim ảnh)",
       "items": [
         {
-          "title": "Bom tấn Jumanji chính thức ra mắt rạp chiếu",
-          "summary": "Phim bom tấn Jumanji chính thức công chiếu tại các rạp vào ngày 25/12.",
-          "source": "Tạp chí Bóng đá",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYXFTdEIyNDUwc1VYRWNLSncwLUdCOGljeHpSZHhHNHhHS0sweHByQmExbTRUQnFya1Fua2JJOWhMMHM4U250MGhkc0JleXdKYTF3dlJ5NnA5SGpEWDBMRHRfT2ctcjNPWGNJZUdvRWlBSXh0cUh5ckZHSVF1eUd1RWg4bG9iZVlPZktfRnBNUVdZSnZVbDhoVFgxYk1CSThJM0ZBemNWTVg2ZFY4R2lMQy1lQkNiSDRpUHJieEtHelBNMHVKMnNjcFJjTko5UVNSNE9ORVBnbVY?oc=5",
-          "image": "https://cdn.bongdaplus.vn/assets/Media/2026/12/24/92/LICH TRUYEN HINH.jpg"
+          "title": "Phim 'Trại buôn người' vượt mốc 300 tỷ đồng",
+          "summary": "Phim điện ảnh 'Trại buôn người' đạt doanh thu khủng hơn 300 tỷ đồng và lên kế hoạch làm phần tiếp theo.",
+          "source": "Baolangson.vn",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQS2R2MkdPRzF2SHdWSk9vNXRvcUdEQnN2WUszZWtrRDltdVp2YXczeDJyZk9wWlVLLUJoVFJtQjkzY1QxNDVjTUhlbU9oUzJiaWxWQ2YtajUxLUpRMTY5REJnelpyN1gwZjNCUU5RSjFra29EcmFKbnBScUtEZXhPLXBGZndDZjN1eENaVjhnNWxxcGdiS2lwd0w2aDNwNXg2SkFJOUZ1YUVDUm8?oc=5",
+          "image": "https://mediabls.mediatech.vn/upload/image/202610/thumbnail/699877_07027b4e6ede5e9624650a8fec0ba49e.jpeg"
         },
         {
-          "title": "Disney phản ứng về phân cảnh gây tranh cãi của Avengers 5",
-          "summary": "Disney lập tức có động thái xử lý phân cảnh gây tranh cãi trong bom tấn Avengers 5.",
-          "source": "Tạp chí Saostar",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdEJKZGc1ejFOYzUtWVBNNVV6ZEdEUFAzSGxlcXpUa1p5X213RWpvTGtJS2szbDluVUxJN1dLUG5tdTNKRGVMTmFKQ3M4dUlwM2FxUWFpOXY0TUlaVFRheTI0bkhxZmczcUVvS0xqRWlPdVZFdTBBeFFIdDVRUGVXOGNDUzJDa211NWhhME5ZU2t2bFZEQWhiVk5qVWktdEw5cXVKYXlwUXNwNzhVb0hHbGVsM3JZR2E3S1lpemU4eWttcDFscGRjZktUTlMtUQ?oc=5",
-          "image": "https://ss-images.saostar.vn/w1200/cms2026/uploads/XFT_2760_comp_ILM_v0008_1027_H_2026_jpg_3925fe1724.jpeg"
+          "title": "Hậu trường khắc nghiệt của êkíp 'Dune 3'",
+          "summary": "Đội ngũ sản xuất phim 'Dune: Part Three' bất chấp nắng nóng khắc nghiệt tại sa mạc để dựng cảnh quay.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/ekip-dune-3-dung-sau-cat-91-m-giua-sa-mac-5159805.html",
+          "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/25/04a5b95b2a10c34e9a01-179816683-6207-8865-1798166844.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=aX1akIrAFppKwkX8ITsYfQ"
         },
         {
-          "title": "Cuộc đối đầu đáng mong đợi giữa Victor Vũ và Trấn Thành",
-          "summary": "Khán giả đang chờ đợi màn so tài phòng vé hấp dẫn giữa hai đạo diễn Victor Vũ và Trấn Thành.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaW1UV09rLXBrVmZYd0pscU1nOFZtQ0NfSGlUeklNWm9KNlJSY2daMVBOdVpGSHJwbDA4N05Sc3A2bS1UeWlISXRqbjdxTjlaV0ppZEtpdWI1bjI0Yi1JRUkzUWF5cGtCSGlwVWg3Ukd0ejVpb1pTMG51c0lwOEY5R3h3?oc=5",
-          "image": "https://photo.znews.vn/w1250/Uploaded/rohunaa/2026_07_21/719109037_1336826808546080_6392510067906222327_n_1.jpg"
+          "title": "Trấn Thành cảm ơn Hari Won trong lễ kỷ niệm 10 năm",
+          "summary": "Diễn viên Trấn Thành bật khóc gửi lời cảm ơn vợ trong tiệc kỷ niệm một thập kỷ gắn bó.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/tran-thanh-cam-on-hari-won-da-den-va-thay-doi-toi-5160323.html",
+          "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/25/937444611102472552673390704401-4607-5703-1798207177.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=abGzwKPj0Mn7R_FuDcN9Gg"
         },
         {
-          "title": "Phim Việt 2026 ồ ạt ra rạp và thua lỗ nặng",
-          "summary": "Thị trường điện ảnh Việt Nam năm 2026 ghi nhận tình trạng ra rạp ồ ạt nhưng thua lỗ nặng nề.",
-          "source": "Vietnam.vn",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBIbjJiZk5zbEFVRHMzLWhnWm1OemFkekVzS2VDd1hTVGFObmxrYjNVTzdGTXlGYV9kM1JlTGJjXzZudmNVT0dLdWJGRTZ6MS14dE51a3htMFB1eWhNZk11SE1iakZ6NVU3TXdkNjcwTzhZU1k?oc=5",
-          "image": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/24/1798108982654_178480645236621983116726627583296362356938365968243089868472f20a6bac5c0b3d4f178374b-1784806473000327394425-45-0-1385-2560-crop-17981027461951987235935.jpeg"
+          "title": "Giả Tịnh Văn tái xuất màn ảnh với vai phú bà",
+          "summary": "Nữ diễn viên Giả Tịnh Văn đóng vai mẹ đơn thân giàu có, yêu phi công trẻ trong phim mới.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/gia-tinh-van-dong-phu-ba-yeu-chang-trai-doi-muoi-5159986.html",
+          "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/25/van-1798164374-6166-1798164583.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=Bw1PrxtsaLspV1jqa0SzHw"
         },
         {
-          "title": "Cục Điện ảnh yêu cầu gỡ bỏ phim có đường lưỡi bò",
-          "summary": "Cục Điện ảnh đưa ra yêu cầu gỡ bỏ các bộ phim có chứa hình ảnh đường lưỡi bò vi phạm.",
-          "source": "Znews",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTkdSa3pVaE9lSGRWUFNFZC12WDBFVHhuRERNdzFpUnFXLWJiSlU3S0wtSGs0NVlCVkloVUdobHVqOU0xTkNnNG9jQWRibXdjUG8xT2ZmbWM0M2ZVTVdZNVdXWmQ2aVl2aWFORi0xSUZyZ1FhTlB5LUl3SnhhYXM1czFQRTFfZw?oc=5",
-          "image": null
+          "title": "Cuộc sống của tài tử Bruce Willis bên gia đình",
+          "summary": "Tài tử Bruce Willis đối mặt bệnh sa sút trí tuệ, được vợ con tận tình chăm sóc và kết nối.",
+          "source": "vnexpress.net",
+          "url": "https://vnexpress.net/bruce-willis-song-chung-benh-sa-sut-tri-tue-5160008.html",
+          "image": "https://vcdn1-giaitri.vnecdn.net/2026/12/25/bruce-va-con-gai-lon-rumer-179-6584-6838-1798191185.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=y5oarXlgl2-fuMmi7VEHgw"
         }
       ],
       "sources": [],
@@ -162,39 +220,39 @@
       "name": "Thời sự",
       "items": [
         {
-          "title": "Chỉ đạo quan trọng của Tổng Bí thư, Chủ tịch nước về trách nhiệm cán bộ",
-          "summary": "Tổng Bí thư, Chủ tịch nước Tô Lâm yêu cầu không đánh đồng rủi ro khi đổi mới với cố ý làm trái.",
+          "title": "Đề xuất sáp nhập Cảnh sát biển vào Bộ đội Biên phòng",
+          "summary": "Trình Bộ Chính trị đề án sáp nhập Cảnh sát biển Việt Nam vào Bộ đội Biên phòng và tái cấu trúc quân đội.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/tong-bi-thu-chu-tich-nuoc-khong-danh-dong-rui-ro-khi-doi-moi-voi-co-y-lam-trai-de-vu-loi-5159807.html",
-          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/wm30-wm30-hinh-anh-1798106411-2318-1798106713.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=Q_JALaXSrjsU1-QbMyzuQw"
+          "url": "https://vnexpress.net/trinh-bo-chinh-tri-phuong-an-sap-nhap-canh-sat-bien-vao-bo-doi-bien-phong-5160267.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/233a1125-1798191430-8344-1798191458.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=n7dOWkYuRCRAIiWm4vPAmA"
         },
         {
-          "title": "Nghi vấn chập điện trong vụ cháy làm 5 người tử vong ở Cần Thơ",
-          "summary": "Chủ tịch UBND TP Cần Thơ cho biết nguyên nhân ban đầu vụ cháy 5 người chết nghi do chập điện.",
-          "source": "vnexpress.net",
-          "url": "https://vnexpress.net/vu-chay-khien-5-nguoi-chet-o-can-tho-nghi-do-chap-dien-5159895.html",
-          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/nguyen-nhan-vu-vhay-trung-nhut-2967-8942-1798115196.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=c1Xced7QyG1HgT3BL_0AgA"
+          "title": "Mỹ muốn siết xuất khẩu chip AI, Trung Quốc đáp trả",
+          "summary": "Mỹ chuẩn bị siết chặt quy định xuất khẩu chip AI, khiến Trung Quốc tuyên bố sẽ có biện pháp đáp trả.",
+          "source": "Znews",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQd1pIWFpNamdCMC1yN0FWQlZ3aUx1VmVyVlp5OFhXX19lMUJFS09LRjl4MlNRaVVTOXRSTXo2U2ZwR0Q0aG1LQ3Z4T3dEN0tuWW9nclN3cHhzUkR1V21VeUFFckI2cWFETWRfUUExd2pMcHRuaG93RzNRb2Vubjl6bFBZN19FWk1UelBRVURzLUllN2hn?oc=5",
+          "image": "https://photo.znews.vn/w1250/Uploaded/bpcgbqmv/2026_12_12/anh_1_thumb_xuat_khau_chip_My_Trung.jpg"
         },
         {
-          "title": "Sân bay Long Thành diễn tập phục vụ chuyến bay quốc tế",
-          "summary": "Sân bay Long Thành huy động máy bay và hành khách giả định để kiểm tra vận hành trước khi khai thác.",
+          "title": "Hà Nội miễn phí vé xe buýt, tàu điện 23 ngày năm 2027",
+          "summary": "Người dân Hà Nội sẽ được miễn phí vé xe buýt và đường sắt đô thị có trợ giá trong 23 ngày năm 2027.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/san-bay-long-thanh-dien-tap-phuc-vu-chuyen-bay-quoc-te-5159947.html",
-          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/z7341948411924cc707c40e2cc8de1-2341-3312-1798150732.webp?w=1200&h=0&q=100&dpr=1&fit=crop&s=qOMY-RMCJh3bAy74Q917dg"
+          "url": "https://vnexpress.net/ha-noi-mien-phi-xe-buyt-tau-dien-23-ngay-nam-2027-5160345.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/buyt-1798209985-5481-1798210143.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=nP10LNYJc5FcV-uaJUeljA"
         },
         {
-          "title": "Khu vực công có thể trả lương theo vị trí việc làm từ năm 2030",
-          "summary": "Phó thủ tướng Phạm Thị Thanh Trà cho biết khu vực công có thể cải cách tiền lương từ năm 2030.",
+          "title": "Thông xe 17 km Vành đai 3 trên cao từ ngày 28/12",
+          "summary": "Từ 9h ngày 28/12, ô tô được chạy tốc độ 60-80 km/h trên 17 km Vành đai 3 trên cao.",
           "source": "vnexpress.net",
-          "url": "https://vnexpress.net/co-the-tra-luong-theo-vi-tri-viec-lam-tu-nam-2030-5159892.html",
-          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/wm31-wm31-wm31-base64-1798116862-6318-1798116877.png?w=1200&h=0&q=100&dpr=1&fit=crop&s=hYklRSBVJ6eylrm_vyKeVQ"
+          "url": "https://vnexpress.net/oto-di-the-nao-khi-17-km-vanh-dai-3-tren-cao-thong-xe-5160133.html",
+          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/25/12JPG-1798174127-5893-1798174133.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=1T-d2nJH2fYyA6F8rF4Ytg"
         },
         {
-          "title": "Năm 2026 ghi nhận nắng nóng vượt lịch sử và ít bão",
-          "summary": "Nền nhiệt năm 2026 cao bất thường, xuất hiện nhiều đợt nắng trái mùa trong khi bão giảm mạnh.",
-          "source": "vnexpress.net",
-          "url": "https://vnexpress.net/nam-2026-nang-nong-vuot-lich-su-bao-it-5159220.html",
-          "image": "https://vcdn1-vnexpress.vnecdn.net/2026/12/24/muu-sinh-ngay-nang-nong-jpeg-1-2532-7645-1798101789.jpg?w=1200&h=0&q=100&dpr=1&fit=crop&s=UblHLfxBLnaVDkH0-ih4-Q"
+          "title": "Thảm kịch Giáng sinh tại Nigeria khiến 19 người thiệt mạng",
+          "summary": "Đám đông chen lấn hỗn loạn để nhận quà trong dịp Giáng sinh tại Nigeria đã gây ra thảm kịch 19 người chết.",
+          "source": "TAMDA MEDIA",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeHJfRnA1YV9za2twQzBnWjhqWXZpQlVGdGM3d2FWWjI5cHFzdnEzLXh2NktPTEZ4bmtFLVdmLXZadmlvYTc5V2gtMmROVy0yQlNuWU5rTzNreGNudXpSTXc5WUljUDZwWWVhMHU2bFE1OUdzNXlib2pPTEpSNTY3aEJqR2xfcXh4R0VSdlA0RQ?oc=5",
+          "image": "https://d300nzfp1n1jsy.cloudfront.net/media_thamkichngaygia_0_1798218034416_aa20e5d070.webp"
         }
       ],
       "sources": [],
