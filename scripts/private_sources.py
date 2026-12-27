@@ -360,6 +360,11 @@ def collect(cfg, now):
         _log(f"personal_events: lỗi {type(e).__name__}: {e}")
         result["errors"].append("personal_events")
 
+    # Bỏ các sự kiện SpiD không muốn thấy trong lịch hằng ngày (config private.hide_events, khớp chữ trong tên hoặc địa điểm).
+    hide = [w.lower() for w in cfg.get("hide_events", []) if w.strip()]
+    if hide:
+        result["meetings"] = [m for m in result["meetings"]
+                              if not any(w in (m.get("title", "") + " " + m.get("place", "")).lower() for w in hide)]
     result["meetings"].sort(key=lambda m: (m["time"] == "Cả ngày", m.get("sort", m["time"])))
     for m in result["meetings"]:
         m.pop("sort", None)

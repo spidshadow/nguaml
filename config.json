@@ -24,6 +24,7 @@
     "style": "ngắn gọn, vui, sạch, hơi ngố, hợp dân chơi game và làm content, không đả kích cá nhân"
   },
   "private": {
+    "hide_events": ["duolingo"],
     "enabled_sources": ["google_calendar", "gmail", "google_sheet", "outlook_calendar", "outlook_mail"],
     "gmail_query": "is:unread newer_than:1d -category:promotions -category:social",
     "max_items_each": 5,
