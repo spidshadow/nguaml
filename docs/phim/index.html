@@ -263,6 +263,8 @@
   }
 
   function paintGrid() {
+    if (waiting && !BASE.some((m) => m.sheet)) return;
+    waiting = false;
     paintSummary();
     const ms = list();
     $("#grid").replaceChildren(...(ms.length ? ms.map((m) => h("button", { class: "mv" + (m.review ? " has-rv" : ""), type: "button", onclick: () => open(m) },
@@ -372,11 +374,15 @@
   const DKEY = "phim-desc-v1";
   const DC = (() => { try { return JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (_) { return {}; } })();
   const saveDC = () => { try { localStorage.setItem(DKEY, JSON.stringify(DC)); } catch (_) {} };
+  // Bản sheet đọc lần trước: mở trang là hiện ngay đủ phim, không phải chờ sheet hay hiện tạm danh sách cũ trên repo.
+  const RKEY2 = "phim-sheet-rows-v1";
+  const sheetCache = () => { try { const c = JSON.parse(localStorage.getItem(RKEY2) || "null"); return c && c.id === sheetId() && Array.isArray(c.rows) ? c.rows : null; } catch (_) { return null; } };
   async function sheetCall(body, id = sheetId()) {
     const r = await fetch(body ? sheetUrl(id) : sheetUrl(id) + "?t=" + Date.now(), body ? { method: "POST", body: JSON.stringify(body) } : { cache: "no-store" });
     const j = await r.json();
     if (!j || !j.ok || !Array.isArray(j.rows)) throw new Error("sheet");
     if (Array.isArray(j.goiy)) gFromSheet(j.goiy); else gNoSheet();
+    try { localStorage.setItem(RKEY2, JSON.stringify({ id, rows: j.rows })); } catch (_) {}
     return j.rows;
   }
   function fromSheet(rows) {
@@ -409,12 +415,12 @@
     } catch (_) { flash("Chưa đưa được phim trên máy lên sheet, sẽ thử lại sau."); }
     if (rows) { fromSheet(rows); merge(); paintGrid(); flash("Đã đưa " + n + " phim trên máy lên sheet."); }
   }
-  let pulled = 0;
+  let pulled = 0, waiting = false;
   async function sheetPull(quiet) {
     if (!sheetId()) return false;
     pulled = Date.now();
     try { fromSheet(await sheetCall(null)); merge(); paintGrid(); await pushMine(); return true; }
-    catch (_) { if (!quiet) flash("Chưa đọc được sheet, đang hiện bản đã lưu."); return false; }
+    catch (_) { if (!quiet) flash("Chưa đọc được sheet, đang hiện bản đã lưu."); if (waiting) { waiting = false; paintGrid(); } return false; }
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - pulled > 60000) sheetPull(true); });
 
@@ -932,8 +938,14 @@
     SEED = w.items || [];
     $("#about-text").textContent = d.about || "";
     if (!d.about) $("#about").classList.add("hidden");
-    paintGrid(); paintWish();
-    sheetPull();
+    // Có nối sheet: dùng bản sheet đã lưu trên máy; máy mới chưa có thì báo đang tải thay vì hiện tạm danh sách cũ.
+    const cached = sheetId() && sheetCache();
+    if (cached) fromSheet(cached), merge();
+    waiting = !!sheetId() && !cached;
+    if (waiting) $("#grid").replaceChildren(h("p", { class: "muted" }, "Đang tải danh sách phim từ sheet..."));
+    else paintGrid();
+    paintWish();
+    sheetPull().then(() => { waiting = false; });
   }).catch(() => { $("#grid").replaceChildren(h("p", { class: "muted" }, "Chưa tải được danh sách phim. Thử mở lại khi có mạng.")); paintWish(); });
   </script>
 </body>
