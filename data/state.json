@@ -48,6 +48,7 @@
     92,
     95,
     100,
+    105,
     108
   ],
   "recent_jokes": [
@@ -221,6 +222,13 @@
       "id": 40,
       "text": "Hôm nay mini cổ vũ đội nhà, mình cổ vũ mini. Chắc chắn thắng.",
       "image": "img/quote-40.png",
+      "desc": null
+    },
+    {
+      "date": "2026-12-29",
+      "id": 105,
+      "text": "Dương và mab xem Game of Thrones. Hai đứa mình ngồi giữa làm lá chắn, cảnh nào đáng sợ là bị ôm tới nghẹt thở.",
+      "image": "img/quote-105.png",
       "desc": null
     }
   ]
