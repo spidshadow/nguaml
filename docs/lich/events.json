@@ -1,0 +1,37 @@
+{
+  "updated": "2026-12-30",
+  "note": "Chỉ tên giải và ngày thi đấu. Nguồn: VCS 2027 Calendar và TFT Set 19 calendar. Giải quốc tế chưa có lịch chốt nên để Block.",
+  "games": {
+    "lol": { "label": "LoL", "color": "#3b6fe0" },
+    "tft": { "label": "TFT", "color": "#f59e0b" }
+  },
+  "events": [
+    { "id": "lol-worlds26", "game": "lol", "name": "Worlds 2026", "ranges": [["2026-11-03", "2026-11-08"], ["2026-11-14", "2026-11-14"]] },
+    { "id": "lol-rtv", "game": "lol", "name": "RTV (dự kiến)", "ranges": [["2026-12-16", "2026-12-20"], ["2026-12-23", "2026-12-27"]] },
+    { "id": "lol-vcs-s1", "game": "lol", "name": "VCS S1 - Swiss", "ranges": [["2027-01-16", "2027-01-17"], ["2027-01-22", "2027-01-24"], ["2027-01-29", "2027-01-29"]], "extra": "29/1: trận BO5 quyết định (nếu cần)" },
+    { "id": "lol-rtlcp-s1", "game": "lol", "name": "RTLCP S1", "ranges": [["2027-01-30", "2027-01-31"], ["2027-02-12", "2027-02-14"]] },
+    { "id": "lol-lcp-playin", "game": "lol", "name": "LCP Play-in", "ranges": [["2027-02-19", "2027-02-21"]] },
+    { "id": "lol-lcp-s1", "game": "lol", "name": "LCP S1", "ranges": [["2027-03-01", "2027-03-14"]] },
+    { "id": "lol-promo-s2", "game": "lol", "name": "Promotion Series S2", "ranges": [["2027-04-02", "2027-04-04"]] },
+    { "id": "lol-vcs-s2", "game": "lol", "name": "VCS S2 - Vòng bảng", "ranges": [["2027-04-16", "2027-04-18"], ["2027-04-23", "2027-04-25"]] },
+    { "id": "lol-rtlcp-s2", "game": "lol", "name": "RTLCP S2", "ranges": [["2027-05-06", "2027-05-09"], ["2027-05-13", "2027-05-16"]] },
+    { "id": "lol-lcp-s2", "game": "lol", "name": "LCP S2", "ranges": [["2027-05-24", "2027-06-06"]] },
+    { "id": "lol-vcs-playin", "game": "lol", "name": "VCS Play-in Finals", "ranges": [["2027-07-30", "2027-08-01"]] },
+    { "id": "lol-vcs-finals", "game": "lol", "name": "VCS Finals", "ranges": [["2027-08-07", "2027-08-08"], ["2027-08-14", "2027-08-15"], ["2027-08-21", "2027-08-22"], ["2027-08-28", "2027-08-29"], ["2027-09-04", "2027-09-05"]], "extra": "5/9: Grand Final" },
+    { "id": "lol-lcp-s3", "game": "lol", "name": "LCP S3", "ranges": [["2027-09-13", "2027-09-26"]] },
+    { "id": "lol-block", "game": "lol", "name": "Quốc tế (Block, chưa chốt)", "block": true, "ranges": [["2027-02-18", "2027-02-18"], ["2027-02-22", "2027-02-28"], ["2027-03-22", "2027-04-01"], ["2027-04-05", "2027-04-11"], ["2027-05-17", "2027-05-23"], ["2027-06-21", "2027-07-25"], ["2027-09-06", "2027-09-12"], ["2027-10-11", "2027-11-14"]] },
+
+    { "id": "tft-vegas", "game": "tft", "name": "Vegas Open", "ranges": [["2026-12-11", "2026-12-13"]] },
+    { "id": "tft-tpc1", "game": "tft", "name": "TPC 1", "ranges": [["2026-12-18", "2026-12-20"]] },
+    { "id": "tft-trials1", "game": "tft", "name": "Trials 1", "ranges": [["2027-01-15", "2027-01-17"]] },
+    { "id": "tft-tpc2", "game": "tft", "name": "TPC 2", "ranges": [["2027-01-22", "2027-01-24"]] },
+    { "id": "tft-trials2", "game": "tft", "name": "Trials 2", "ranges": [["2027-02-12", "2027-02-14"]] },
+    { "id": "tft-tpc3", "game": "tft", "name": "TPC 3", "ranges": [["2027-02-19", "2027-02-21"]] },
+    { "id": "tft-trials3", "game": "tft", "name": "Trials 3", "ranges": [["2027-03-05", "2027-03-07"]] },
+    { "id": "tft-rf", "game": "tft", "name": "Regional Finals", "ranges": [["2027-03-12", "2027-03-14"], ["2027-03-19", "2027-03-21"]] },
+    { "id": "tft-vck-nu", "game": "tft", "name": "VCK Nữ", "ranges": [["2027-04-01", "2027-04-02"]] },
+    { "id": "tft-vck-sv", "game": "tft", "name": "VCK Sinh viên", "ranges": [["2027-04-03", "2027-04-04"]] },
+    { "id": "tft-crown", "game": "tft", "name": "Tactician's Crown", "ranges": [["2027-04-09", "2027-04-11"]] },
+    { "id": "tft-vdqg", "game": "tft", "name": "VCK VĐQG", "ranges": [["2027-04-16", "2027-04-18"]] }
+  ]
+}

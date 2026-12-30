@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff4e6">
+  <title>Lịch thi đấu · Bản tin Ngựa ml</title>
+  <link rel="icon" type="image/svg+xml" href="../icons/app-lich.svg?v=1">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=4">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    :root { --lol: #3b6fe0; --tft: #f59e0b; --today: #ef4458; }
+    header.sticky { position: sticky; top: 0; z-index: 30; display: block; max-width: none; background: linear-gradient(120deg, #2f4fb0, #3b6fe0 50%, #f59e0b); padding: 10px 18px; box-shadow: 0 4px 16px rgba(47,79,176,.25); }
+    .hbar { max-width: 560px; margin: 0 auto; display: flex; align-items: center; gap: 10px; }
+    .brand2 { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; font-size: 18px; line-height: 1.15; text-shadow: 0 1px 2px rgba(0,0,0,.18); }
+    .brand2 img { background: #fff; border-radius: 10px; padding: 2px; }
+    .games { display: flex; gap: 8px; flex-wrap: wrap; }
+    .gbtn { display: inline-flex; align-items: center; gap: 8px; appearance: none; border: 2px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-weight: 700; font-size: 15px; padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+    .gbtn .sw { width: 14px; height: 14px; border-radius: 4px; }
+    .gbtn[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+    .filt summary { cursor: pointer; font-size: 14px; color: var(--muted); margin-top: 12px; }
+    .filt .grp { margin-top: 10px; }
+    .filt .grp b { display: block; font-size: 12px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+    .tlist { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tchip { display: inline-flex; align-items: center; gap: 6px; appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 99px; cursor: pointer; }
+    .tchip i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+    .tchip[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
+    .tchip.off-game { opacity: .25; }
+    .mrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .mrow h2 { margin: 0; font-size: 20px; letter-spacing: 0; text-transform: none; color: var(--ink); font-weight: 800; }
+    .nav { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); width: 38px; height: 38px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+    .todaybtn { appearance: none; border: 0; background: var(--accent-2); color: #08324a; font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 99px; cursor: pointer; }
+    .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+    .dow { text-align: center; font-size: 12px; font-weight: 700; color: var(--muted); padding: 6px 0; background: var(--bg); border-radius: 8px; }
+    .day { appearance: none; border: 0; background: transparent; color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; aspect-ratio: 1 / 1; border-radius: 10px; display: grid; place-items: center; font-size: 15px; cursor: pointer; position: relative; }
+    .day.empty { cursor: default; }
+    .day.has { color: #fff; font-weight: 700; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+    .day.today { box-shadow: inset 0 0 0 3px var(--today); }
+    .day.today:not(.has) { color: var(--today); font-weight: 800; }
+    .day.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+    .detail { margin-top: 12px; padding: 10px 12px; background: var(--bg); border-radius: 12px; font-size: 14px; min-height: 20px; }
+    .detail b { margin-right: 6px; }
+    .ev { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px dashed var(--line); }
+    .ev:first-of-type { border-top: 0; padding-top: 0; }
+    .ev i { width: 10px; height: 10px; border-radius: 50%; flex: none; transform: translateY(1px); }
+    .ev .n { font-weight: 600; flex: 1; }
+    .ev .d { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; }
+    .ev .x { display: block; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header class="sticky">
+    <div class="hbar">
+      <a class="brand2" href="../" title="Về bản tin"><img src="../icons/logo-ngua-ml.png?v=1" alt="" width="40" height="36"><span>Lịch thi đấu<br><small style="font-weight:600;font-size:13px">LoL &amp; TFT</small></span></a>
+    </div>
+  </header>
+  <main>
+    <section class="card">
+      <div class="games" id="games"></div>
+      <details class="filt" id="filt">
+        <summary>Ẩn hiện từng giải</summary>
+        <div id="tlists"></div>
+      </details>
+    </section>
+    <section class="card" id="calcard">
+      <div class="mrow">
+        <button class="nav" id="prev" aria-label="Tháng trước">‹</button>
+        <h2 id="mtitle">Đang tải...</h2>
+        <button class="todaybtn" id="today">Hôm nay</button>
+        <button class="nav" id="next" aria-label="Tháng sau">›</button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="legend" id="legend"></div>
+      <div class="detail" id="detail">Chạm vào một ngày để xem giải.</div>
+    </section>
+    <section class="card">
+      <h2>Giải trong tháng</h2>
+      <div id="mlist"></div>
+    </section>
+    <p class="muted" id="foot" style="text-align:center"></p>
+  </main>
+  <script>
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    function h(tag, attrs = {}, ...kids) {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (k === "class") el.className = v;
+        else if (k === "style") el.style.cssText = v;
+        else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+        else el.setAttribute(k, v);
+      }
+      for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+      return el;
+    }
+    const pad = (n) => String(n).padStart(2, "0");
+    const key = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const parse = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+    const DOW = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+    const DOW_FULL = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+
+    const LS = "lich_hidden_v1";
+    let hidden;
+    try { hidden = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (_) { hidden = {}; }
+    hidden.games = hidden.games || {}; hidden.events = hidden.events || {};
+    const save = () => { try { localStorage.setItem(LS, JSON.stringify(hidden)); } catch (_) {} };
+
+    let data, byDay = {}, colors = {};
+    const now = new Date();
+    let cur = new Date(now.getFullYear(), now.getMonth(), 1);
+    let selected = null;
+
+    const visible = (ev) => !hidden.games[ev.game] && !hidden.events[ev.id];
+
+    function index() {
+      byDay = {};
+      for (const ev of data.events) for (const [a, b] of ev.ranges) {
+        for (let d = parse(a); d <= parse(b); d.setDate(d.getDate() + 1)) (byDay[key(d)] ||= []).push(ev);
+      }
+    }
+
+    // Màu một nửa ô: Block (giải quốc tế chưa chốt) là sọc chéo màu LoL.
+    function paint(game, blockOnly) {
+      const c = colors[game];
+      return blockOnly ? `repeating-linear-gradient(45deg, ${c} 0 6px, ${c}99 6px 12px)` : c;
+    }
+    function cellBg(evs) {
+      const games = {};
+      for (const ev of evs) {
+        const g = games[ev.game] ||= { block: true };
+        if (!ev.block) g.block = false;
+      }
+      const L = games.lol, T = games.tft;
+      if (L && T) {
+        const lol = paint("lol", L.block);
+        // Ô trùng: nửa trên trái LoL, nửa dưới phải TFT.
+        return L.block
+          ? `linear-gradient(135deg, transparent 50%, ${colors.tft} 50%), ${lol}`
+          : `linear-gradient(135deg, ${colors.lol} 50%, ${colors.tft} 50%)`;
+      }
+      if (L) return paint("lol", L.block);
+      if (T) return paint("tft", T.block);
+      return "";
+    }
+
+    function renderFilters() {
+      const g = $("#games"); g.replaceChildren();
+      for (const [id, info] of Object.entries(data.games)) {
+        g.append(h("button", { class: "gbtn", "aria-pressed": String(!hidden.games[id]), onclick: () => {
+          hidden.games[id] = !hidden.games[id]; save(); renderAll();
+        } }, h("span", { class: "sw", style: "background:" + info.color }), info.label));
+      }
+      const t = $("#tlists"); t.replaceChildren();
+      for (const [gid, info] of Object.entries(data.games)) {
+        const list = h("div", { class: "tlist" });
+        for (const ev of data.events.filter((e) => e.game === gid)) {
+          list.append(h("button", {
+            class: "tchip" + (hidden.games[gid] ? " off-game" : ""),
+            "aria-pressed": String(!hidden.events[ev.id]),
+            onclick: () => { hidden.events[ev.id] = !hidden.events[ev.id]; save(); renderAll(); },
+          }, h("i", { style: "background:" + (ev.block ? paint(gid, true) : info.color) }), ev.name));
+        }
+        t.append(h("div", { class: "grp" }, h("b", {}, info.label), list));
+      }
+    }
+
+    function dayEvents(k) { return (byDay[k] || []).filter(visible); }
+
+    function showDetail(d) {
+      const el = $("#detail");
+      if (!d) { el.textContent = "Chạm vào một ngày để xem giải."; return; }
+      const evs = dayEvents(key(d));
+      el.replaceChildren(h("b", {}, DOW_FULL[d.getDay()] + " " + pad(d.getDate()) + "/" + pad(d.getMonth() + 1) + ":"),
+        evs.length ? evs.map((e) => data.games[e.game].label + " " + e.name).join(" · ") : "Không có giải.");
+    }
+
+    function renderCal() {
+      const y = cur.getFullYear(), m = cur.getMonth();
+      $("#mtitle").textContent = "Tháng " + (m + 1) + "/" + y;
+      const cal = $("#cal"); cal.replaceChildren(...DOW.map((d) => h("div", { class: "dow" }, d)));
+      const lead = (new Date(y, m, 1).getDay() + 6) % 7;
+      for (let i = 0; i < lead; i++) cal.append(h("div", { class: "day empty" }));
+      const days = new Date(y, m + 1, 0).getDate(), todayK = key(now);
+      for (let i = 1; i <= days; i++) {
+        const d = new Date(y, m, i), k = key(d), evs = dayEvents(k);
+        const bg = cellBg(evs);
+        const cls = ["day"]; if (bg) cls.push("has"); if (k === todayK) cls.push("today");
+        if (selected && k === key(selected)) cls.push("sel");
+        cal.append(h("button", {
+          class: cls.join(" "), style: bg ? "background:" + bg : "",
+          title: evs.map((e) => e.name).join(", "),
+          onclick: () => { selected = d; renderCal(); showDetail(d); },
+        }, String(i)));
+      }
+      const lg = $("#legend"); lg.replaceChildren();
+      for (const [id, info] of Object.entries(data.games)) lg.append(h("span", {}, h("i", { style: "background:" + info.color }), info.label));
+      lg.append(h("span", {}, h("i", { style: `background:linear-gradient(135deg, ${colors.lol} 50%, ${colors.tft} 50%)` }), "Trùng ngày"));
+      lg.append(h("span", {}, h("i", { style: "background:" + paint("lol", true) }), "Block quốc tế"));
+      showDetail(selected && selected.getMonth() === m && selected.getFullYear() === y ? selected : null);
+    }
+
+    // Gom các ngày trong tháng của một giải thành chuỗi "16-17, 22-24".
+    function monthRuns(ev, y, m) {
+      const ds = [];
+      for (const [a, b] of ev.ranges) for (let d = parse(a); d <= parse(b); d.setDate(d.getDate() + 1))
+        if (d.getFullYear() === y && d.getMonth() === m) ds.push(d.getDate());
+      if (!ds.length) return null;
+      ds.sort((p, q) => p - q);
+      const runs = []; let s = ds[0], p = ds[0];
+      for (const x of ds.slice(1).concat([null])) {
+        if (x === p + 1) { p = x; continue; }
+        runs.push(s === p ? pad(s) : pad(s) + "-" + pad(p)); s = p = x;
+      }
+      return { txt: runs.join(", ") + "/" + (m + 1), first: ds[0] };
+    }
+
+    function renderList() {
+      const y = cur.getFullYear(), m = cur.getMonth(), box = $("#mlist"); box.replaceChildren();
+      const rows = data.events.filter(visible).map((ev) => ({ ev, r: monthRuns(ev, y, m) })).filter((x) => x.r)
+        .map(({ ev, r }) => ({ ev, txt: r.txt, first: r.first })).sort((a, b) => a.first - b.first);
+      if (!rows.length) { box.append(h("p", { class: "muted" }, "Tháng này không có giải nào đang hiện.")); return; }
+      for (const { ev, txt } of rows) box.append(h("div", { class: "ev" },
+        h("i", { style: "background:" + (ev.block ? paint(ev.game, true) : colors[ev.game]) }),
+        h("span", { class: "n" }, data.games[ev.game].label + " · " + ev.name, ev.extra ? h("span", { class: "x" }, ev.extra) : null),
+        h("span", { class: "d" }, txt)));
+    }
+
+    function renderAll() { renderFilters(); renderCal(); renderList(); }
+    const go = (n) => { cur = new Date(cur.getFullYear(), cur.getMonth() + n, 1); renderCal(); renderList(); };
+    $("#prev").onclick = () => go(-1);
+    $("#next").onclick = () => go(1);
+    $("#today").onclick = () => { cur = new Date(now.getFullYear(), now.getMonth(), 1); selected = now; renderCal(); renderList(); };
+    let sx = null;
+    $("#calcard").addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    $("#calcard").addEventListener("touchend", (e) => {
+      if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    });
+
+    fetch("events.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
+      data = d;
+      for (const [id, info] of Object.entries(d.games)) colors[id] = info.color;
+      index(); renderAll();
+      $("#foot").textContent = "Cập nhật lịch: " + d.updated.split("-").reverse().join("/") + ". " + (d.note || "");
+    }).catch(() => { $("#mtitle").textContent = "Không tải được lịch"; });
+  })();
+  </script>
+</body>
+</html>

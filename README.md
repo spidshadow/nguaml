@@ -97,3 +97,8 @@ Xem `prompts/ngua-ml-character.md`. Tóm tắt: tạo character sheet 1 lần, r
 - `docs/phim/`: Điện ảnh phiêu lưu ký (review phim, nút Thêm phim đã xem tự tìm poster). Dữ liệu ở `docs/phim/movies.json` (chép từ Google Sheet), wishlist gốc ở `docs/phim/wishlist.json`. Phim thêm trên trang chỉ lưu trên máy đó.
 - Poster lấy từ ảnh bài Wikipedia, không cần key: workflow `movie-posters` tự chạy khi sửa hai file trên (hoặc bấm Run workflow, tick "force" để lấy lại hết). Sửa trường `wiki` của phim nếu poster sai.
 - **Ngày này năm xưa**: đọc tab "Nạp app" (gid trong `on_this_day.gid`) của Google Sheet LMHT Master. App lấy link "Publish to web" trong secret `ON_THIS_DAY_CSV_URL`, đổi gid sang tab "Nạp app" nên link không lộ trong repo. Nếu sau này có token Google (`GOOGLE_REFRESH_TOKEN` quyền `spreadsheets.readonly`), điền `on_this_day.spreadsheet_id` để đọc thẳng qua API. Lỗi thì dùng link gốc rồi tới `data/on_this_day.csv`. Lấy tối đa 5 mục trùng ngày/tháng, bỏ mục "Độ chắc chắn" thấp, ưu tiên cột "Ưu tiên" = 1 và mục về Việt Nam. Ngày không có mục thì ẩn thẻ.
+
+## Lịch thi đấu LoL & TFT (30/12)
+
+- `docs/lich/`: lịch dạng tháng, ô ngày tô màu LoL (xanh) hoặc TFT (cam), trùng ngày thì 1 ô 2 màu, tuần Block giải quốc tế chưa chốt tô sọc. Nút ẩn hiện theo game và theo từng giải (lưu trên máy). Chạm vào ngày để xem tên giải.
+- Dữ liệu ở `docs/lich/events.json` (chỉ tên giải và ngày, chép tay từ lịch VCS 2027 và TFT Set 19). Sửa ngày thì sửa file này.
