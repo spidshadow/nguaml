@@ -16,6 +16,7 @@
     .summary b { display: block; font-size: 22px; line-height: 1.1; }
     .summary small { color: var(--muted); font-size: 12px; }
     .goal { margin-top: 10px; font-size: 14px; }
+    .yrs { margin-top: 10px; gap: 6px; }
     .goal .bar { height: 8px; border-radius: 99px; background: rgba(0,0,0,.08); overflow: hidden; margin-top: 5px; }
     .goal .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8fab, #ffb35c); border-radius: 99px; }
     .cap .no { color: var(--muted); font-weight: 700; margin-right: 4px; }
@@ -152,6 +153,7 @@
       <div class="summary" id="summary"></div>
       <div class="rlinks"><details class="gupop" id="gupop"><summary>🐴 Gu phim</summary><div class="pop"><b>Gu phim của bạn</b><span id="taste-text"></span></div></details><a class="link" href="../">Về bản tin</a></div>
     </div>
+    <div class="yrs chips hidden" id="yrs" aria-label="Chọn năm"></div>
     <div class="goal" id="goal"></div>
 
     <section id="tab-seen" class="stack">
@@ -253,7 +255,7 @@
   function paintSummary() {
     NO = new Map([...MOVIES].sort((a, b) => a.id - b.id).map((m, i) => [m, i + 1]));
     const n = MOVIES.length, left = Math.max(0, GOAL - n);
-    $("#goal").replaceChildren(h("b", {}, "Mục tiêu " + n + "/" + GOAL), left ? " · còn " + left + " phim" : " · đã xong, giỏi quá!",
+    $("#goal").replaceChildren(h("b", {}, (sheetId() ? "Năm " + YEAR + " · " : "") + "Mục tiêu " + n + "/" + GOAL), left ? " · còn " + left + " phim" : " · đã xong, giỏi quá!",
       h("div", { class: "bar" }, h("i", { style: "width:" + Math.min(100, n / GOAL * 100) + "%" })));
     const avg = MOVIES.reduce((s, m) => s + m.score, 0) / (MOVIES.length || 1);
     $("#summary").replaceChildren(
@@ -375,20 +377,55 @@
   const DC = (() => { try { return JSON.parse(localStorage.getItem(DKEY)) || {}; } catch (_) { return {}; } })();
   const saveDC = () => { try { localStorage.setItem(DKEY, JSON.stringify(DC)); } catch (_) {} };
   // Bản sheet đọc lần trước: mở trang là hiện ngay đủ phim, không phải chờ sheet hay hiện tạm danh sách cũ trên repo.
-  const RKEY2 = "phim-sheet-rows-v1";
-  const sheetCache = () => { try { const c = JSON.parse(localStorage.getItem(RKEY2) || "null"); return c && c.id === sheetId() && Array.isArray(c.rows) ? c.rows : null; } catch (_) { return null; } };
+  // Mỗi năm một tab trong sheet (2026, 2027...). Trang mặc định mở năm hiện tại, chuyển năm bằng nút trên đầu.
+  const NOW_Y = String(Math.max(2026, new Date().getFullYear()));
+  let YEAR = /^20\d\d$/.test(localStorage.getItem("phim-year") || "") ? localStorage.getItem("phim-year") : NOW_Y;
+  let YEARS = [...new Set(["2026", NOW_Y, YEAR])].sort();
+  let DOC26 = []; // danh sách 2026 trên repo, dùng khi máy chưa có bản sheet 2026
+  const RKEY2 = "phim-sheet-rows-v2-";
+  const SC = {};
+  const sheetCache = (y = YEAR) => {
+    try {
+      const raw = localStorage.getItem(RKEY2 + y) || "null";
+      if (!SC[y] || SC[y].raw !== raw) SC[y] = { raw, c: JSON.parse(raw) };
+      const c = SC[y].c; return c && c.id === sheetId() && Array.isArray(c.rows) ? c.rows : null;
+    } catch (_) { return null; }
+  };
   async function sheetCall(body, id = sheetId()) {
-    const r = await fetch(body ? sheetUrl(id) : sheetUrl(id) + "?t=" + Date.now(), body ? { method: "POST", body: JSON.stringify(body) } : { cache: "no-store" });
+    let y = YEAR;
+    const r = await fetch(body ? sheetUrl(id) : sheetUrl(id) + "?year=" + y + "&t=" + Date.now(), body ? { method: "POST", body: JSON.stringify({ ...body, year: y }) } : { cache: "no-store" });
     const j = await r.json();
     if (!j || !j.ok || !Array.isArray(j.rows)) throw new Error("sheet");
     if (Array.isArray(j.goiy)) gFromSheet(j.goiy); else gNoSheet();
-    try { localStorage.setItem(RKEY2, JSON.stringify({ id, rows: j.rows })); } catch (_) {}
+    if (Array.isArray(j.years)) { const ys = [...new Set([...YEARS, ...j.years])].sort(); if (ys.join() !== YEARS.join()) { YEARS = ys; paintYears(); } }
+    // Script cũ trong sheet (chưa biết năm) luôn trả tab 2026: tạm xem 2026, ẩn nút chọn năm cho tới khi script được cập nhật.
+    if (!j.year) {
+      if (y !== "2026") { y = YEAR = "2026"; YEARS = ["2026"]; paintYears(); BASE = DOC26.slice(); merge(); }
+      YEARS = ["2026"]; paintYears();
+    } else if (j.year !== y) throw new Error("year");
+    try { localStorage.setItem(RKEY2 + y, JSON.stringify({ id, rows: j.rows })); } catch (_) {}
+    if (y !== YEAR) throw new Error("switched");
     return j.rows;
+  }
+  function paintYears() {
+    const box = $("#yrs"); if (!box) return;
+    box.classList.toggle("hidden", !sheetId() || YEARS.length < 2);
+    box.replaceChildren(...YEARS.map((y) => h("button", { class: "chip" + (y === YEAR ? " active" : ""), type: "button", onclick: () => setYear(y) }, y)));
+  }
+  function setYear(y) {
+    if (y === YEAR) return;
+    YEAR = y; localStorage.setItem("phim-year", y); paintYears();
+    const c = sheetCache();
+    if (c) fromSheet(c); else BASE = y === "2026" ? DOC26.slice() : [];
+    merge();
+    waiting = !c; if (waiting) $("#grid").replaceChildren(h("p", { class: "muted" }, "Đang tải phim năm " + y + " từ sheet...")); else paintGrid();
+    paintSummary(); paintWish();
+    sheetPull().then(() => { waiting = false; paintWish(); });
   }
   function fromSheet(rows) {
     const want = [];
     BASE = rows.filter((r) => typeof r.score === "number" && r.title).map((r) => {
-      const b = REF.get(r.stt) || {};
+      const b = (YEAR === "2026" && REF.get(r.stt)) || {}; // số thứ tự trên repo chỉ khớp với tab 2026
       const title = b.title || String(r.title).trim();
       const m = { ...b, id: r.stt, title, year: String(r.year || b.year || ""), score: Math.min(10, Math.max(0, r.score)),
         director: r.director && !/chưa xác định/i.test(r.director) ? r.director : (b.director || ""),
@@ -420,7 +457,11 @@
     if (!sheetId()) return false;
     pulled = Date.now();
     try { fromSheet(await sheetCall(null)); merge(); paintGrid(); await pushMine(); return true; }
-    catch (_) { if (!quiet) flash("Chưa đọc được sheet, đang hiện bản đã lưu."); if (waiting) { waiting = false; paintGrid(); } return false; }
+    catch (e) {
+      if (e.message === "switched") return false;
+      if (!quiet) flash(e.message === "year" ? "Script trong sheet chưa có bản theo năm, đang chờ cập nhật." : "Chưa đọc được sheet, đang hiện bản đã lưu.");
+      if (waiting) { waiting = false; paintGrid(); } return false;
+    }
   }
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && Date.now() - pulled > 60000) sheetPull(true); });
 
@@ -567,7 +608,7 @@
       : "Ảnh bìa sẽ tự tìm theo tên phim và năm. Phim thêm ở đây lưu trên trình duyệt của máy này.");
     const submit = h("button", { class: "btn", type: "submit" }, old ? "Lưu" : "Thêm phim");
     const form = h("form", { class: "mform" },
-      h("h3", {}, old ? "Sửa phim" : "Thêm phim đã xem"),
+      h("h3", {}, old ? "Sửa phim" : "Thêm phim đã xem" + (viaSheet ? " năm " + YEAR : "")),
       inp("m-title", "Tên phim *", { required: "", maxlength: "120", autocomplete: "off", ...(viaSheet && old && old.sheet ? { readonly: "", title: "Đổi tên phim trực tiếp trên sheet" } : {}) }, "full"),
       inp("m-score", "Điểm (0-10) *", { required: "", type: "number", min: "0", max: "10", step: "0.5", inputmode: "decimal" }),
       inp("m-year", "Năm", { inputmode: "numeric", maxlength: "4", pattern: "[0-9]{4}" }),
@@ -746,7 +787,10 @@
     .filter((x, i, a) => a.findIndex((y) => keyOf(y) === keyOf(x)) === i);
   // Phim đã xem (đánh dấu hoặc đã chấm) thì gỡ khỏi gợi ý, phim dự phòng cùng thể loại lên thay
   const gone = (it) => !!findWatched(it) || ["da", "bo"].includes(GS.st[keyOf(it)]);
-  const findWatched = (it) => MOVIES.find((m) => norm(m.title).trim() === norm(it.title).trim());
+  const sameT = (a, b) => norm(a).trim() === norm(b).trim();
+  const findWatched = (it) => MOVIES.find((m) => sameT(m.title, it.title))
+    || YEARS.filter((y) => y !== YEAR).flatMap((y) => sheetCache(y) || (y === "2026" ? DOC26 : []))
+      .filter((m) => typeof m.score === "number").find((m) => sameT(m.title, it.title));
   function gFromSheet(rows) {
     GSYNC = true;
     const st = {};
@@ -934,11 +978,14 @@
     GOIY = { taste: gy.taste || "", genres: gy.genres || [], items: gy.items || [] };
     useDoc(d);
     REF = new Map(BASE.map((m) => [m.id, m]));
+    DOC26 = BASE.slice();
+    if (sheetId() && YEAR !== "2026") BASE = [];
     merge();
     SEED = w.items || [];
     $("#about-text").textContent = d.about || "";
     if (!d.about) $("#about").classList.add("hidden");
     // Có nối sheet: dùng bản sheet đã lưu trên máy; máy mới chưa có thì báo đang tải thay vì hiện tạm danh sách cũ.
+    paintYears();
     const cached = sheetId() && sheetCache();
     if (cached) fromSheet(cached), merge();
     waiting = !!sheetId() && !cached;
