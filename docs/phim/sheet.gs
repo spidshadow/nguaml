@@ -2,10 +2,27 @@
 // Đồng bộ trang Điện ảnh phiêu lưu ký (app Ngựa ml) với sheet này.
 // Dán toàn bộ vào Tiện ích mở rộng > Apps Script của chính sheet, rồi Triển khai > Ứng dụng web
 // (Thực thi với tư cách: Tôi, Ai có quyền truy cập: Bất kỳ ai). Dữ liệu chỉ nằm trong sheet của bạn.
-var TAB = '2026', FIRST = 3; // tab phim và dòng dữ liệu đầu tiên (dòng 2 là tiêu đề)
-function sh_() { return SpreadsheetApp.getActive().getSheetByName(TAB); }
+var TAB = '2026', FIRST = 3; // tab phim mặc định và dòng dữ liệu đầu tiên (dòng 2 là tiêu đề)
+// Mỗi năm một tab (2026, 2027...). Không gửi năm thì dùng 2026 như trước, để trang cũ đọc sheet này vẫn y nguyên.
+var YR = TAB;
+function year_(y) { y = String(y || '').trim(); return /^20\d\d$/.test(y) ? y : TAB; }
+function sh_() {
+  var ss = SpreadsheetApp.getActive(), s = ss.getSheetByName(YR);
+  if (!s && Number(YR) > Number(TAB) && Number(YR) <= new Date().getFullYear() + 1) {
+    // Tab năm mới: chép tab 2026 để giữ tiêu đề và định dạng, rồi xoá phần phim.
+    s = ss.getSheetByName(TAB).copyTo(ss).setName(YR);
+    if (s.getLastRow() >= FIRST) s.getRange(FIRST, 1, s.getLastRow() - FIRST + 1, s.getLastColumn()).clearContent();
+  }
+  return s;
+}
+function years_() {
+  return SpreadsheetApp.getActive().getSheets().map(function (x) { return x.getName(); })
+    .filter(function (n) { return /^20\d\d$/.test(n); }).sort();
+}
 function rows_() {
-  var s = sh_(), n = s.getLastRow();
+  var s = sh_();
+  if (!s) return [];
+  var n = s.getLastRow();
   if (n < FIRST) return [];
   var d = s.getRange(FIRST, 4, n - FIRST + 1, 1).getDisplayValues(); // điểm như đang hiện (7.5 có thể bị lưu thành ngày)
   return s.getRange(FIRST, 1, n - FIRST + 1, 9).getValues().map(function (r, i) {
@@ -40,19 +57,21 @@ function setGoiy_(o) {
   g.getRange(row, 1, 1, 6).setValues([[clean_(o.title).slice(0, 200), clean_(o.year).slice(0, 4), st, clean_(o.note || (x && x.note) || '').slice(0, 300),
     clean_(o.src || (x && x.src) || 'goi-y').slice(0, 20), new Date()]]);
 }
-function doGet() { return out_({ ok: true, rows: rows_(), goiy: goiy_() }); }
+function res_() { return out_({ ok: true, year: YR, years: years_(), rows: rows_(), goiy: goiy_() }); }
+function doGet(e) { YR = year_(e && e.parameter && e.parameter.year); return res_(); }
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     var b = {};
     try { b = JSON.parse((e.postData && e.postData.contents) || '{}'); } catch (err) {}
+    YR = year_(b.year);
     var s = sh_(), rs = rows_(), sc;
     if (b.goiy && b.goiy.title) {
       (Array.isArray(b.goiy) ? b.goiy : [b.goiy]).forEach(setGoiy_);
-      return out_({ ok: true, rows: rows_(), goiy: goiy_() });
+      return res_();
     }
-    if (Array.isArray(b.goiy)) { b.goiy.forEach(function (o) { if (o && o.title) setGoiy_(o); }); return out_({ ok: true, rows: rows_(), goiy: goiy_() }); }
+    if (Array.isArray(b.goiy)) { b.goiy.forEach(function (o) { if (o && o.title) setGoiy_(o); }); return res_(); }
     if (b.add && b.add.title) {
       var a = b.add; sc = Number(a.score);
       if (isNaN(sc) || sc < 0 || sc > 10) return out_({ ok: false, err: 'score' });
@@ -71,6 +90,6 @@ function doPost(e) {
         s.getRange(x.row, 9).setValue(clean_(u.review));
       }
     }
-    return out_({ ok: true, rows: rows_(), goiy: goiy_() });
+    return res_();
   } finally { lock.releaseLock(); }
 }
