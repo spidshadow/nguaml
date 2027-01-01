@@ -42,6 +42,7 @@
     66,
     69,
     71,
+    74,
     79,
     87,
     89,
@@ -245,6 +246,13 @@
       "id": 107,
       "text": "Dương và mab chơi ARAM hỗn loạn. Hai đứa mình ngồi trên bàn làm trọng tài, bên nào la to hơn là bên đó thắng.",
       "image": "img/quote-107.png",
+      "desc": null
+    },
+    {
+      "date": "2027-01-01",
+      "id": 74,
+      "text": "Pentakill trong mơ: mình bấm bốn chiêu, mini bấm chiêu thứ năm là chiêu ngủ.",
+      "image": "img/quote-74.png",
       "desc": null
     }
   ]
